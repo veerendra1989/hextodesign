@@ -1925,6 +1925,103 @@ body.grain::before {
   .hex-suggestions button { width: 28px; height: 28px; border-radius: 6px; }
   .hex-suggestions .label { font-size: 10px; margin-right: 2px; }
 }
+
+/* ===== announcement pill ===== */
+.announce-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 14px; border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-1);
+  font-size: 12px; font-family: var(--f-mono);
+  letter-spacing: 0.03em; color: var(--ink-3);
+  margin-bottom: 20px;
+}
+.announce-pill .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--pos);
+  box-shadow: 0 0 6px var(--pos);
+  flex-shrink: 0;
+}
+
+/* ===== pillars ===== */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media (max-width: 860px) { .pillars { grid-template-columns: 1fr; gap: 12px; } }
+.pillar-card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  background: var(--bg-1);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 200ms, transform 200ms;
+}
+.pillar-card:hover { border-color: var(--line-2); transform: translateY(-2px); }
+.pillar-card__stripe {
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+}
+.pillar-card__icon {
+  width: 42px; height: 42px; border-radius: var(--r-2);
+  border: 1px solid var(--line-2);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+}
+.pillar-card__title { font-size: 17px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 10px; }
+.pillar-card__desc { font-size: 14px; color: var(--ink-3); line-height: 1.6; margin-bottom: 18px; }
+.pillar-card__tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag {
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.04em;
+  padding: 3px 9px; border-radius: var(--r-1);
+  background: var(--bg-2); border: 1px solid var(--line); color: var(--ink-3);
+}
+
+/* ===== template gallery ===== */
+.tpl-art {
+  width: 100%; height: 100%;
+  padding: 14px;
+  background: var(--bg-2);
+  display: flex; flex-direction: column; gap: 7px;
+  overflow: hidden;
+}
+.tpl-art-row { display: flex; gap: 7px; align-items: flex-start; }
+.tpl-art-box {
+  border-radius: 5px; border: 1px solid var(--line);
+  background: var(--bg-3); flex-shrink: 0;
+}
+.tpl-art-line { height: 3px; border-radius: 2px; background: var(--line-2); }
+.tpl-art-line--brand { background: var(--brand); }
+.tpl-art-line--short { width: 55%; }
+.tpl-art-line--mid { width: 75%; }
+
+/* ===== systems ===== */
+.systems-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+@media (max-width: 860px) { .systems-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .systems-grid { grid-template-columns: 1fr; } }
+.system-card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  background: var(--bg-1);
+  padding: 20px 22px;
+  cursor: pointer;
+  transition: border-color 200ms, transform 200ms;
+}
+.system-card:hover { border-color: var(--brand-soft); transform: translateY(-2px); }
+.system-card__swatches { display: flex; gap: 6px; margin-bottom: 14px; }
+.system-card__swatch {
+  width: 30px; height: 30px; border-radius: var(--r-2);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+:root[data-theme="light"] .system-card__swatch { border-color: rgba(0,0,0,0.08); }
+.system-card__name { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 3px; }
+.system-card__desc { font-size: 12px; color: var(--ink-3); font-family: var(--f-mono); }
 </style><script src="/tracker.js" defer></script></head>
 <body class="grain"><div id="root"></div>
 <script>
@@ -3033,10 +3130,10 @@ var {
     }, /*#__PURE__*/React.createElement("span", { className: "brand-accent" }, "#"), "hex", /*#__PURE__*/React.createElement("span", { className: "brand-accent" }, "to"), "design"), /*#__PURE__*/React.createElement("div", {
       className: "nav__menu"
     }, /*#__PURE__*/React.createElement("a", {
-      href: "#playground"
-    }, "Playground"), /*#__PURE__*/React.createElement("a", {
-      href: "#deliverables"
-    }, "What you get"), /*#__PURE__*/React.createElement("a", {
+      href: "#templates"
+    }, "Templates"), /*#__PURE__*/React.createElement("a", {
+      href: "#systems"
+    }, "Systems"), /*#__PURE__*/React.createElement("a", {
       href: "#pricing"
     }, "Pricing"), /*#__PURE__*/React.createElement("a", {
       href: "#faq"
@@ -3099,18 +3196,22 @@ var {
       /*#__PURE__*/React.createElement("div", {
         className: "wrap hero__inner"
       }, /*#__PURE__*/React.createElement("div", null,
+        /*#__PURE__*/React.createElement("div", { className: "announce-pill" },
+          /*#__PURE__*/React.createElement("span", { className: "dot" }),
+          "New: UI templates for every product type"
+        ),
         /*#__PURE__*/React.createElement("h1", {
           className: "hero__title"
-        }, "Paste a color, get a complete ", /*#__PURE__*/React.createElement("em", null, "design\u00A0system")),
+        }, "Design systems, templates & tokens ", /*#__PURE__*/React.createElement("em", null, "for\u00A0builders")),
         /*#__PURE__*/React.createElement("p", {
           className: "hero__sub"
-        }, "hextodesign generates your ",
+        }, "Paste a brand color and get export-ready ",
           /*#__PURE__*/React.createElement("span", {
             ref: twRef,
             style: { color: "var(--brand)", fontWeight: 600 }
           }, "design tokens"),
           /*#__PURE__*/React.createElement("span", { className: "tw-cursor" }),
-          " in 30 seconds."
+          ". Or pick from ready-made systems and UI templates."
         ),
         /*#__PURE__*/React.createElement("div", {
           className: "hex-input"
@@ -6762,9 +6863,247 @@ var {
     );
   }
 
+  // ============================================================
+  // PLATFORM PILLARS
+  // ============================================================
+  function PlatformPillars() {
+    const BoltIcon = () => React.createElement("svg", { width: 20, height: 20, viewBox: "0 0 24 24", fill: "currentColor" },
+      React.createElement("path", { d: "M13 2 3 14h7l-1 8 10-12h-7l1-8z" })
+    );
+    const GridIcon = () => React.createElement("svg", { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round" },
+      React.createElement("rect", { x: "3", y: "3", width: "7", height: "7", rx: "1" }),
+      React.createElement("rect", { x: "14", y: "3", width: "7", height: "7", rx: "1" }),
+      React.createElement("rect", { x: "3", y: "14", width: "7", height: "7", rx: "1" }),
+      React.createElement("rect", { x: "14", y: "14", width: "7", height: "7", rx: "1" })
+    );
+    const PaletteIcon = () => React.createElement("svg", { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round" },
+      React.createElement("circle", { cx: "12", cy: "12", r: "10" }),
+      React.createElement("circle", { cx: "8", cy: "9", r: "1.5", fill: "currentColor", stroke: "none" }),
+      React.createElement("circle", { cx: "15", cy: "8", r: "1.5", fill: "currentColor", stroke: "none" }),
+      React.createElement("circle", { cx: "16.5", cy: "14", r: "1.5", fill: "currentColor", stroke: "none" }),
+      React.createElement("path", { d: "M12 22c0 0-4-2-4-6h8c0 3-4 6-4 6z" })
+    );
+    const cards = [
+      {
+        stripe: "var(--brand)",
+        iconBg: "var(--brand-faint)", iconColor: "var(--brand)",
+        Icon: BoltIcon,
+        title: "Generate from color",
+        desc: "Paste any hex. Get a full design system — OKLCH palettes, type scale, spacing, and components in 30 seconds.",
+        tags: ["CSS vars", "Tailwind", "JSON", "SCSS"],
+      },
+      {
+        stripe: "oklch(0.72 0.17 165)",
+        iconBg: "oklch(0.72 0.17 165 / 0.12)", iconColor: "oklch(0.72 0.17 165)",
+        Icon: GridIcon,
+        title: "UI Templates",
+        desc: "Component sets and layouts tuned for specific product types — just bring your brand color.",
+        tags: ["Mobile app", "Website", "Dashboard", "Landing page"],
+      },
+      {
+        stripe: "oklch(0.78 0.14 60)",
+        iconBg: "oklch(0.78 0.14 60 / 0.12)", iconColor: "oklch(0.78 0.14 60)",
+        Icon: PaletteIcon,
+        title: "Ready-made systems",
+        desc: "Curated, production-ready design systems. Pick a visual style, copy the tokens, and ship without starting from scratch.",
+        tags: ["Midnight", "Forest", "Ocean", "Violet", "Ember"],
+      },
+    ];
+    return React.createElement("section", { className: "section section--tight" },
+      React.createElement("div", { className: "wrap" },
+        React.createElement("div", { className: "pillars" },
+          cards.map((c, i) => React.createElement("div", { className: "pillar-card", key: i },
+            React.createElement("div", { className: "pillar-card__stripe", style: { background: c.stripe } }),
+            React.createElement("div", { className: "pillar-card__icon", style: { background: c.iconBg, color: c.iconColor } },
+              React.createElement(c.Icon)
+            ),
+            React.createElement("div", { className: "pillar-card__title" }, c.title),
+            React.createElement("div", { className: "pillar-card__desc" }, c.desc),
+            React.createElement("div", { className: "pillar-card__tags" },
+              c.tags.map(t => React.createElement("span", { className: "tag", key: t }, t))
+            )
+          ))
+        )
+      )
+    );
+  }
+
+  // ============================================================
+  // TEMPLATE GALLERY
+  // ============================================================
+  function MobileArt() {
+    return React.createElement("div", { className: "tpl-art", style: { flexDirection: "row", gap: 8, padding: 12 } },
+      React.createElement("div", { className: "tpl-art-box", style: { width: 70, flexShrink: 0, padding: 8, display: "flex", flexDirection: "column", gap: 6 } },
+        React.createElement("div", { className: "tpl-art-line tpl-art-line--brand", style: { width: "60%", height: 4, borderRadius: 2 } }),
+        ...[0,1,2,3,4].map(i => React.createElement("div", { key: i, className: "tpl-art-line" + (i === 0 ? " tpl-art-line--brand" : ""), style: { opacity: i === 0 ? 1 : 0.5 } }))
+      ),
+      React.createElement("div", { style: { flex: 1, display: "flex", flexDirection: "column", gap: 7 } },
+        React.createElement("div", { className: "tpl-art-box", style: { height: 36, padding: "8px 10px", display: "flex", alignItems: "center", gap: 7 } },
+          React.createElement("div", { style: { width: 20, height: 20, borderRadius: "50%", background: "var(--brand)", opacity: 0.7, flexShrink: 0 } }),
+          React.createElement("div", { style: { flex: 1 } },
+            React.createElement("div", { className: "tpl-art-line", style: { marginBottom: 4 } }),
+            React.createElement("div", { className: "tpl-art-line", style: { width: "55%" } })
+          )
+        ),
+        React.createElement("div", { className: "tpl-art-box", style: { flex: 1, padding: 10, display: "flex", flexDirection: "column", gap: 5 } },
+          React.createElement("div", { className: "tpl-art-line tpl-art-line--brand", style: { width: "80%", height: 3 } }),
+          React.createElement("div", { className: "tpl-art-line" }),
+          React.createElement("div", { className: "tpl-art-line tpl-art-line--mid" }),
+          React.createElement("div", { style: { marginTop: 4, height: 20, background: "var(--brand)", opacity: 0.25, borderRadius: 4 } })
+        )
+      )
+    );
+  }
+  function LandingArt() {
+    return React.createElement("div", { className: "tpl-art" },
+      React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 2 } },
+        React.createElement("div", { className: "tpl-art-line tpl-art-line--brand", style: { width: 40, height: 4 } }),
+        React.createElement("div", { style: { display: "flex", gap: 6 } },
+          [0,1,2].map(i => React.createElement("div", { key: i, className: "tpl-art-line", style: { width: 24 } }))
+        )
+      ),
+      React.createElement("div", { className: "tpl-art-box", style: { padding: "14px 12px" } },
+        React.createElement("div", { className: "tpl-art-line tpl-art-line--brand", style: { width: "55%", height: 5, marginBottom: 7 } }),
+        React.createElement("div", { className: "tpl-art-line", style: { marginBottom: 4 } }),
+        React.createElement("div", { className: "tpl-art-line tpl-art-line--mid", style: { marginBottom: 10 } }),
+        React.createElement("div", { style: { display: "flex", gap: 8 } },
+          React.createElement("div", { style: { height: 22, width: 72, background: "var(--brand)", opacity: 0.8, borderRadius: 4 } }),
+          React.createElement("div", { className: "tpl-art-box", style: { height: 22, width: 60, border: "1px solid var(--line-2)" } })
+        )
+      ),
+      React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 7, marginTop: 2 } },
+        [0,1,2].map(i => React.createElement("div", { key: i, className: "tpl-art-box", style: { height: 36 } }))
+      )
+    );
+  }
+  function DashboardArt() {
+    return React.createElement("div", { className: "tpl-art", style: { flexDirection: "row", padding: 10 } },
+      React.createElement("div", { className: "tpl-art-box", style: { width: 44, flexShrink: 0, padding: 8, display: "flex", flexDirection: "column", gap: 8 } },
+        React.createElement("div", { className: "tpl-art-line tpl-art-line--brand", style: { height: 4 } }),
+        ...[0,1,2,3].map(i => React.createElement("div", { key: i, className: "tpl-art-line" }))
+      ),
+      React.createElement("div", { style: { flex: 1, marginLeft: 7, display: "flex", flexDirection: "column", gap: 7 } },
+        React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 7 } },
+          [["var(--brand)", 0.9], ["oklch(0.72 0.17 165)", 0.7], ["oklch(0.78 0.14 60)", 0.7]].map(([c, o], i) =>
+            React.createElement("div", { key: i, className: "tpl-art-box", style: { height: 28, display: "flex", alignItems: "center", justifyContent: "center" } },
+              React.createElement("div", { style: { width: "60%", height: 3, background: c, opacity: o, borderRadius: 2 } })
+            )
+          )
+        ),
+        React.createElement("div", { className: "tpl-art-box", style: { flex: 1, padding: "8px 10px", display: "flex", alignItems: "flex-end", gap: 5 } },
+          [0.4,0.65,0.5,0.8,0.6,0.9,0.7].map((h, i) =>
+            React.createElement("div", { key: i, style: { flex: 1, height: h * 56, background: "var(--brand)", opacity: 0.3 + i*0.08, borderRadius: "2px 2px 0 0" } })
+          )
+        )
+      )
+    );
+  }
+  function WebsiteArt() {
+    return React.createElement("div", { className: "tpl-art" },
+      React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 } },
+        React.createElement("div", { className: "tpl-art-line tpl-art-line--brand", style: { width: 44, height: 4 } }),
+        React.createElement("div", { style: { display: "flex", gap: 6 } },
+          [0,1,2,3].map(i => React.createElement("div", { key: i, className: "tpl-art-line", style: { width: 20 } }))
+        )
+      ),
+      React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 } },
+        React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 6 } },
+          React.createElement("div", { className: "tpl-art-line tpl-art-line--brand", style: { width: "75%", height: 5 } }),
+          React.createElement("div", { className: "tpl-art-line" }),
+          React.createElement("div", { className: "tpl-art-line tpl-art-line--mid" }),
+          React.createElement("div", { style: { marginTop: 4, height: 20, width: 70, background: "var(--brand)", opacity: 0.8, borderRadius: 4 } })
+        ),
+        React.createElement("div", { className: "tpl-art-box", style: { height: 68, display: "flex", alignItems: "center", justifyContent: "center" } },
+          React.createElement("div", { style: { width: 36, height: 36, borderRadius: "50%", border: "2px solid var(--brand)", opacity: 0.4 } })
+        )
+      ),
+      React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 7, marginTop: 6 } },
+        [0,1,2].map(i => React.createElement("div", { key: i, className: "tpl-art-box", style: { height: 28 } }))
+      )
+    );
+  }
+
+  function TemplateGallery() {
+    const items = [
+      { name: "Mobile App",    tags: "nav · cards · forms · modals",    Art: MobileArt,    free: true  },
+      { name: "Landing Page",  tags: "hero · features · pricing · cta", Art: LandingArt,   free: true  },
+      { name: "Dashboard",     tags: "sidebar · charts · tables · stats",Art: DashboardArt, free: false },
+      { name: "Website",       tags: "header · blog · contact · about",  Art: WebsiteArt,   free: true  },
+    ];
+    return React.createElement("section", { className: "section", id: "templates" },
+      React.createElement("div", { className: "wrap" },
+        React.createElement("div", { className: "section-head" },
+          React.createElement("div", null,
+            React.createElement("span", {
+              className: "nav__pill",
+              style: { marginBottom: 10, display: "inline-flex" }
+            }, "Templates"),
+            React.createElement("h2", { className: "section-title" }, "Built for every ", React.createElement("em", null, "product type")),
+            React.createElement("p", { className: "section-sub" }, "Component sets tuned for specific products — just add your brand color.")
+          ),
+          React.createElement("a", { className: "btn btn--ghost btn--small", href: "#" },
+            "Browse all ", React.createElement(PP.Icon.arrow, { className: "arr" })
+          )
+        ),
+        React.createElement("div", { className: "gallery", style: { gridTemplateColumns: "repeat(4, 1fr)" } },
+          items.map((t, i) => React.createElement("div", { className: "tpl card--hover", key: i },
+            React.createElement("div", { className: "tpl__art" }, React.createElement(t.Art)),
+            React.createElement("div", { className: "tpl__meta" },
+              React.createElement("div", null,
+                React.createElement("div", { className: "tpl__name" }, t.name),
+                React.createElement("div", { className: "tpl__tags" }, t.tags)
+              ),
+              React.createElement("div", { className: t.free ? "tpl__price tpl__free" : "tpl__price" }, t.free ? "Free" : "Pro")
+            )
+          ))
+        )
+      )
+    );
+  }
+
+  // ============================================================
+  // SYSTEMS GALLERY
+  // ============================================================
+  function SystemsGallery() {
+    const systems = [
+      { name: "Midnight",  desc: "deep navy · indigo",   colors: ["#0f172a","#1e293b","#6366f1","#a5b4fc"] },
+      { name: "Forest",    desc: "dark green · emerald",  colors: ["#052e16","#166534","#22c55e","#bbf7d0"] },
+      { name: "Parchment", desc: "warm stone · minimal",  colors: ["#fafaf9","#d6d3d1","#78716c","#1c1917"] },
+      { name: "Ocean",     desc: "navy · sky blue",       colors: ["#0c1a2e","#0369a1","#38bdf8","#e0f2fe"] },
+      { name: "Violet",    desc: "bold purple · editorial",colors: ["#2d1b69","#7c3aed","#a78bfa","#ede9fe"] },
+      { name: "Ember",     desc: "warm orange · energetic",colors: ["#431407","#c2410c","#fb923c","#fed7aa"] },
+    ];
+    return React.createElement("section", { className: "section", id: "systems" },
+      React.createElement("div", { className: "wrap" },
+        React.createElement("div", { className: "section-head" },
+          React.createElement("div", null,
+            React.createElement("span", {
+              className: "nav__pill",
+              style: { marginBottom: 10, display: "inline-flex" }
+            }, "Ready-made"),
+            React.createElement("h2", { className: "section-title" }, "Pick a system, ", React.createElement("em", null, "start building")),
+            React.createElement("p", { className: "section-sub" }, "Curated design systems with real palettes, type scales, and tokens. Copy and ship.")
+          ),
+          React.createElement("a", { className: "btn btn--ghost btn--small", href: "#" },
+            "View all ", React.createElement(PP.Icon.arrow, { className: "arr" })
+          )
+        ),
+        React.createElement("div", { className: "systems-grid" },
+          systems.map((s, i) => React.createElement("div", { className: "system-card", key: i },
+            React.createElement("div", { className: "system-card__swatches" },
+              s.colors.map((c, j) => React.createElement("div", { key: j, className: "system-card__swatch", style: { background: c } }))
+            ),
+            React.createElement("div", { className: "system-card__name" }, s.name),
+            React.createElement("div", { className: "system-card__desc" }, s.desc)
+          ))
+        )
+      )
+    );
+  }
+
   function App() {
     PP.useReveal();
-    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Nav, null), /*#__PURE__*/React.createElement(Hero, null), /*#__PURE__*/React.createElement(CodePreview, null), /*#__PURE__*/React.createElement(Playground, null), /*#__PURE__*/React.createElement(Bento, null), /*#__PURE__*/React.createElement(Pricing, null), /*#__PURE__*/React.createElement(FAQ, null), /*#__PURE__*/React.createElement(CTA, null), /*#__PURE__*/React.createElement(Footer, null), /*#__PURE__*/React.createElement(PPTweaks, null));
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Nav, null), /*#__PURE__*/React.createElement(Hero, null), /*#__PURE__*/React.createElement(PlatformPillars, null), /*#__PURE__*/React.createElement(TemplateGallery, null), /*#__PURE__*/React.createElement(SystemsGallery, null), /*#__PURE__*/React.createElement(CodePreview, null), /*#__PURE__*/React.createElement(Playground, null), /*#__PURE__*/React.createElement(Bento, null), /*#__PURE__*/React.createElement(Pricing, null), /*#__PURE__*/React.createElement(FAQ, null), /*#__PURE__*/React.createElement(CTA, null), /*#__PURE__*/React.createElement(Footer, null), /*#__PURE__*/React.createElement(PPTweaks, null));
   }
   ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
 
