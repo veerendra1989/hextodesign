@@ -7025,10 +7025,30 @@ var {
 
   function TemplateGallery() {
     const items = [
-      { name: "Mobile App",    tags: "nav · cards · forms · modals",    Art: MobileArt,    free: true  },
-      { name: "Landing Page",  tags: "hero · features · pricing · cta", Art: LandingArt,   free: true  },
-      { name: "Dashboard",     tags: "sidebar · charts · tables · stats",Art: DashboardArt, free: false },
-      { name: "Website",       tags: "header · blog · contact · about",  Art: WebsiteArt,   free: true  },
+      {
+        name: "Mobile App",
+        tags: "nav · cards · forms · modals",
+        img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&h=450&fit=crop&q=80",
+        free: true
+      },
+      {
+        name: "Landing Page",
+        tags: "hero · features · pricing · cta",
+        img: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&h=450&fit=crop&q=80",
+        free: true
+      },
+      {
+        name: "Dashboard",
+        tags: "sidebar · charts · tables · stats",
+        img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=450&fit=crop&q=80",
+        free: false
+      },
+      {
+        name: "Website",
+        tags: "header · blog · contact · about",
+        img: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=600&h=450&fit=crop&q=80",
+        free: true
+      },
     ];
     return React.createElement("section", { className: "section", id: "templates" },
       React.createElement("div", { className: "wrap" },
@@ -7038,7 +7058,7 @@ var {
               className: "nav__pill",
               style: { marginBottom: 10, display: "inline-flex" }
             }, "Templates"),
-            React.createElement("h2", { className: "section-title" }, "Built for every ", React.createElement("em", null, "product type")),
+            React.createElement("h2", { className: "section-title" }, "Built for every ", React.createElement("em", null, "product type")),
             React.createElement("p", { className: "section-sub" }, "Component sets tuned for specific products — just add your brand color.")
           ),
           React.createElement("a", { className: "btn btn--ghost btn--small", href: "#" },
@@ -7047,7 +7067,13 @@ var {
         ),
         React.createElement("div", { className: "gallery", style: { gridTemplateColumns: "repeat(4, 1fr)" } },
           items.map((t, i) => React.createElement("div", { className: "tpl card--hover", key: i },
-            React.createElement("div", { className: "tpl__art" }, React.createElement(t.Art)),
+            React.createElement("div", { className: "tpl__art" },
+              React.createElement("img", {
+                src: t.img,
+                alt: t.name,
+                style: { width: "100%", height: "100%", objectFit: "cover", objectPosition: "top", display: "block" }
+              })
+            ),
             React.createElement("div", { className: "tpl__meta" },
               React.createElement("div", null,
                 React.createElement("div", { className: "tpl__name" }, t.name),
@@ -7060,7 +7086,6 @@ var {
       )
     );
   }
-
   // ============================================================
   // SYSTEMS GALLERY
   // ============================================================
