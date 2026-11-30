@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>[hidden]{display:none!important}</style>
+<title>UI Design Glossary</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work reference
+   IDEA an interface taken apart, every part tagged with its name
+   PICTURE a labelled app screen whose parts link to their definitions
+   COLOUR sky field, white, deep ink, orange for the name tags
+   TYPE Outfit + Inter
+   LAYOUT title and search, labelled screen, then filter bar and card grid; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e9f2fa);--mut:light-dark(#4b5f77,#a3b8cc);--line:light-dark(#cfdbe6,#2b4058);--surf:light-dark(#fff,#13243a);--stage:light-dark(#e9f4fb,#0f1f33);--sky:light-dark(#4fb3e8,#174a6b);--pri:light-dark(#1268a3,#63bff0);--onpri:light-dark(#fff,#08203a);--tint:light-dark(#cfe8f7,#1d4a6b);--ac:#ff7a1a;--ok:light-dark(#19804f,#4cc38a);--bad:light-dark(#c0322b,#ff7d73);--fill:light-dark(#b9cbdb,#3c5672)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.02em;margin:0}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:auto}
+.hero{background:var(--sky);color:light-dark(#10223a,#fff);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.25rem);padding-bottom:2.25rem}
+.top{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end;justify-content:space-between;margin-bottom:24px}
+h1{font-size:clamp(34px,5vw,52px)}
+.top p{margin:0;max-width:46ch}
+.map{background:var(--surf);color:var(--ink);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:150px minmax(0,1fr);font-size:14px}
+.map a{color:inherit;text-decoration:none;position:relative;display:block;padding:10px 14px;outline:1px dashed transparent;outline-offset:-4px}
+.map a:hover,.map a:focus-visible{outline:2px solid var(--ac)}
+.tag{display:inline-block;background:var(--ac);color:#10223a;font:600 13px/1 Inter,sans-serif;padding:4px 7px;border-radius:4px;white-space:nowrap}
+.map .nav{grid-column:1/-1;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap}
+.map .sb{border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.map .main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:4px;padding:8px}
+.map .w{grid-column:1/-1}
+.map .sp{margin-left:auto}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
+.bar .in{display:grid;gap:10px}
+.q{display:flex;gap:12px;align-items:center}
+#q{flex:1;font:16px Inter,sans-serif;padding:11px 14px;border:1px solid var(--mut);border-radius:8px;background:var(--surf);color:var(--ink)}
+#n{white-space:nowrap;color:var(--mut);font-size:14px}
+#f{display:flex;gap:6px;overflow-x:auto;padding:3px}
+#f button{flex:none;font:500 14px Inter,sans-serif;min-height:40px;padding:0 13px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+#f button:hover{border-color:var(--pri)}
+#f [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+section.s{padding-block:40px 0}
+.s h2{font-size:30px}
+.s>p{margin:6px 0 18px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px}
+.t{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surf);scroll-margin-top:150px}
+.t:target{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.tx{padding:14px 16px 16px}
+.t h3{font-size:19px}
+.t p{margin:6px 0 0;font-size:15px}
+.t .aka{color:var(--mut);font-size:13px;margin-top:4px}
+.pv{height:184px;background:var(--stage);position:relative;overflow:hidden;display:grid;place-items:center;padding:14px;font-size:13px;line-height:1.35;isolation:isolate}
+#none{padding:60px 0}
+footer{padding-block:48px;color:var(--mut);font-size:14px}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+/* preview kit */
+.pv button,.pv input,.pv select,.pv textarea{font:inherit;color:inherit}
+.r{display:flex;align-items:center;gap:8px}
+.k{display:flex;flex-direction:column;gap:8px}
+.r>i:empty{flex-shrink:0}
+.c{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:12px}
+.x{background:var(--pri);color:var(--onpri);border-radius:4px;display:grid;place-items:center}
+.ln{display:block;height:6px;border-radius:3px;background:var(--fill)}
+.b{display:inline-block;border:1px solid var(--pri);background:var(--pri);color:var(--onpri)!important;border-radius:6px;padding:7px 13px;font-weight:500;text-align:center;white-space:nowrap}
+button.b,[data-tog],[data-one]{cursor:pointer}
+.b.o{background:none;color:var(--pri)!important}
+.b.g{background:none;border-color:transparent;color:var(--pri)!important}
+.b.d{background:var(--bad);border-color:var(--bad);color:light-dark(#fff,#2a0806)!important}
+.b.s{padding:3px 8px}
+.in2{border:1px solid var(--mut);background:var(--surf);border-radius:6px;padding:7px 10px;width:190px}
+.fr{width:226px;height:148px;background:var(--surf);border:1px solid var(--line);border-radius:8px;overflow:hidden;position:relative}
+.ph{width:98px;height:154px;background:var(--surf);border:2px solid var(--ink);border-radius:14px;overflow:hidden;position:relative}
+.ab{position:absolute}
+.dim{position:absolute;inset:0;background:#0b172699}
+.pv:not(.on)>.hide,.pv:not(.on) .hide{visibility:hidden}
+.one{display:flex}
+.one button{background:none;border:0;padding:7px 10px}
+.tabs{border-bottom:1px solid var(--line)}
+.tabs .on{box-shadow:inset 0 -2px var(--pri);color:var(--pri);font-weight:600}
+.seg{border:1px solid var(--mut);border-radius:8px;overflow:hidden}
+.seg .on{background:var(--pri);color:var(--onpri)}
+.chips{gap:6px;flex-wrap:wrap;justify-content:center}
+.chips button{border:1px solid var(--mut);border-radius:99px;padding:4px 11px}
+.chips .on{background:var(--tint);border-color:var(--pri)}
+.stk{flex-direction:column}
+.stk button{text-align:left;border-radius:6px}
+.stk .on{background:var(--tint)}
+.sw{width:46px;height:26px;border-radius:99px;border:0;background:var(--fill);padding:3px}
+.sw::after{content:"";display:block;width:20px;height:20px;border-radius:50%;background:#fff;transition:.15s}
+.sw.on{background:var(--pri)}
+.sw.on::after{transform:translateX(20px)}
+.av{width:38px;height:38px;border-radius:50%;background:var(--tint);color:var(--ink);display:grid;place-items:center;font-weight:600;flex:none;position:relative}
+.bd{background:var(--bad);color:light-dark(#fff,#2a0806);border-radius:99px;padding:1px 7px;font-weight:600;font-size:13px}
+.note{border:1px solid;border-radius:8px;padding:9px 12px;background:var(--surf)}
+.mut{color:var(--mut)}
+.big{font:600 34px/1.1 Outfit,sans-serif}
+.pv table{border-collapse:collapse;background:var(--surf)}
+.pv td,.pv th{padding:5px 10px;border:1px solid var(--line);text-align:left}
+.img{background:linear-gradient(#8fd0f2 60%,#4d9a6a 60%);border-radius:6px}
+.zoom:hover{transform:scale(1.1)}
+.zoom{transition:transform .2s}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes sh{50%{opacity:.35}}
+@keyframes mv{from{transform:translateX(0)}to{transform:translateX(130px)}}
+@keyframes marq{to{transform:translateX(-50%)}}
+.mv{width:26px;height:26px;animation:mv 1.8s infinite alternate}
+@media(prefers-reduced-motion:reduce){.pv *{animation:none!important;transition:none!important}}
+@media(max-width:600px){.map{grid-template-columns:minmax(0,1fr)}.map .sb{border-right:0;border-bottom:1px solid var(--line);flex-direction:row}.map a{padding:8px 10px}.hide-s{display:none}.s h2{font-size:26px}}
+</style>
+<header class="hero band"><div class="in">
+<div class="top"><h1>UI Design Glossary</h1><p>Find the word for the thing you can see. Pick a tagged part of the screen below, or search every term.</p></div>
+<div class="map" aria-label="Labelled example screen">
+<div class="nav"><a href="#t-logo"><span class="tag">Logo</span></a><a href="#t-navigation-bar"><span class="tag">Navigation bar</span></a><a class="sp" href="#t-search-field"><span class="tag">Search field</span></a><a href="#t-badge"><span class="tag">Badge</span></a><a href="#t-avatar"><span class="tag">Avatar</span></a></div>
+<a class="sb" href="#t-sidebar"><span><span class="tag">Sidebar</span></span><span class="hide-s">Overview<br>Projects<br>Reports<br>Team</span></a>
+<div class="main">
+<a class="w" href="#t-breadcrumb"><span class="tag">Breadcrumb</span> <span class="mut">Home / Reports / June</span></a>
+<a class="w" href="#t-tabs" style="border-bottom:1px solid var(--line)"><span class="tag">Tabs</span> &nbsp; <b>Summary</b> &nbsp; Visitors</a>
+<a href="#t-stat-card"><span class="tag">Stat card</span><br><b class="big">4,820</b></a>
+<a href="#t-line-chart"><span class="tag">Line chart</span><svg viewBox="0 0 120 40" style="width:100%;height:44px;display:block" preserveAspectRatio="none"><path d="M2 34 25 26 48 29 72 14 95 18 118 4" fill="none" stroke="var(--pri)" stroke-width="3"/></svg></a>
+<a href="#t-progress-bar"><span class="tag">Progress bar</span><span style="display:block;margin-top:18px;height:10px;border-radius:9px;background:linear-gradient(90deg,var(--pri) 64%,var(--fill) 64%)"></span></a>
+<a class="w" href="#t-alert-banner" style="background:var(--tint);border-radius:8px"><span class="tag">Alert banner</span> Your trial ends in 5 days.</a>
+<a href="#t-toggle-switch"><span class="tag">Toggle</span><br><span class="sw on" style="display:inline-block;margin-top:8px"></span></a>
+<a href="#t-chip"><span class="tag">Chip</span><br><span style="display:inline-block;margin-top:8px;border:1px solid var(--mut);border-radius:99px;padding:2px 10px">Design</span></a>
+<a href="#t-call-to-action"><span class="tag">CTA</span><br><span class="b" style="margin-top:8px;padding-inline:10px">Upgrade</span></a>
+</div></div></div></header>
+<div class="bar band"><div class="in"><div class="q"><input id="q" type="search" placeholder="Search terms, e.g. popup or spacing" aria-label="Search terms"><span id="n" role="status"></span></div><div id="f" role="group" aria-label="Filter by category"></div></div></div>
+<main class="band"><div class="in" id="out"></div><div class="in" id="none" hidden><h2>No matching term</h2><p>Try a simpler word, or describe what it does, such as “popup” or “loading”.</p><button class="b" id="clr" style="font:inherit">Clear search</button></div></main>
+<footer class="band"><div class="in">Names and figures inside the previews are samples. Many previews respond to clicks, hover or typing.</div></footer>
+<script>
+{
+const L=(...w)=>w.map(x=>`<i class="ln" style="width:${x}%"></i>`).join('');
+const B=(t,c='',a='')=>a?`<button type="button" class="b ${c}" ${a}>${t}</button>`:`<span class="b ${c}">${t}</span>`;
+const C=(h,s='')=>`<div class="c" style="${s}">${h}</div>`;
+const R=(h,s='')=>`<div class="r" style="${s}">${h}</div>`;
+const K=(h,s='')=>`<div class="k" style="${s}">${h}</div>`;
+const X=(s,h='')=>`<div class="x" style="${s}">${h}</div>`;
+const A=(s,h='')=>`<div class="ab" style="${s}">${h}</div>`;
+const F=h=>`<div class="fr">${h}</div>`;
+const P=h=>`<div class="ph">${h}</div>`;
+const body=(s='')=>K(L(70,95,88,60),'padding:14px;'+s);
+const one=(c,a,i=0)=>`<div class="one ${c}">${a.map((x,j)=>`<button type="button" data-one aria-pressed="${i==j}" class="${i==j?'on':''}">${x}</button>`).join('')}</div>`;
+const tog=t=>B(t,'s','data-tog');
+const S=(h,w=200,y=130)=>`<svg viewBox="0 0 ${w} ${y}" width="${w}" height="${y}" fill="none" stroke="currentColor" stroke-width="2" font-size="13">${h}</svg>`;
+const T=(x,y,t,e='')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" ${e}>${t}</text>`;
+const I=(p,z=26)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const mag=I('<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',18);
+const heart='<path d="M12 20 4 12a5 5 0 0 1 8-6 5 5 0 0 1 8 6z"/>';
+const home='<path d="M4 11 12 4l8 7v9H4z"/>';
+const bell='<path d="M6 17V10a6 6 0 0 1 12 0v7zM4 17h16M10 21h4"/>';
+const user='<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>';
+const burger='<path d="M4 7h16M4 12h16M4 17h16"/>';
+const img=(w,h,s='')=>`<div class="img" style="width:${w};height:${h};${s}"></div>`;
+const field=(l,h,e='')=>K(`<label style="font-weight:500">${l}</label>${h}${e}`,'gap:4px');
+const inp=(v,a='')=>`<input class="in2" aria-label="Example input" ${v?`value="${v}"`:''} ${a}>`;
+const two=(a,b,la,lb)=>R(K(a+`<span class="mut">${la}</span>`,'align-items:center;width:104px')+K(b+`<span class="mut">${lb}</span>`,'align-items:center;width:104px'),'align-items:end;text-align:center');
+const sh=s=>X('width:74px;height:74px;'+s);
+const type=(s,t='Design')=>`<div style="font:500 34px/1.2 Outfit,sans-serif;text-align:center;${s}">${t}</div>`;
+const anim=(s)=>`<div style="width:156px"><div class="x mv" style="${s}"></div></div>`;
+const cells=(n,s='')=>Array.from({length:n},(_,i)=>X('min-height:26px;'+s,i+1)).join('');
+const bars=[40,70,55,95,80];
+const D=[
+['Layout','How a page is divided and arranged.',[
+['Header','masthead, top bar','The strip at the top of a page, usually holding the logo, navigation and account actions.',F(X('height:34px;border-radius:0','Header')+body())],
+['Footer','page bottom','The closing area of a page, with links, contact details and legal information.',F(body()+A('inset:auto 0 0',X('height:42px;border-radius:0','Footer')))],
+['Hero section','banner, above-the-fold block','The large opening area of a landing page: headline, short pitch, main button and often an image.',F(K('<b style="font-size:17px">Plan trips faster</b>'+L(50)+B('Start free','s'),'padding:26px 14px;background:var(--tint);height:100%;align-items:center'))],
+['Sidebar','side panel, side rail','A vertical column beside the main content, used for navigation, filters or extra details.',F(R(X('width:64px;height:148px;border-radius:0','Sidebar')+`<div style="flex:1">${body()}</div>`,'gap:0;align-items:start'))],
+['Main content','body area','The primary region of the page, separate from header, sidebar and footer.',F(X('height:22px;border-radius:0;background:var(--fill)')+X('margin:10px;height:102px','Main content'))],
+['Section','band, block','A horizontal slice of a page that covers one topic.',F(['Features','Pricing','Reviews'].map((x,i)=>X('height:49px;border-radius:0;color:var(--ink);background:var('+(i%2?'--surf':'--tint')+')',x)).join(''))],
+['Container','wrapper, max-width box','An invisible box that limits content width and keeps it centred on wide screens.',F(A('inset:0 36px;border:2px dashed var(--ac)',body()))],
+['Grid','columns and rows','Two-dimensional layout that lines content up in columns and rows.',`<div style="display:grid;grid-template-columns:repeat(3,56px);gap:8px">${cells(6,'height:44px')}</div>`],
+['Column grid','12-column layout','Evenly spaced vertical guides designers align elements to, commonly 12 on desktop and 4 on mobile.',F(`<div style="display:grid;grid-template-columns:repeat(12,1fr);gap:4px;padding:0 8px;height:100%">${'<div style="background:var(--tint)"></div>'.repeat(12)}</div>`)],
+['Flexbox','flex layout','CSS layout along one direction, either a row or a column, with control over spacing and alignment.',F(R(cells(3,'width:34px;height:50px'),'justify-content:space-between;padding:48px 12px'))],
+['Gutter','column gap','The empty space between columns or grid cells.',R(X('width:60px;height:110px')+'<div style="width:34px;height:110px;background:repeating-linear-gradient(45deg,var(--ac) 0 2px,transparent 2px 7px)"></div>'+X('width:60px;height:110px'),'gap:0')],
+['Margin','outer spacing','Space outside an element that pushes neighbours away.',`<div style="padding:26px;background:repeating-linear-gradient(45deg,var(--ac) 0 2px,transparent 2px 8px)">${X('width:120px;height:66px','Element')}</div>`],
+['Padding','inner spacing','Space inside an element, between its edge and its content.',`<div style="border:2px solid var(--pri);padding:26px;background:repeating-linear-gradient(45deg,var(--ac) 0 2px,transparent 2px 8px)"><div style="background:var(--surf);padding:14px 22px">Content</div></div>`],
+['Box model','content, padding, border, margin','The nested layers that make up every web element’s size.',`<div style="border:1px dashed var(--ac);padding:4px 24px 22px">margin<div style="border:4px solid var(--pri);background:var(--tint);padding:4px 24px 20px">padding<div class="c" style="padding:8px">content</div></div></div>`],
+['White space','negative space','Empty area left on purpose so content is easier to read and focus on.',two(C(L(100,100,100,100,100,100).replaceAll('6px','6px'),'width:92px;padding:4px;display:grid;gap:3px'),C(K(L(60,90)),'width:92px;padding:26px 18px'),'Crowded','With space')],
+['Alignment','left, centre, right','Lining elements up along a shared edge or centre line.',R([['start','Left'],['center','Centre'],['end','Right']].map(x=>K(X('width:54px;height:10px')+X('width:34px;height:10px')+X('width:44px;height:10px')+x[1],'align-items:'+x[0])).join(''),'gap:26px')],
+['Breakpoint','media query','The screen width at which a layout changes to suit a different device.',R(X('width:34px;height:60px','SM')+X('width:64px;height:76px','MD')+X('width:104px;height:92px','LG'),'align-items:end')],
+['Responsive design','fluid layout','A design that rearranges itself to fit any screen size.',R(C(`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px">${cells(3)}</div>`,'width:140px')+C(`<div style="display:grid;gap:5px">${cells(3)}</div>`,'width:56px;padding:8px'))],
+['Above the fold','first screen','Everything visible before the visitor scrolls.',F(X('height:84px;border-radius:0','Visible first')+'<div style="border-top:2px dashed var(--ac);padding:8px;text-align:center" class="mut">Below the fold</div>')],
+['Sticky element','sticky header, pinned','An element that scrolls normally, then stays pinned to an edge. Scroll the preview.',`<div class="fr" tabindex="0" style="overflow:auto">${K(L(90,70),'padding:14px')}<div class="x" style="position:sticky;top:0;height:30px;border-radius:0">Sticky</div>${body()+body()+body()}</div>`],
+['Split screen','two-pane layout','A layout divided into two side-by-side areas of similar weight.',F(R(X('width:50%;height:148px;border-radius:0','Image')+X('width:50%;height:148px;border-radius:0;background:none;color:var(--ink)','Form'),'gap:0'))],
+['Master-detail','list-detail view','A list on one side, with the selected item’s details on the other.',F(R(`<div style="width:80px;height:148px;border-right:1px solid var(--line)">${one('stk',['Inbox','Sent','Drafts'])}</div>`+`<div style="flex:1">${body()}</div>`,'gap:0;align-items:start'))],
+['Bento grid','bento layout','A mosaic of boxes in mixed sizes, named after the Japanese lunch box.',`<div style="display:grid;grid-template:repeat(3,44px)/repeat(4,50px);gap:6px">${X('grid-area:1/1/3/3')+X('grid-area:1/3/2/5;background:var(--ac)')+X('grid-area:2/3/4/4;background:var(--tint)')+X('grid-area:2/4')+X('grid-area:3/1/4/3;background:var(--fill)')+X('grid-area:3/4;background:var(--ac)')}</div>`],
+['Masonry layout','Pinterest-style grid','Columns of items with different heights, packed without row gaps.',R([[50,70],[80,40],[36,84]].map(a=>K(a.map(h=>X(`width:56px;height:${h}px`)).join(''),'gap:6px')).join(''),'align-items:start;gap:6px')],
+['Z-index','stacking order, layers','Which element sits in front when several overlap.',`<div style="position:relative;width:170px;height:130px">${[['--fill',1],['--pri',2],['--ac',3]].map((x,i)=>A(`left:${i*36}px;top:${i*24}px;width:92px;height:78px;border-radius:8px;background:var(${x[0]});padding:6px 10px;color:#10223a;font-weight:600`,x[1])).join('')}</div>`],
+['Aspect ratio','16:9, 4:3, 1:1','The proportion of width to height.',R(X('width:96px;height:54px','16:9')+X('width:64px;height:48px','4:3')+X('width:48px;height:48px','1:1'))],
+['F-pattern','scan pattern, Z-pattern','The path eyes often take on text pages: across the top, across again, then down the left.',S('<path d="M30 20h140M30 60h90M30 20v96" stroke="var(--ac)" stroke-width="12" stroke-linecap="round"/>')],
+['Divider','separator, rule','A thin line that separates groups of content.',K('<span>Profile</span><hr style="width:100%;margin:0;border:0;border-top:1px solid var(--mut)"><span>Billing</span>','width:180px')]
+]],
+['Navigation','Ways people move around a product.',[
+['Navigation bar','navbar, menu bar','The main row of links to the top-level parts of a site.',C(R('<b>Orbit</b><span>Home</span><span>Work</span>'+B('Join','s'),'gap:14px'))],
+['Hamburger menu','menu icon, three lines','A three-line icon that reveals hidden navigation. Click it.',`<button type="button" data-tog class="c" aria-label="Toggle menu">${I(burger)}</button>`+`<div class="c hide ab" style="left:60%;top:30px">Home<br>Work<br>Contact</div>`,1],
+['Breadcrumb','breadcrumb trail','A path showing where the current page sits in the site.','<div><span style="color:var(--pri)">Home</span> / <span style="color:var(--pri)">Shoes</span> / <b>Running</b></div>'],
+['Tabs','tab bar, tabbed view','Labels that switch between related panels in the same place.',one('tabs',['Overview','Files','Activity'])],
+['Segmented control','button toggle group','A compact set of joined options where one is selected, often to change view.',one('seg',['Day','Week','Month'],1)],
+['Bottom navigation','tab bar, bottom bar','Mobile navigation fixed at the bottom, with three to five destinations.',P(K(L(80,60),'padding:24px 10px')+A('inset:auto 0 0;border-top:1px solid var(--line);padding:6px',R(I(home,20)+mag+I(user,20),'justify-content:space-around')))],
+['Dropdown menu','action menu, pull-down','A list of actions that opens from a button.',K(tog('Options')+'<div class="c hide" style="padding:6px 14px;line-height:1.8">Rename<br>Duplicate<br>Archive</div>','align-items:start'),1],
+['Mega menu','large dropdown','A wide dropdown that shows many links grouped in columns.',C(R(['Women|Dresses|Tops|Shoes','Men|Shirts|Jeans|Boots','Kids|Toys|Books|Coats'].map(x=>{const a=x.split('|');return `<div><b>${a[0]}</b><br>${a.slice(1).join('<br>')}</div>`}).join(''),'gap:24px'))],
+['Context menu','right-click menu','A menu of actions for the item you right-clicked or long-pressed.',img('190px','130px')+A('left:45%;top:50px','<div class="c" style="padding:6px 14px;line-height:1.7">Open<br>Copy<br>Delete</div>')],
+['Kebab menu','three vertical dots, overflow menu','Three stacked dots that hide extra actions for an item.',C(R('<span>Report.pdf</span><b style="font-size:22px;line-height:1">&#8942;</b>','gap:60px'))],
+['Meatball menu','three horizontal dots, more','Three dots in a row that open more options.',C(R('<span>New post</span><b style="font-size:22px;line-height:1">&#8943;</b>','gap:60px'))],
+['Navigation drawer','off-canvas menu','A panel that slides in from the side with navigation links.',P(body('padding:24px 8px')+'<div class="dim"></div>'+A('inset:0 30px 0 0;background:var(--surf);padding:20px 10px;line-height:2','Home<br>Saved<br>Help'))],
+['Navigation rail','icon sidebar','A slim vertical bar of icons, common on tablets and desktop apps.',F(R(K(I(home,20)+mag+I(bell,20)+I(user,20),'padding:14px 12px;gap:13px;border-right:1px solid var(--line);height:148px')+`<div style="flex:1">${body()}</div>`,'gap:0;align-items:start'))],
+['Pagination','page numbers','Controls that split a long list into numbered pages.',one('chips',['1','2','3','4','Next'],1)],
+['Infinite scroll','endless feed','More items load automatically as you near the end of a list.',F(K(L(90,70,90,70,90),'padding:14px')+'<div class="mut" style="text-align:center">Loading more…</div>'+A('inset:auto 0 0;height:20px;background:var(--tint)'))],
+['Load more','show more button','A button that adds the next batch of items when pressed.',K(C(L(100),'width:170px')+C(L(100),'width:170px')+B('Load more','o'),'align-items:center')],
+['Stepper','step indicator, wizard steps','Shows progress through an ordered, multi-step task.',R(['✓','2','3'].map((x,i)=>`<span class="av" style="${i<2?'background:var(--pri);color:var(--onpri)':''}">${x}</span>`).join('<i style="width:30px;height:2px;background:var(--fill)"></i>'),'gap:4px')],
+['Link','hyperlink, anchor text','Text that takes you to another page or place.','<span>Read our <span style="color:var(--pri);text-decoration:underline">privacy policy</span>.</span>'],
+['Anchor link','jump link','A link that moves to a specific section on the same page.',F(R('<span style="color:var(--pri)">Intro</span><span style="color:var(--pri);text-decoration:underline">Pricing ↓</span>','padding:10px;gap:20px')+K(L(90,60),'padding:8px 10px')+X('margin:10px;height:54px','Pricing'))],
+['Table of contents','on-this-page menu, TOC','A list of a page’s sections, usually highlighting the one in view.',one('stk',['Getting started','Install','Examples'],1)],
+['Back to top','scroll-to-top button','A floating button that returns you to the top of a long page.',F(body()+A('right:10px;bottom:10px',X('width:34px;height:34px;border-radius:50%','↑')))],
+['Command palette','quick launcher, Cmd+K','A searchable popup for running any action from the keyboard.',C(inp('new')+'<div style="background:var(--tint);padding:5px 10px;margin-top:8px;border-radius:5px">New project</div><div style="padding:5px 10px">New invoice</div>')],
+['Skip link','skip to content','A hidden link, revealed by keyboard focus, that jumps past navigation.',F(A('left:8px;top:8px','<span class="b s" style="outline:3px solid var(--ac)">Skip to content</span>')+body('padding-top:54px'))],
+['Information architecture','IA, sitemap','How content is grouped, named and connected.',S('<rect x="72" y="6" width="56" height="28"/><rect x="6" y="90" width="56" height="28"/><rect x="72" y="90" width="56" height="28"/><rect x="138" y="90" width="56" height="28"/><path d="M100 34v56M34 90V62h132v28"/>')]
+]],
+['Buttons and actions','Things people press to make something happen.',[
+['Primary button','main action, filled button','The most prominent button, for the main action in a view.',B('Save changes')],
+['Secondary button','outline button','A quieter button for alternative actions.',B('Cancel','o')],
+['Ghost button','text button, tertiary','A button without fill or border, for low-priority actions.',B('Learn more','g')],
+['Destructive button','danger button','A button, usually red, for actions that delete or cannot be undone.',B('Delete account','d')],
+['Call to action','CTA','The button or link that asks people to take the step you most want.',K('<b style="font-size:17px">Ready to start?</b>'+B('Start free trial'),'align-items:center')],
+['Icon button','icon-only button','A button with only an icon. It needs an accessible label.',`<button type="button" class="c" data-one aria-label="Like">${I(heart)}</button>`],
+['Floating action button','FAB','A round button floating above content for a screen’s main action.',P(body('padding:20px 10px')+A('right:8px;bottom:10px',X('width:38px;height:38px;border-radius:50%;font-size:24px','+')))],
+['Split button','button with dropdown','A main action joined to an arrow that offers related actions.',R(B('Publish','','')+B('▾'),'gap:1px')],
+['Button group','joined buttons','Related buttons shown together as one unit.',R(B('Copy','o')+B('Cut','o')+B('Paste','o'),'gap:0')],
+['Button states','hover, active, focus, disabled','How a button looks in each situation.',R(B('Default')+`<span class="b" style="filter:brightness(.8)">Hover</span><span class="b" style="outline:3px solid var(--ac);outline-offset:2px">Focus</span><span class="b" style="opacity:.45">Disabled</span>`,'flex-wrap:wrap;justify-content:center;gap:14px')],
+['Loading button','pending state','A button that shows work in progress and blocks repeat presses.',`<span class="b r"><i style="width:15px;min-width:15px;height:15px;border:2px solid;border-right-color:transparent;border-radius:50%;animation:spin 1s linear infinite"></i>Saving…</span>`],
+['Pill button','fully rounded button','A button with completely rounded ends.','<span class="b" style="border-radius:99px;padding-inline:24px">Follow</span>'],
+['Toolbar','action bar','A row of tools or actions for the current content.',C(R('<b>B</b><i>I</i><u>U</u><span style="border-left:1px solid var(--line);padding-left:12px">≡</span><span>Link</span>','gap:16px'))],
+['Social login','single sign-on button, SSO','A button that signs you in with an existing account.',B('Continue with your work account','o')],
+['Copy button','copy to clipboard','Copies nearby text with one press.',C(R('<code>npm install</code>'+B('Copy','o s'),'gap:16px'))]
+]],
+['Forms and inputs','Controls that collect information.',[
+['Text field','input, textbox','A single-line box for typing short text.',field('Full name',inp('Maya Chen'))],
+['Text area','multi-line input','A larger box for longer text.','<textarea class="in2" rows="4" aria-label="Example message">Hi, I have a question about my order.</textarea>'],
+['Label','field label','Text naming what a field is for.',field('<span class="tag">Email address</span>',inp(''))],
+['Placeholder','hint text','Faint example text inside an empty field. It should not replace a label.',inp('','placeholder="name@example.com"')],
+['Helper text','hint, description','A short note below a field explaining what to enter.',field('Password',inp('secret12','type="password" autocomplete="off"'),'<span class="mut">At least 8 characters</span>')],
+['Floating label','animated label','A label that starts in the field and shrinks to its top edge.','<div style="position:relative">'+inp('Maya')+A('left:8px;top:-9px;background:var(--surf);padding:0 4px;color:var(--pri)','Name')+'</div>'],
+['Validation error','inline error, error state','A message telling people what is wrong and how to fix it.',field('Email','<div class="in2" style="border-color:var(--bad)">maya@</div>','<span style="color:var(--bad)">Add a domain after the @</span>')],
+['Search field','search bar','An input for finding content by keyword.',`<div class="in2 r">${mag}<span class="mut">Search products</span></div>`],
+['Checkbox','tick box','Selects any number of options, independently of one another.',K(['Email','SMS','Push'].map((x,i)=>`<label><input type="checkbox" ${i?'':'checked'}> ${x}</label>`).join(''))],
+['Indeterminate checkbox','mixed state','A parent checkbox showing that only some of its items are selected.',K(R(X('width:17px;height:17px','−')+'All files')+R(X('width:17px;height:17px','✓')+'a.png','margin-left:24px')+R('<i style="width:17px;height:17px;border:1px solid var(--mut);border-radius:4px"></i>b.png','margin-left:24px'))],
+['Radio button','option button','Selects exactly one option from a group.',K(['Small','Medium','Large'].map((x,i)=>`<label><input type="radio" name="rz" ${i==1?'checked':''}> ${x}</label>`).join(''))],
+['Toggle switch','toggle, on/off switch','Turns a single setting on or off immediately.',R('<span>Dark mode</span><button type="button" class="sw on" data-one aria-label="Toggle"></button>','gap:20px')],
+['Select','dropdown, picker','A field that opens a list to choose one value.',`<select class="in2" aria-label="Country"><option>India<option>Japan<option>Brazil</select>`],
+['Combobox','autocomplete, typeahead','A text field that suggests matching options as you type.',K(inp('Ja')+C('<b>Ja</b>maica<br><b>Ja</b>pan','padding:6px 10px'),'gap:4px')],
+['Multi-select','tag input, token field','Chooses several values, shown as removable tokens.',`<div class="in2 r" style="flex-wrap:wrap"><span class="b s">Red ×</span><span class="b s">Blue ×</span></div>`],
+['Slider','range input','A handle dragged along a track to pick a value.','<input type="range" aria-label="Volume" value="60" style="width:180px">'],
+['Range slider','dual-thumb slider','A slider with two handles for a minimum and maximum.',K('<div style="position:relative;width:180px;height:20px"><i class="ab" style="left:0;right:0;top:7px;height:6px;border-radius:3px;background:var(--fill)"></i><i class="ab" style="left:25%;right:30%;top:7px;height:6px;background:var(--pri)"></i><i class="ab" style="left:22%;width:20px;height:20px;border-radius:50%;background:var(--pri)"></i><i class="ab" style="left:65%;width:20px;height:20px;border-radius:50%;background:var(--pri)"></i></div><span>$25 to $70</span>','align-items:center')],
+['Number stepper','quantity selector, spinner','Plus and minus buttons that raise or lower a number.',R(B('−','o','data-step="-1" aria-label="Decrease"')+'<b data-num style="min-width:30px;text-align:center">2</b>'+B('+','o','data-step="1" aria-label="Increase"'))],
+['Date picker','calendar input','A calendar for choosing a date.',C(`<b>June 2026</b><div style="display:grid;grid-template-columns:repeat(7,24px);text-align:center">${[..."MTWTFSS"].map(x=>`<span class="mut">${x}</span>`).join('')}${Array.from({length:21},(_,i)=>`<span style="${i==10?'background:var(--pri);color:var(--onpri);border-radius:50%':''}">${i+1}</span>`).join('')}</div>`,'padding:10px')],
+['Time picker','clock input','A control for choosing a time.','<input class="in2" type="time" value="09:30" aria-label="Time">'],
+['Color picker','swatch picker','A control for choosing a color.','<input type="color" value="#4fb3e8" aria-label="Color" style="width:80px;height:60px">'],
+['File upload','dropzone, drag and drop','An area to drop or choose files.','<div style="border:2px dashed var(--pri);border-radius:10px;padding:34px 26px">Drop files or <span style="color:var(--pri)">browse</span></div>'],
+['OTP input','verification code, PIN field','Separate boxes for a one-time code.',R([4,8,1,''].map(x=>`<span class="c" style="width:38px;height:44px;padding:9px;text-align:center">${x}</span>`).join(''))],
+['Password toggle','show password, eye icon','Reveals or hides a typed password.',`<div class="in2 r" style="justify-content:space-between">••••••••${I('<path d="M2 12q10-14 20 0-10 14-20 0"/><circle cx="12" cy="12" r="3"/>',20)}</div>`],
+['Star rating','rating input','Lets people score something, usually out of five.','<div style="font-size:32px;color:var(--ac)" data-stars>'+[1,2,3,4,5].map(i=>`<button type="button" data-star="${i}" aria-label="${i} stars" style="border:0;background:none;padding:0 2px;cursor:pointer">${i<5?'★':'☆'}</button>`).join('')+'</div>'],
+['Input mask','formatted input','Formats text as you type, such as phone or card numbers.',inp('(555) 014-2290')],
+['Fieldset','form group','A labelled group of related fields.','<fieldset style="border:1px solid var(--mut);border-radius:8px"><legend>Address</legend>'+K(L(100,60),'width:160px;padding:8px')+'</fieldset>'],
+['Required field','mandatory, asterisk','A field that must be filled in before submitting.',field('Email <span style="color:var(--bad)">*</span>',inp(''))],
+['Inline editing','edit in place','Text that becomes editable where it stands. Click and type.','<b contenteditable="plaintext-only" role="textbox" aria-label="Editable title" style="font-size:20px;border-bottom:2px dashed var(--pri)">Project title</b>'],
+['Multi-step form','wizard','A long form split into smaller screens.',C(K('<b>Step 2 of 3</b><div style="height:6px;background:linear-gradient(90deg,var(--pri) 66%,var(--fill) 66%)"></div>'+R(B('Back','o s')+B('Next','s'),'justify-content:space-between')),'width:190px')]
+]],
+['Content and data display','Components that present information.',[
+['Card','tile','A contained block that groups information about one item.',C(img('150px','64px')+'<b>Lake cabin</b><br><span class="mut">Sleeps four</span>')],
+['Stat card','KPI tile, metric card','A card showing one key number and its change.',C('<span class="mut">Revenue</span><div class="big">$12.4k</div><span style="color:var(--ok)">▲ 8% this month</span>')],
+['List','list view','Items stacked vertically.',C('<div style="line-height:2">Milk<hr style="margin:0;border:0;border-top:1px solid var(--line)">Bread<hr style="margin:0;border:0;border-top:1px solid var(--line)">Apples</div>','width:150px')],
+['List item','row, cell','One entry in a list, often with an image, text and action.',C(R('<span class="av">MC</span><span style="flex:1"><b>Maya Chen</b><br><span class="mut">Designer</span></span>›'),'width:200px')],
+['Table','data table, data grid','Rows and columns for comparing structured data.','<table><tr><th>Plan<th>Users<th>Price<tr><td>Basic<td>1<td>$9<tr><td>Team<td>10<td>$49</table>'],
+['Sortable column','sort indicator','A table heading that reorders rows, marked with an arrow.','<table><tr><th>Name<th style="color:var(--pri)">Sales ▼<tr><td>North<td>920<tr><td>South<td>610</table>'],
+['Zebra striping','alternating rows','Every other row tinted to help the eye follow across.','<table>'+[['Ana',32],['Ben',41],['Cho',28],['Dev',37]].map((r,i)=>`<tr style="${i%2?'':'background:var(--tint)'}"><td>${r[0]}<td>${r[1]} orders`).join('')+'</table>'],
+['Accordion','expander, collapsible','Stacked headings that open to reveal content.',K('<details class="c" open><summary>Shipping?</summary>Arrives in 3 days.</details><details class="c"><summary>Returns?</summary>Free for 30 days.</details>','width:190px')],
+['Carousel','slider, slideshow','Items shown one set at a time, moved with arrows or swipes.',R('‹'+img('140px','96px')+'›','font-size:26px')],
+['Avatar','profile picture','A small image or initials representing a person.',R('<span class="av">MC</span><span class="av" style="background:var(--ac);color:#10223a">JD</span>')],
+['Avatar group','facepile','Overlapping avatars showing several people.',R(['MC','JD','AK','+4'].map(x=>`<span class="av" style="margin-left:-10px;border:2px solid var(--surf)">${x}</span>`).join(''),'gap:0')],
+['Badge','counter, notification badge','A small count or status attached to another element.',`<div style="position:relative">${I(bell,44)}<span class="bd ab" style="right:-8px;top:-6px">3</span></div>`],
+['Status dot','presence indicator','A small colored dot for a state such as online.',`<span class="av">MC<i class="ab" style="right:0;bottom:0;width:12px;height:12px;border-radius:50%;background:var(--ok);border:2px solid var(--surf)"></i></span>`],
+['Chip','pill, filter chip','A small rounded element for filters or choices. Click one.',one('chips',['All','Design','Code','Music'],1)],
+['Tag','label, category','A small keyword that categorises content.',R(['UX','Research','Mobile'].map(x=>`<span style="background:var(--tint);border-radius:4px;padding:3px 8px">${x}</span>`).join(''))],
+['Tooltip','hint bubble','A small label shown on hover or focus. It explains a control.',K('<span style="background:var(--ink);color:var(--bg);border-radius:5px;padding:5px 9px">Add to favourites</span>'+I(heart),'align-items:center')],
+['Popover','pop-up card','A floating box with richer content, opened by a click.',K(tog('Info')+'<div class="c hide" style="width:180px"><b>Storage</b><br>6 of 10 GB used.<br><span style="color:var(--pri)">Upgrade</span></div>','align-items:center'),1],
+['Hover card','preview card','A preview shown while hovering over a name or link.',K('<span style="color:var(--pri);text-decoration:underline">@sample</span>'+C(R('<span class="av">MC</span><span><b>Maya Chen</b><br>128 followers</span>')),'align-items:start')],
+['Timeline','activity feed','Events listed in order of time.',`<div style="border-left:2px solid var(--pri);padding-left:14px;line-height:2.2">9:00 Ordered<br>11:30 Packed<br>14:00 Shipped</div>`],
+['Tree view','file tree','A nested list that expands and collapses.','<div style="line-height:1.8">▾ src<div style="padding-left:18px">▾ components<div style="padding-left:18px">Button<br>Card</div>▸ pages</div></div>'],
+['Kanban board','task board','Columns of cards that move through stages.',R(['To do','Doing','Done'].map((x,i)=>K(`<b>${x}</b>`+C(L(80),'padding:8px').repeat(3-i),'width:66px')).join(''),'align-items:start')],
+['Calendar view','month view','Events laid out on days.',`<div style="display:grid;grid-template-columns:repeat(7,28px);gap:3px">${Array.from({length:28},(_,i)=>`<span style="height:26px;padding-left:4px;background:var(${[8,17].includes(i)?'--ac':'--surf'});color:${[8,17].includes(i)?'#10223a':'inherit'}">${i+1}</span>`).join('')}</div>`],
+['Pricing table','plan comparison','Plans shown side by side with prices and features.',R([['Free','$0'],['Pro','$12']].map((x,i)=>C(`${x[0]}<div class="big" style="font-size:26px">${x[1]}</div>${B('Choose',i?'s':'o s')}`,'width:104px'+(i?';border-color:var(--pri)':''))).join(''))],
+['Testimonial','quote, review','A customer’s words used as proof.',C('“Setup took us an afternoon.”<br><span class="mut">Sample customer</span>','width:190px')],
+['Comparison slider','before/after slider','A draggable divider that reveals two versions of an image.','<div style="position:relative">'+img('190px','120px')+A('inset:0 0 0 50%;background:#10223a99;border-left:3px solid #fff')+'</div>'],
+['Image gallery','photo grid','A collection of images.',`<div style="display:grid;grid-template-columns:repeat(3,60px);gap:5px">${img('60px','56px').repeat(6)}</div>`],
+['Thumbnail','preview image','A small version of a larger image or video.',R(img('64px','48px')+'<span><b>Beach.jpg</b><br><span class="mut">2.1 MB</span></span>')],
+['Code block','snippet','Formatted text for code.','<pre style="background:#10223a;color:#d9ecf9;padding:14px;border-radius:8px;margin:0">const ui = {\n  theme: "sky"\n};</pre>'],
+['Blockquote','pull quote','A passage set apart as a quotation.','<div style="border-left:4px solid var(--pri);padding-left:14px;font-size:17px">Make it simple<br>to understand.</div>'],
+['Keyboard key','kbd, shortcut hint','A key shown as a small keycap.',R(['Ctrl','K'].map(x=>`<kbd class="c" style="padding:5px 10px;border-bottom-width:3px">${x}</kbd>`).join('+'))],
+['Truncation','ellipsis','Cutting long text short with three dots.','<div style="width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">A very long document title goes here</div>'],
+['Logo','brand mark, wordmark','The symbol or name that identifies a brand.',R(X('width:38px;height:38px;border-radius:50% 50% 0 50%')+'<b class="big" style="font-size:28px">Orbit</b>')],
+['Logo cloud','trusted-by strip','A row of customer or partner logos.',R(['Orbit','Fern','Nori','Pax'].map(x=>`<b class="mut">${x}</b>`).join(''),'gap:22px')],
+['FAQ','help questions','A section answering frequent questions.',C('<b>Can I cancel?</b><br>Yes, at any time.<hr style="border:0;border-top:1px solid var(--line)"><b>Is it secure?</b><br>Data is encrypted.')]
+]],
+['Feedback and overlays','How an interface responds and interrupts.',[
+['Modal','dialog, popup','A window on top of the page that must be dealt with first.',F(body()+'<div class="dim hide"></div>'+A('inset:26px 24px auto',C('<b>Delete file?</b><br>This can’t be undone.<br>'+R(B('Cancel','o s')+B('Delete','d s'),'margin-top:8px'))).replace('class="ab"','class="ab hide"')+A('right:6px;bottom:6px',tog('Toggle'))),1],
+['Alert dialog','confirmation dialog','A modal that asks people to confirm a serious action.',C('<b>Leave without saving?</b><br><br>'+R(B('Stay','o s')+B('Leave','d s')))],
+['Drawer','side sheet, slide-over','A panel sliding in from a screen edge.',F(body()+'<div class="dim"></div>'+A('inset:0 0 0 45%;background:var(--surf)',body('padding-top:20px')))],
+['Bottom sheet','action sheet','A mobile panel rising from the bottom.',P('<div class="dim"></div>'+A('inset:60px 0 0;background:var(--surf);border-radius:14px 14px 0 0;padding:8px 12px','<i class="ln" style="width:30px;margin:0 auto 8px"></i>Share<br>Save<br>Report'))],
+['Toast','snackbar','A brief message that appears and goes away on its own.',F(body()+A('left:14px;right:14px;bottom:12px;background:var(--ink);color:var(--bg);border-radius:8px;padding:9px 12px',R('<span>Message sent</span><b>Undo</b>','justify-content:space-between')))],
+['Alert banner','notice, callout','An inline message that stays until resolved or dismissed.',K([['--pri','Update available'],['--ok','Payment received'],['--bad','Connection lost']].map(x=>`<div class="note" style="color:var(${x[0]})">${x[1]}</div>`).join(''),'width:190px')],
+['Announcement bar','top banner','A thin strip across the top for site-wide news.',F('<div style="background:var(--ac);color:#10223a;padding:5px;text-align:center">Free shipping this week</div>'+X('height:26px;border-radius:0;background:var(--fill)')+body())],
+['Cookie banner','consent notice','Asks permission to store cookies.',F(A('inset:auto 8px 8px',C('We use cookies.<br>'+R(B('Accept','s')+B('Decline','o s'),'margin-top:6px'))))],
+['Notification','push notification','A message about something that happened elsewhere.',C(R(I(bell)+'<span><b>New comment</b><br><span class="mut">2 minutes ago</span></span>'))],
+['Progress bar','linear progress','A bar showing how much of a task is done.',K('<span>Uploading 64%</span><div style="width:190px;height:10px;border-radius:9px;background:linear-gradient(90deg,var(--pri) 64%,var(--fill) 64%)"></div>')],
+['Progress ring','circular progress','Progress drawn around a circle.',S('<circle cx="60" cy="60" r="46" stroke="var(--fill)" stroke-width="12"/><circle cx="60" cy="60" r="46" stroke="var(--pri)" stroke-width="12" stroke-dasharray="202 289" transform="rotate(-90 60 60)"/>'+T(60,66,'70%','text-anchor="middle" font-size="20"'),120,120)],
+['Spinner','loader','A looping animation for a short wait of unknown length.','<div style="width:44px;height:44px;border:5px solid var(--pri);border-right-color:transparent;border-radius:50%;animation:spin 1s linear infinite"></div>'],
+['Skeleton screen','shimmer, placeholder UI','Grey shapes standing in for content while it loads.',C(R('<span class="av" style="background:var(--fill)"></span>'+K(L(100,70),'flex:1'))+K(L(100,90),'margin-top:12px'),'width:190px;animation:sh 1.6s infinite')],
+['Empty state','zero state, blank slate','What people see when there is nothing to show yet.',K(I('<path d="M4 13 7 4h10l3 9v7H4zM4 13h5l1 3h4l1-3h5"/>',40)+'<b>No messages yet</b>'+B('Write one','s'),'align-items:center')],
+['Error page','404 page','Shown when a page is missing or broken.',K('<b class="big">404</b>Page not found'+B('Go home','s'),'align-items:center;gap:4px')],
+['Success state','confirmation','Confirms that an action worked.',K(X('width:48px;height:48px;border-radius:50%;font-size:26px;background:var(--ok)','✓')+'<b>Order placed</b>','align-items:center')],
+['Lightbox','image viewer','Shows an image enlarged over a dark page.',F('<div style="position:absolute;inset:0;background:#0b1726"></div>'+A('left:42px;top:24px',img('140px','96px'))+A('right:10px;top:4px;color:#fff;font-size:20px','×'))],
+['Scrim','overlay, backdrop','A translucent layer that dims what is behind.',F(body()+'<div class="dim" style="left:50%"></div>')],
+['Coach mark','product tour, spotlight','A pointer that introduces a feature to new users.',K(B('Share','s')+'<div class="note" style="background:var(--ac);color:#10223a">Invite your team here<br><b>1 of 3 &nbsp; Next</b></div>','align-items:center')],
+['Onboarding','welcome flow','The first screens that help new users get started.',P(K(img('74px','60px')+'<b>Welcome</b>'+L(70)+'<span>● ○ ○</span>','padding:16px 10px;align-items:center'))],
+['Undo','reversible action','Lets people take back what they just did.',C(R('<span>Email archived</span><b style="color:var(--pri)">Undo</b>','gap:24px'))]
+]],
+['Typography','The design of text.',[
+['Typeface','font family','A family of letterforms with a shared design.',K('<span style="font:26px Outfit,sans-serif">Outfit</span><span style="font:26px Inter,sans-serif">Inter</span><span style="font:26px Georgia,serif">Georgia</span>','align-items:center')],
+['Serif','serif font','Letters with small strokes at their ends, common in books.',type('font-family:Georgia,serif;font-size:60px','Ag')],
+['Sans serif','grotesque','Letters without end strokes, common on screens.',type('font-family:Inter,sans-serif;font-size:60px','Ag')],
+['Monospace','fixed-width font','Every character has the same width. Used for code.',type('font-family:monospace;font-size:30px','il10 WM')],
+['Display type','headline font','A font designed for large sizes.',type('font-size:54px;font-weight:600')],
+['Font weight','light, regular, bold','How thick the letter strokes are.',K([400,500,600].map(w=>`<span style="font:${w} 24px Inter,sans-serif">Weight ${w}</span>`).join(''),'gap:4px')],
+['Font size','px, rem, pt','How large text is set.',R([14,20,30,44].map(s=>`<span style="font-size:${s}px">Aa</span>`).join(''),'align-items:baseline')],
+['Line height','leading','Vertical distance between lines of text.',two('<div style="line-height:1">Lines set close together here</div>','<div style="line-height:1.9">Lines set far apart here</div>','1.0','1.9')],
+['Letter spacing','tracking','Even space across all letters in a word or line.',K(type('letter-spacing:-.05em')+type('letter-spacing:.2em'))],
+['Kerning','pair spacing','Space adjusted between two particular letters.',two(type('font-kerning:none;font-family:Georgia,serif;letter-spacing:.06em','AVA'),type('font-family:Georgia,serif;letter-spacing:-.06em','AVA'),'Loose','Kerned')],
+['Type scale','heading levels, H1 to H6','A set of text sizes that work together.',K([32,24,18,14].map((s,i)=>`<span style="font-size:${s}px;line-height:1.1">${['Heading 1','Heading 2','Heading 3','Body text'][i]}</span>`).join(''))],
+['Visual hierarchy','order of importance','Using size, weight and color to show what matters most.',K('<b style="font-size:26px">Read first</b><span style="font-size:17px">Read second</span><span class="mut">Read last</span>')],
+['Body text','paragraph, copy','The main reading text of a page.','<div style="width:200px;font-size:15px">Good body text is comfortable to read at length, with clear letters and open lines.</div>'],
+['Line length','measure','How many characters fit on a line. About 45 to 75 is comfortable.',S('<path d="M10 24h180M10 18v12M190 18v12" stroke="var(--ac)"/>'+T(100,54,'45 to 75 characters','text-anchor="middle"'),200,70)],
+['Text alignment','left, centred, justified','Which edge lines of text share.',K(['left','center','right'].map(a=>`<div style="text-align:${a};width:190px">Text ${a}</div>`).join(''))],
+['Baseline','cap height, x-height','The invisible line letters sit on, with guides for capital and lowercase heights.',S(T(30,92,'Hxg','font-size="76" font-family="Outfit"')+'<path d="M10 92h180" stroke="var(--ac)"/><path d="M10 39h180M10 55h180" stroke-dasharray="4"/>')],
+['Ascender','descender','Strokes rising above (ascender) or falling below (descender) the lowercase body.',S(T(50,86,'dp','font-size="80" font-family="Outfit"')+'<path d="M30 50h140M30 86h140" stroke="var(--ac)" stroke-dasharray="4"/>')],
+['Ligature','joined letters','Two or more letters drawn as a single shape.',type('font-family:Georgia,serif;font-size:56px','ﬁ ﬂ')],
+['Italic','oblique','Slanted letters for emphasis or titles.',type('font-family:Georgia,serif;font-style:italic','Italic')],
+['Text case','uppercase, title case','The pattern of capital letters.',K('<span>UPPERCASE</span><span>lowercase</span><span>Title Case Words</span><span>Sentence case words</span>')],
+['Drop cap','initial letter','A large first letter that opens a passage.','<div style="width:190px"><span style="float:left;font:600 50px/.9 Georgia,serif;padding-right:6px;color:var(--pri)">O</span>nce upon a time, a page began with one enormous letter.</div>'],
+['Widow and orphan','stray line','A single word or line left alone at the end or start of a block.','<div>This paragraph ends with<br>one word by<br><span class="tag">itself</span></div>'],
+['Lorem ipsum','dummy text','Placeholder text used before real copy exists.','<div style="width:200px">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.</div>'],
+['Microcopy','UX writing','The small words in buttons, hints and messages.',K(B('Create account')+'<span class="mut">No card needed</span>','align-items:center')],
+['Iconography','icon set','A consistent set of symbols.',R([home,heart,bell,user].map(x=>I(x,30)).join(''),'gap:16px')]
+]],
+['Color','Choosing and describing color.',[
+['Color palette','color scheme','The chosen set of colors in a design.',R(['#10223a','#1268a3','#4fb3e8','#ff7a1a','#e9f4fb'].map(c=>X(`width:40px;height:96px;background:${c}`)).join(''),'gap:4px')],
+['Primary color','brand color','The main color, used for key actions and identity.',X('width:150px;height:96px','Primary')],
+['Secondary color','supporting color','A color that supports the primary one.',X('width:150px;height:96px;background:var(--tint);color:var(--ink)','Secondary')],
+['Accent color','highlight color','A contrasting color used sparingly to draw attention.',R(X('width:130px;height:96px;background:var(--fill)')+X('width:26px;height:96px;background:var(--ac)'))],
+['Neutral colors','greys','Quiet colors for text, borders and backgrounds.',R([15,35,55,75,92].map(l=>X(`width:38px;height:96px;background:hsl(212 15% ${l}%)`)).join(''),'gap:3px')],
+['Semantic colors','status colors','Colors with meaning: success, warning, error, info.',K([['#19804f','Success','#fff'],['#f2b632','Warning','#10223a'],['#c0322b','Error','#fff'],['#1268a3','Info','#fff']].map(x=>X(`width:150px;height:30px;background:${x[0]};color:${x[2]}`,x[1])).join(''),'gap:5px')],
+['Hue','color family','The position on the color wheel: red, green, blue and so on.','<div style="width:200px;height:80px;border-radius:8px;background:linear-gradient(90deg,red,yellow,lime,cyan,blue,magenta,red)"></div>'],
+['Saturation','chroma, intensity','How vivid or grey a color is.','<div style="width:200px;height:80px;border-radius:8px;background:linear-gradient(90deg,hsl(202 0% 55%),hsl(202 100% 50%))"></div>'],
+['Lightness','brightness, value','How light or dark a color is.','<div style="width:200px;height:80px;border-radius:8px;background:linear-gradient(90deg,#000,hsl(202 90% 50%),#fff)"></div>'],
+['Tint and shade','lighter and darker versions','A tint adds white to a color, and a shade adds black.',R([80,60,40,0].map(p=>X(`width:30px;height:90px;background:color-mix(in srgb,#1b86cc,white ${p}%)`)).join('')+[30,50,70].map(p=>X(`width:30px;height:90px;background:color-mix(in srgb,#1b86cc,black ${p}%)`)).join(''),'gap:0')],
+['Complementary','opposite colors','Two colors facing each other on the color wheel.',R(X('width:80px;height:90px;background:#2196d6')+X('width:80px;height:90px;background:#f07f24'),'gap:0')],
+['Analogous','neighbouring colors','Colors next to each other on the wheel.',R([170,200,230].map(h=>X(`width:60px;height:90px;background:hsl(${h} 65% 50%)`)).join(''),'gap:0')],
+['Triadic','three-way scheme','Three colors evenly spaced around the wheel.',R([0,120,240].map(h=>X(`width:60px;height:90px;background:hsl(${h} 60% 55%)`)).join(''),'gap:0')],
+['Monochromatic','single-hue scheme','Variations of one hue.',R([25,40,55,70,85].map(l=>X(`width:38px;height:90px;background:hsl(202 70% ${l}%)`)).join(''),'gap:0')],
+['60-30-10 rule','color balance','60% dominant color, 30% secondary and 10% accent.',R([['60','--fill'],['30','--pri'],['10','--ac']].map(x=>X(`width:${x[0]*2.1}px;height:96px;border-radius:0;background:var(${x[1]})`)).join(''),'gap:0')],
+['Warm and cool','color temperature','Reds and yellows feel warm. Blues and greens feel cool.',R(X('width:95px;height:96px;background:linear-gradient(#ffb02e,#e0462f)')+X('width:95px;height:96px;background:linear-gradient(#4fd0c8,#2358c4)'))],
+['Opacity','transparency, alpha','How see-through something is.',R([1,.7,.4,.15].map(o=>X(`width:44px;height:70px;opacity:${o}`)).join(''))],
+['Contrast ratio','WCAG contrast','The brightness difference between text and background. WCAG AA asks for 4.5:1 for normal text.',R(X('width:95px;height:80px;background:#fff;color:#c4ced8','Too low')+X('width:95px;height:80px;background:#fff;color:#10223a','Readable'))],
+['Linear gradient','color blend','A smooth change of color along a line.','<div style="width:200px;height:100px;border-radius:8px;background:linear-gradient(100deg,#4fb3e8,#ff7a1a)"></div>'],
+['Radial gradient','circular blend','A change of color outward from a point.','<div style="width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#4fb3e8 40%,#10446e)"></div>'],
+['Conic gradient','angular blend','Color that turns around a centre.','<div style="width:120px;height:120px;border-radius:50%;background:conic-gradient(#4fb3e8,#ff7a1a,#f7e463,#4fb3e8)"></div>'],
+['Mesh gradient','blurred blend','Several soft spots of color blended together.','<div style="width:200px;height:120px;border-radius:8px;background:radial-gradient(at 15% 20%,#ffb45e,transparent 55%),radial-gradient(at 85% 25%,#6ee0d0,transparent 55%),radial-gradient(at 60% 90%,#f57ba0,transparent 60%),#4fb3e8"></div>'],
+['Dark mode','dark theme','A version of the interface with light text on dark surfaces.',R([['#fff','#10223a'],['#0b1726','#e9f2fa']].map(x=>`<div style="background:${x[0]};color:${x[1]};padding:24px 20px;border-radius:8px">Aa Text</div>`).join(''))],
+['HEX, RGB and HSL','color formats','Three ways of writing the same color.',R(X('width:50px;height:80px;background:#4fb3e8')+'<code>#4FB3E8<br>rgb(79 179 232)<br>hsl(201 77% 61%)</code>')]
+]],
+['Visual style','Surface effects and overall looks.',[
+['Border','stroke, outline','A line around an element.',sh('background:none;border:3px solid var(--pri)')],
+['Border radius','rounded corners','How round an element’s corners are.',R([0,10,24,50].map(r=>X(`width:46px;height:46px;border-radius:${r}px`)).join(''))],
+['Drop shadow','box shadow','A shadow that makes an element appear raised.',sh('background:var(--surf);box-shadow:0 10px 22px #0006')],
+['Inner shadow','inset shadow','A shadow inside an element, making it look pressed in.',sh('background:var(--surf);box-shadow:inset 0 5px 12px #0006')],
+['Elevation','depth levels','Layers of height shown with stronger shadows.',R([2,8,20].map(n=>X(`width:52px;height:60px;background:var(--surf);box-shadow:0 ${n/2}px ${n}px #0006`)).join(''),'gap:20px')],
+['Glow','neon effect','Soft light around an element.',sh('box-shadow:0 0 26px 6px #4fb3e8')],
+['Blur','gaussian blur','Softens detail, often for backgrounds.','<div style="filter:blur(5px)">'+img('150px','100px')+'</div>'],
+['Glassmorphism','frosted glass','Translucent, blurred panels over colorful backgrounds.','<div style="position:absolute;inset:0;background:radial-gradient(circle at 25% 30%,#ff7a1a 0 50px,transparent 51px),radial-gradient(circle at 75% 70%,#f7e463 0 56px,transparent 57px),#1268a3"></div><div style="position:relative;padding:34px 46px;border-radius:14px;background:#ffffff59;border:1px solid #ffffffa0;backdrop-filter:blur(9px);color:#10223a;font-weight:600">Glass</div>'],
+['Neumorphism','soft UI','Elements that look pushed out of the background, using paired shadows.','<div style="position:absolute;inset:0;background:#e0e8ef"></div><div style="position:relative;width:90px;height:90px;border-radius:22px;background:#e0e8ef;box-shadow:9px 9px 18px #b4c0cb,-9px -9px 18px #fff"></div>'],
+['Skeuomorphism','realistic UI','Interface parts made to resemble real materials and objects.','<div style="width:96px;height:96px;border-radius:50%;background:conic-gradient(#eee,#888,#eee,#888,#eee);box-shadow:0 6px 12px #0007;display:grid;place-items:start center;padding:8px"><i style="width:5px;height:24px;background:#333;border-radius:3px"></i></div>'],
+['Flat design','minimal style','Solid colors and simple shapes, with no shadows or texture.',R(X('width:56px;height:56px;border-radius:50%')+X('width:56px;height:56px;background:var(--ac)')+X('width:56px;height:56px;background:var(--fill);clip-path:polygon(50% 0,100% 100%,0 100%)'))],
+['Neobrutalism','brutalist UI','Thick outlines, hard shadows and loud colors.','<div style="background:#f7e463;color:#111;border:3px solid #111;box-shadow:6px 6px 0 #111;padding:16px 26px;font-weight:600;font-size:18px">Click me</div>'],
+['Minimalism','clean style','Only what is needed, with generous space.',K('<span style="font-size:20px">One idea.</span><span style="border-bottom:1px solid">Enter</span>','align-items:center;gap:20px')],
+['Claymorphism','clay style','Puffy, rounded shapes that look like soft clay.',sh('width:100px;border-radius:32px;background:#ffb48a;box-shadow:inset -6px -8px 14px #d9703a88,inset 6px 6px 12px #fff8,0 12px 20px #0003')],
+['Material Design','Google design system','Google’s design system, based on surfaces, elevation and motion.',C('<b>Card title</b>'+K(L(100,70),'margin:10px 0')+'<span style="display:inline-block;background:var(--tint);border-radius:99px;padding:6px 16px">Action</span>','width:180px;border:0;border-radius:14px;box-shadow:0 3px 8px #0004')],
+['Pattern','repeating background','A motif repeated across an area.','<div style="width:200px;height:120px;border-radius:8px;background:radial-gradient(var(--pri) 4px,transparent 5px) 0 0/22px 22px"></div>'],
+['Texture','grain, noise','A surface quality that adds a tactile feel.','<div style="width:200px;height:120px;border-radius:8px;background:repeating-linear-gradient(45deg,#0002 0 1px,transparent 1px 4px),repeating-linear-gradient(-45deg,#fff5 0 1px,transparent 1px 5px),#b98d5f"></div>'],
+['Duotone','two-tone image','An image rendered in just two colors.','<div style="width:180px;height:116px;border-radius:8px;background:radial-gradient(circle at 70% 35%,#ff9a4d 0 22px,transparent 23px),linear-gradient(160deg,transparent 55%,#ff9a4d 56%),#1b2f6b"></div>'],
+['Mask','clipping, crop shape','A shape that reveals only part of an image.','<div style="clip-path:circle(50%)">'+img('120px','120px')+'</div>'],
+['Blend mode','multiply, screen','How overlapping layers mix their colors.','<div style="isolation:isolate;background:#fff;padding:12px 20px;border-radius:8px;display:flex"><i style="width:80px;height:80px;border-radius:50%;background:#4fb3e8"></i><i style="width:80px;height:80px;border-radius:50%;background:#f7a03c;margin-left:-32px;mix-blend-mode:multiply"></i></div>'],
+['Illustration','spot illustration','Drawn artwork used to explain or decorate.',S('<rect width="200" height="130" rx="8" fill="#a5daf5" stroke="none"/><circle cx="150" cy="38" r="20" fill="#ff7a1a" stroke="none"/><path d="M0 122 60 50l44 50 30-30 66 60H8q-8 0-8-8" fill="#1268a3" stroke="none"/>')],
+['Outline and filled icons','icon styles','The same symbol drawn as lines or as a solid shape.',R(I(heart,54)+`<span style="color:var(--pri)">${I(heart,54).replace('fill="none"','fill="currentColor"')}</span>`,'gap:26px')],
+['Object fit','cover, contain','How an image fills its box: cropped (cover) or shown whole (contain).',two(img('84px','84px'),'<div style="width:84px;height:84px;border:1px solid var(--mut);display:grid;place-items:center">'+img('82px','46px')+'</div>','Cover','Contain')]
+]],
+['Design principles','Ideas that explain why a layout works.',[
+['Proximity','Gestalt grouping','Things placed close together are seen as related.',R([0,1].map(()=>`<div style="display:grid;grid-template-columns:repeat(2,24px);gap:6px">${X('height:24px;border-radius:50%').repeat(6)}</div>`).join(''),'gap:54px')],
+['Similarity','Gestalt principle','Things that look alike are seen as a group.',`<div style="display:grid;grid-template-columns:repeat(5,28px);gap:8px">${Array.from({length:15},(_,i)=>X(`height:28px;border-radius:50%;background:var(${i%5<2?'--ac':'--pri'})`)).join('')}</div>`],
+['Closure','Gestalt principle','The mind completes shapes that have missing parts.',S('<circle cx="100" cy="65" r="48" stroke-width="8" stroke-dasharray="44 16"/>')],
+['Continuity','Gestalt principle','The eye follows smooth lines and curves.',S('<path d="M10 100C60 0 130 130 190 25" stroke="var(--pri)" stroke-width="9" stroke-dasharray="1 16" stroke-linecap="round"/>')],
+['Figure and ground','foreground, background','We separate an object from what lies behind it.',X('width:150px;height:124px;background:var(--ink)','<i style="width:70px;height:70px;border-radius:50%;background:var(--bg)"></i>')],
+['Common region','Gestalt principle','Things inside one boundary are seen as a group.',R(C(R(X('width:22px;height:22px')+X('width:22px;height:22px')))+R(X('width:22px;height:22px')+X('width:22px;height:22px')),'gap:8px')],
+['Contrast','emphasis by difference','Making elements different enough that one stands out.',R([0,0,1,0].map(x=>X(x?'width:60px;height:60px;background:var(--ac)':'width:30px;height:30px;background:var(--fill)')).join(''))],
+['Repetition','consistency','Reusing the same styles to build unity.',R(C(K(X('width:34px;height:34px')+L(100,60)),'width:62px').repeat(3))],
+['Balance','symmetry, asymmetry','How visual weight is spread across a layout.',two(S('<rect x="2" y="20" width="26" height="26"/><rect x="62" y="20" width="26" height="26"/><path d="M0 52h90M45 52v16"/>',90,70),S('<rect x="2" y="8" width="38" height="38"/><rect x="74" y="32" width="14" height="14"/><path d="M0 52h90M32 52v16"/>',90,70),'Symmetrical','Asymmetrical')],
+['Focal point','centre of attention','The spot that draws the eye first.',`<div style="display:grid;grid-template-columns:repeat(5,26px);gap:9px">${Array.from({length:15},(_,i)=>X(`height:26px;border-radius:50%;background:var(${i==8?'--ac':'--fill'})`)).join('')}</div>`],
+['Rule of thirds','thirds grid','Placing key subjects on lines that split the frame into thirds.',S('<rect x="10" y="5" width="180" height="120"/><path d="M70 5v120M130 5v120M10 45h180M10 85h180" stroke-dasharray="4"/><circle cx="130" cy="45" r="14" fill="var(--ac)" stroke="none"/>')],
+['Golden ratio','1.618','A proportion of about 1 to 1.618, often used for pleasing divisions.',S('<rect x="3" y="4" width="194" height="120"/><path d="M123 4v120M123 78h74M152 78v46"/><path d="M3 124A120 120 0 0 1 123 4A74 74 0 0 1 197 78A45 45 0 0 1 152 124" stroke="var(--ac)"/>')],
+['Affordance','perceived action','A visual clue to how something can be used.',two(B('Press me'),'<span>Press me</span>','Looks clickable','Does not')],
+['Signifier','cue','A mark showing where and how to act.',C(R('<b style="letter-spacing:-3px">⠿</b><span>Drag to reorder</span>','gap:16px'))],
+['Feedback','system response','The interface showing that it noticed an action. Click the button.',`<button type="button" class="b" data-say="Saved ✓">Save</button>`],
+['Progressive disclosure','show details later','Showing the essentials first and the rest on request.','<details class="c" style="width:180px"><summary>Advanced options</summary>Time zone<br>Currency</details>'],
+['Fitts’s law','target size and distance','Bigger, closer targets are faster to hit.',R(X('width:18px;height:18px')+'<span>slower</span>'+X('width:84px;height:64px','faster'),'gap:14px')],
+['Hick’s law','choice overload','More choices make decisions slower.',two(K(B('Yes','o s')+B('No','o s')),`<div style="display:grid;grid-template-columns:repeat(4,20px);gap:4px">${cells(12,'width:20px')}</div>`,'Quick','Slow')],
+['Miller’s law','chunking','People hold only a few items in mind, so group information.',K('<span class="mut">4155550142</span><b style="font-size:20px">415 555 0142</b>','align-items:center')],
+['Jakob’s law','familiar patterns','People expect your site to work like the others they use.',C(R('<b>Logo</b><span style="width:60px;height:18px;border:1px solid var(--mut);border-radius:9px"></span><span>Cart</span>','gap:16px'))],
+['Von Restorff effect','isolation effect','The item that differs is the one remembered.',R([0,0,0,1,0].map(x=>X(`width:32px;height:54px;background:var(${x?'--ac':'--fill'})`)).join(''))],
+['Cognitive load','mental effort','How much thinking an interface demands. Lower is better.',two(C(L(90,60,80,100,50,75),'width:90px;padding:8px;display:grid;gap:4px'),C(B('Pay','s'),'width:90px;text-align:center;padding:24px 8px'),'High','Low')],
+['Mental model','user expectation','What people already believe about how something works.',S('<circle cx="60" cy="80" r="26"/><path d="M20 128q40-38 80 0"/><rect x="108" y="8" width="84" height="54" rx="12" fill="var(--tint)"/>'+T(150,40,'Trash','text-anchor="middle"'))]
+]],
+['Motion and interaction','Movement, gestures and states.',[
+['Hover state','mouseover','A change when the pointer is over an element. Try it.','<div class="x zoom" style="width:110px;height:76px">Hover me</div>'],
+['Focus state','focus ring','An outline showing which element the keyboard is on.','<span class="b" style="outline:3px solid var(--ac);outline-offset:3px">Focused</span>'],
+['Active state','pressed state','How an element looks while it is being pressed.','<span class="b" style="transform:scale(.94);filter:brightness(.75)">Pressed</span>'],
+['Disabled state','inactive','A control that cannot be used right now.','<span class="b" style="opacity:.45">Unavailable</span>'],
+['Selected state','current','Shows which item is chosen.',one('seg',['List','Grid'],1)],
+['Transition','tween','A smooth change from one state to another. Hover it.','<div class="x" style="width:100px;height:70px;transition:border-radius .5s" onmouseenter="this.style.borderRadius=\'40px\'" onmouseleave="this.style.borderRadius=\'4px\'">Hover me</div>'],
+['Easing','timing curve','How speed changes during an animation.',K(anim('')+anim('animation-timing-function:linear;background:var(--ac)')+'<span class="mut">Eased (top), linear (bottom)</span>')],
+['Duration','animation time','How long an animation takes. Most UI motion is 100 to 400 ms.',K(anim('animation-duration:.8s')+anim('animation-duration:2.4s;background:var(--ac)'))],
+['Keyframe','animation step','A point that defines how something looks at a given moment.',S('<path d="M10 65h180"/>'+[20,75,130,180].map((x,i)=>`<rect x="${x-8}" y="57" width="16" height="16" fill="var(--${i%2?'ac':'pri'})" stroke="none" transform="rotate(45 ${x} 65)"/>`).join(''))],
+['Spring animation','bounce','Motion that overshoots and settles like a spring.',anim('animation-timing-function:cubic-bezier(.5,1.8,.5,-.6);animation-duration:1.4s')],
+['Fade','dissolve','Appearing or disappearing by changing opacity.',X('width:100px;height:74px;animation:sh 2s infinite','Fade')],
+['Stagger','cascade','Similar items animating one after another.',R([0,1,2,3].map(i=>X(`width:34px;height:60px;animation:sh 1.6s ${i*.2}s infinite`)).join(''))],
+['Microinteraction','small moment','A tiny animation responding to one action. Click the heart.',`<button type="button" data-like aria-label="Like" style="border:0;background:none;cursor:pointer">${I(heart,54)}</button>`],
+['Parallax','depth scrolling','Background and foreground scrolling at different speeds.',S('<rect width="200" height="130" fill="#a5daf5" stroke="none"/><path d="M0 90 60 40l60 50 40-30 40 30v40H0" fill="#5fa5cf" stroke="none"/><path d="M0 116q50-40 100 0t100 0v14H0" fill="#174a6b" stroke="none"/><path d="M60 18h60M40 124h120" stroke="#10223a"/>')],
+['Marquee','ticker','Content scrolling continuously across the screen.','<div style="width:100%;overflow:hidden;white-space:nowrap"><div style="display:inline-block;font-size:22px;animation:marq 12s linear infinite">'+'New arrivals &nbsp; Free returns &nbsp; '.repeat(4)+'</div></div>'],
+['Scroll snap','snap points','Scrolling that stops neatly on each item. Scroll sideways.',`<div tabindex="0" style="display:flex;gap:10px;width:200px;overflow-x:auto;scroll-snap-type:x mandatory">${[1,2,3].map(i=>X('flex:0 0 200px;height:100px;scroll-snap-align:start',i)).join('')}</div>`],
+['Drag and drop','draggable','Moving an item by holding and dragging it.',R('<div style="border:2px dashed var(--mut);width:74px;height:74px;border-radius:6px"></div>'+X('width:74px;height:74px;transform:rotate(-7deg);box-shadow:0 8px 14px #0005','Drag'))],
+['Swipe','swipe action','A quick sideways finger movement.',C(R('<span style="flex:1;padding:12px">Message</span><span class="b d" style="border-radius:0;padding:12px">Delete</span>','gap:0'),'padding:0;width:200px;overflow:hidden')],
+['Pinch to zoom','two-finger gesture','Spreading or closing two fingers to change size.',S('<circle cx="60" cy="95" r="13" fill="var(--pri)"/><circle cx="140" cy="35" r="13" fill="var(--pri)"/><path d="M90 73 72 86m0-11v11h11M110 57l18-13m-11 0h11v11"/>')],
+['Pull to refresh','mobile refresh','Dragging a list down to reload it.',P(K('<div style="width:22px;height:22px;border:3px solid var(--pri);border-right-color:transparent;border-radius:50%;animation:spin 1s linear infinite;margin:14px auto 4px"></div>'+L(80,60,75,50),'padding:8px 12px'))],
+['Long press','tap and hold','Holding a finger down to reveal more options.',S('<circle cx="100" cy="65" r="16" fill="var(--pri)"/><circle cx="100" cy="65" r="32"/><circle cx="100" cy="65" r="50" opacity=".4"/>')],
+['Cursor','pointer types','The pointer shape that hints at what you can do. Hover each one.',R(['pointer','text','grab','wait'].map(x=>C(x,`cursor:${x};padding:8px`)).join(''),'gap:5px')],
+['Scroll-triggered animation','reveal on scroll','Content that animates as it enters the screen.',F(X('margin:12px;height:40px')+X('margin:12px;height:40px;opacity:.5')+X('margin:12px;height:30px;opacity:.18;transform:translateY(8px)'))]
+]],
+['Charts','Ways to draw data.',[
+['Bar chart','column chart','Compares amounts using bar lengths.',R(bars.map(h=>X(`width:28px;height:${h}px`)).join(''),'align-items:end;border-bottom:2px solid')],
+['Stacked bar','part-to-whole bars','Bars divided into segments that add to a total.',R([[40,30],[50,40],[30,60],[70,40]].map(a=>`<div>${X(`width:32px;height:${a[0]}px;background:var(--ac);border-radius:0`)+X(`width:32px;height:${a[1]}px;border-radius:0`)}</div>`).join(''),'align-items:end')],
+['Line chart','trend line','Shows change over time.',S('<path d="M12 5v115h180"/><path d="M14 100 50 76l38 12 38-46 28 12 36-40" stroke="var(--pri)" stroke-width="4"/>')],
+['Area chart','filled line','A line chart with the space below filled.',S('<path d="M10 120V90l45-25 45 12 45-45 45 12v76z" fill="var(--pri)" stroke="none"/>')],
+['Pie chart','circle chart','Shows shares of a whole as slices.','<div style="width:124px;height:124px;border-radius:50%;background:conic-gradient(var(--pri) 55%,var(--ac) 55% 80%,var(--fill) 80%)"></div>'],
+['Donut chart','ring chart','A pie chart with an open centre, often holding a total.','<div style="width:124px;height:124px;border-radius:50%;background:conic-gradient(var(--pri) 55%,var(--ac) 55% 80%,var(--fill) 80%);display:grid;place-items:center"><b style="width:74px;height:74px;border-radius:50%;background:var(--stage);display:grid;place-items:center">128</b></div>'],
+['Scatter plot','XY chart','Dots placed by two values to show a relationship.',S('<path d="M12 5v115h180"/>'+[[30,100],[48,84],[60,92],[82,70],[100,78],[118,52],[140,58],[158,32],[178,24]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--pri)" stroke="none"/>`).join(''))],
+['Sparkline','mini chart','A tiny line without axes that fits beside text.',R('<b>Visits</b>'+S('<path d="m2 24 14-8 14 5 16-14 16 6L92 4" stroke="var(--pri)"/>',94,30)+'<b>4.2k</b>')],
+['Heatmap','color matrix','A grid where color shows intensity.',`<div style="display:grid;grid-template-columns:repeat(8,22px);gap:3px">${Array.from({length:32},(_,i)=>X(`height:22px;opacity:${.15+(i*37%85)/100}`)).join('')}</div>`],
+['Gauge','meter','A dial showing a value within a range.',S('<path d="M25 110a75 75 0 0 1 150 0" stroke="var(--fill)" stroke-width="18"/><path d="M25 110A75 75 0 0 1 137 45" stroke="var(--pri)" stroke-width="18"/>'+T(100,108,'68','text-anchor="middle" font-size="34"'))],
+['Radar chart','spider chart','Compares several measures around a centre.',S('<path d="m100 5 57 41-22 67H65L43 46z" opacity=".4"/><path d="m100 22 34 32-9 46-46-8-18-38z" fill="var(--pri)" fill-opacity=".4" stroke="var(--pri)"/>')],
+['Funnel chart','conversion funnel','Shows how many people remain at each step.',K([190,140,90,50].map((w,i)=>X(`width:${w}px;height:30px`,[900,560,240,96][i])).join(''),'gap:3px;align-items:center')],
+['Treemap','nested rectangles','Rectangles sized by value within a whole.',`<div style="display:grid;grid-template:74px 48px/100px 60px 36px;gap:3px">${X('grid-row:1/3')+X('grid-column:2/4;background:var(--ac)')+X('background:var(--tint)')+X('background:var(--fill)')}</div>`],
+['Gantt chart','project timeline','Tasks drawn as bars along a schedule.',K([[0,70],[40,90],[100,60],[130,70]].map(a=>X(`width:${a[1]}px;height:20px;margin-left:${a[0]}px`)).join(''),'width:200px')],
+['Legend','key','Explains what the colors or marks mean.',K(R(X('width:14px;height:14px')+'This year')+R(X('width:14px;height:14px;background:var(--ac)')+'Last year'))],
+['Axis and gridlines','x-axis, y-axis','Reference lines that let people read values.',S('<path d="M34 6v100h160"/><path d="M34 26h160M34 52h160M34 78h160" stroke-width="1" stroke-dasharray="4"/>'+T(8,31,'30')+T(8,57,'20')+T(8,83,'10')+T(50,124,'Jan')+T(140,124,'Feb'))],
+['Dashboard','overview screen','One screen collecting key metrics and charts.',F(`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px">${X('height:34px;background:var(--tint)').repeat(3)+X('grid-column:1/3;height:82px')+X('height:82px;background:var(--ac)')}</div>`)]
+]],
+['Accessibility','Design that works for everyone.',[
+['Accessibility','a11y','Designing so people with different abilities can use a product.',S('<circle cx="65" cy="65" r="56"/><circle cx="65" cy="34" r="8" fill="currentColor"/><path d="M32 52q33 12 66 0M65 58v22m0 0-16 30m16-30 16 30" stroke-width="6"/>',130,130)],
+['Alt text','image description','Words describing an image for people who cannot see it.',K(img('130px','78px')+'<code>alt="Hills under a clear sky"</code>','align-items:center')],
+['Screen reader','assistive technology','Software that reads the interface aloud.',K(B('Submit')+'<span class="note">“Submit, button”</span>','align-items:center')],
+['ARIA','aria-label, roles','HTML attributes that describe controls to assistive technology.','<code class="c">&lt;button<br>&nbsp; aria-label="Close"&gt;</code>'],
+['Keyboard navigation','tab order','Using everything without a mouse.',R([1,2,3].map(x=>`<span class="b o" style="${x==2?'outline:3px solid var(--ac);outline-offset:2px':''}">${x}</span>`).join('→'))],
+['Touch target','tap area, hit area','The area that responds to a tap. 44 to 48 px is a common minimum.','<div style="width:64px;height:64px;border:2px dashed var(--ac);display:grid;place-items:center">'+I(heart,24)+'</div>'],
+['WCAG','A, AA, AAA','The Web Content Accessibility Guidelines, with three conformance levels.',R(['A','AA','AAA'].map((x,i)=>X(`width:58px;height:${46+i*26}px`,x)).join(''),'align-items:end')],
+['Color blindness','color vision deficiency','Do not rely on color alone. Add a label, icon or shape.',K('<span style="color:var(--ok)">✓ Passed</span><span style="color:var(--bad)">✕ Failed</span>','font-size:18px')],
+['Reduced motion','prefers-reduced-motion','Respecting people who ask for less animation.',R('<span>Reduce motion</span><button type="button" class="sw on" data-one aria-label="Reduce motion"></button>')],
+['Focus trap','modal focus','Keeping keyboard focus inside an open dialog.',C(R(B('Cancel','o s')+'⇄'+B('OK','s')),'outline:3px solid var(--ac)')],
+['Localization','l10n, right-to-left','Adapting a design to other languages and directions.',K('<b>Hello</b><b>नमस्ते</b><b dir="rtl">مرحبا</b><b>こんにちは</b>','align-items:center')]
+]],
+['Design systems and process','How teams plan and build design.',[
+['Design system','component system','Shared components, styles and rules for a product.',C(R(X('width:30px;height:30px')+X('width:30px;height:30px;background:var(--ac)')+'<b style="font-size:24px">Aa</b>')+R(B('Button','s')+'<span class="sw on"></span>','margin-top:12px'))],
+['Design token','style variable','A named value, such as a color or space, reused everywhere.','<code class="c">color.primary: #1268a3<br>space.md: 16px<br>radius.lg: 12px</code>'],
+['Component','UI building block','A reusable interface part.',R(B('Button','s')+'<span class="sw on"></span><span class="av">MC</span>')],
+['Variant','component version','A different version of one component.',R(B('Solid','s')+B('Outline','o s')+B('Danger','d s'))],
+['Component library','UI kit','A collection of ready-made components.',`<div style="display:grid;grid-template-columns:repeat(3,62px);gap:8px">${[B('Btn','s'),'<span class="sw on"></span>','<span class="av">A</span>','<span class="bd">3</span>','<b>Aa</b>',I(heart,22)].map(x=>`<div class="c" style="padding:8px;height:54px;display:grid;place-items:center">${x}</div>`).join('')}</div>`],
+['Atomic design','atoms, molecules, organisms','Building interfaces from small parts into larger ones.',R(X('width:20px;height:20px;border-radius:50%')+'→'+R(X('width:20px;height:20px')+X('width:34px;height:20px'),'gap:3px')+'→'+C(L(90,60,80),'width:70px;display:grid;gap:6px'))],
+['Slot','content placeholder','A space in a component where other content can go.',C('<div style="border:2px dashed var(--ac);padding:26px 40px">Slot</div>')],
+['8-point grid','spacing scale','Sizing and spacing in multiples of eight.',R([8,16,24,32,40].map(n=>K(X(`width:${n}px;height:${n}px`)+n,'align-items:center;gap:2px')).join(''),'align-items:end')],
+['Style guide','brand guidelines','A document setting out how a brand looks and sounds.',C('<b style="font-size:26px">Aa</b> &nbsp;Outfit'+R(['--pri','--ac','--fill'].map(c=>X(`width:44px;height:34px;background:var(${c})`)).join(''),'margin-top:8px'))],
+['Wireframe','low-fidelity sketch','A plain outline of a screen, showing structure without style.',S('<rect x="20" y="4" width="160" height="122"/><path d="M20 26h160"/><rect x="32" y="38" width="62" height="46"/><path d="m32 38 62 46m0-46L32 84M108 44h58M108 58h58M108 72h34M32 100h134M32 112h90"/>')],
+['Mockup','high-fidelity design','A detailed static picture of the finished design.',F(X('height:26px;border-radius:0','Orbit')+R(img('80px','86px')+K('<b>Lake cabin</b><span class="mut">$120 a night</span>'+B('Book','s')),'padding:16px'))],
+['Prototype','clickable demo','An interactive model for testing a design. Click it.',P(K('<b>Screen A</b><button type="button" class="b s" data-say="Screen B">Next</button>','padding:44px 10px;align-items:center'))],
+['User flow','task flow','The steps someone takes to complete a task.',S('<rect x="4" y="45" width="50" height="36" rx="6"/><path d="m100 38 26 25-26 25-26-25z"/><rect x="146" y="45" width="50" height="36" rx="6"/><path d="M54 63h20M126 63h20"/>')],
+['User persona','user profile','A fictional profile standing for a type of user.',C(R('<span class="av">RP</span><span><b>Riya, 29</b><br><span class="mut">Shop owner</span></span>')+'<div style="margin-top:8px">Goal: save time on orders</div>')],
+['Journey map','customer journey','A picture of someone’s experience and feelings over time.',S('<path d="M10 70C40 10 60 20 80 60s40 70 65 20 30-60 45-60" stroke="var(--pri)" stroke-width="4"/><path d="M10 118h180"/>')],
+['Card sorting','grouping exercise','Research where people group topics in a way that makes sense to them.',R([2,3,2].map(n=>K(C(L(70),'padding:9px').repeat(n),'width:60px')).join(''),'align-items:start')],
+['Moodboard','inspiration board','A collage that sets the visual direction.',`<div style="display:grid;grid-template:56px 56px/80px 50px 60px;gap:5px">${img('100%','100%','grid-row:1/3')+X('')+X('background:var(--ac)')+'<b style="font-size:26px">Aa</b>'+X('background:var(--tint)')}</div>`],
+['Usability testing','user testing','Watching people try tasks to find problems.',C('<span style="color:var(--ok)">✓</span> Find a product<br><span style="color:var(--ok)">✓</span> Add to cart<br><span style="color:var(--bad)">✕</span> Apply a coupon','line-height:2')],
+['A/B testing','split test','Showing two versions to see which performs better.',two(B('Buy now'),'<span class="b" style="background:var(--ac);border-color:var(--ac);color:#10223a!important">Add to cart</span>','A: 3.1%','B: 4.4%')],
+['Heuristic evaluation','expert review','Checking a design against known usability rules.',C('☑ Clear status<br>☑ Easy undo<br>☐ Consistent terms','line-height:2')],
+['Design handoff','dev handoff, specs','Passing a finished design to developers with its measurements.',S('<rect x="40" y="40" width="120" height="48" rx="6" fill="var(--tint)"/><path d="M40 108h120M40 102v12M160 102v12M178 40v48M172 40h12M172 88h12" stroke="var(--ac)"/>'+T(100,126,'120','text-anchor="middle"')+T(100,69,'Button','text-anchor="middle"'))],
+['Auto layout','Figma layout','A frame that resizes as its content changes.',K(B('OK')+B('Longer label')+B('A much longer label'),'align-items:center')],
+['Design pattern','UI pattern','A proven solution to a common interface problem.',C(K('<b>Sign in</b><div class="in2">Email</div>'+B('Continue')))],
+['Dark pattern','deceptive design','A design that tricks people into something. Avoid it.',C(K(B('Yes, sign me up')+'<span class="mut" style="text-align:center">No, I like paying more</span>'))],
+['Landing page','campaign page','A page focused on a single goal.',F(K('<b>Learn guitar in 30 days</b>'+B('Start now','s'),'background:var(--tint);padding:20px;align-items:center')+R(X('height:40px;flex:1').repeat(3),'padding:12px'))],
+['MVP','minimum viable product','The smallest version worth releasing to learn from.',R(X('width:40px;height:40px')+'→'+X('width:60px;height:60px;background:var(--fill)')+'→'+X('width:80px;height:80px;background:var(--fill)'))],
+['UI and UX','interface, experience','UI is what people see and touch. UX is the whole experience of using it.',two(C(B('Pay','s')),C('Find → Pay → Done','padding:12px 6px;font-size:13px'),'UI','UX')]
+]]
+];
+const $=s=>document.querySelector(s);
+const slug=s=>'t-'+s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+$('#out').innerHTML=D.map(([n,d,ts],i)=>`<section class="s" data-i="${i}"><h2>${n}</h2><p>${d}</p><div class="grid">${ts.map(t=>`<article class="t" id="${slug(t[0])}"><div class="pv ${t[4]?'on':''}">${t[3]}</div><div class="tx"><h3>${t[0]}</h3><div class="aka">Also: ${t[1]}</div><p>${t[2]}</p></div></article>`).join('')}</div></section>`).join('');
+const cards=[...document.querySelectorAll('.t')];
+const index=D.flatMap(([n,,ts])=>ts.map(t=>(n+' '+t[0]+' '+t[1]+' '+t[2]).toLowerCase()));
+const total=index.length;
+let cat=-1;
+$('#f').innerHTML=['All',...D.map(d=>d[0])].map((x,i)=>`<button type="button" data-c="${i-1}" aria-pressed="${!i}">${x}</button>`).join('');
+const apply=()=>{
+ const w=$('#q').value.toLowerCase().trim().split(/\s+/);
+ let n=0;
+ cards.forEach((c,i)=>{const ok=(cat<0||+c.closest('section').dataset.i===cat)&&w.every(x=>index[i].includes(x));c.hidden=!ok;n+=ok});
+ document.querySelectorAll('section.s').forEach(s=>s.hidden=!s.querySelector('.t:not([hidden])'));
+ $('#n').textContent=n===total?total+' terms':n+' of '+total;
+ $('#none').hidden=n>0;
+ document.querySelectorAll('#f button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===cat));
+};
+const up=()=>{const y=$('main').getBoundingClientRect().top+scrollY-$('.bar').offsetHeight;if(scrollY>y)scrollTo(0,y)};
+const reset=()=>{cat=-1;$('#q').value='';apply()};
+$('#q').addEventListener('input',()=>{apply();up()});
+$('#f').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=+b.dataset.c;apply();up()}});
+$('#clr').addEventListener('click',reset);
+const go=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.hidden)reset();if(el)el.scrollIntoView({block:'center'})};
+addEventListener('hashchange',go);
+$('.map').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const h=a.getAttribute('href');reset();if(location.hash===h)go();else location.hash=h});
+$('#out').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if('tog' in d)b.closest('.pv').classList.toggle('on');
+ if('one' in d){if(b.parentElement.classList.contains('one'))[...b.parentElement.children].forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});else{b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));if(b.classList.contains('c'))b.style.color=b.classList.contains('on')?'var(--bad)':''}}
+ if(d.step){const x=b.parentElement.querySelector('[data-num]');x.textContent=Math.max(0,+x.textContent+ +d.step)}
+ if(d.star)[...b.parentElement.children].forEach((x,i)=>x.textContent=i<+d.star?'★':'☆');
+ if(d.say){const o=b.textContent;b.textContent=d.say;d.say=o}
+ if('like' in d){const s=b.querySelector('svg');const on=s.getAttribute('fill')==='none';s.setAttribute('fill',on?'currentColor':'none');b.style.color=on?'var(--bad)':'';b.animate([{transform:'scale(.6)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],matchMedia('(prefers-reduced-motion:reduce)').matches?0:350)}
+});
+apply();
+go();
+}
+</script>
+</html>

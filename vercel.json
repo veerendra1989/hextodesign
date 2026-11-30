@@ -47,6 +47,7 @@
   "rewrites": [
     { "source": "/preview", "destination": "/preview.html" },
     { "source": "/generate", "destination": "/generate.html" },
-    { "source": "/analytics", "destination": "/analytics.html" }
+    { "source": "/analytics", "destination": "/analytics.html" },
+    { "source": "/UXterms", "destination": "/UXterms.html" }
   ]
 }
