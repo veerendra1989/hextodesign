@@ -22,7 +22,8 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         preview: resolve(__dirname, 'preview.html'),
         generate: resolve(__dirname, 'generate.html'),
-        analytics: resolve(__dirname, 'analytics.html')
+        analytics: resolve(__dirname, 'analytics.html'),
+        UXterms: resolve(__dirname, 'UXterms.html')
       }
     },
     // Minify + mangle all variable names in production
