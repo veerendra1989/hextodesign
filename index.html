@@ -2022,6 +2022,274 @@ body.grain::before {
 :root[data-theme="light"] .system-card__swatch { border-color: rgba(0,0,0,0.08); }
 .system-card__name { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 3px; }
 .system-card__desc { font-size: 12px; color: var(--ink-3); font-family: var(--f-mono); }
+
+/* ============================================================
+   HOMEPAGE REDESIGN — OVERRIDES (Dec 2026)
+   ============================================================ */
+
+/* Hide old hero decorations */
+.hero__canvas,
+.hero__cross { display: none !important; }
+.announce-pill { display: none !important; }
+
+/* Hero layout */
+.hero {
+  height: auto;
+  min-height: calc(100vh - 64px);
+  padding: 90px 0 80px;
+  display: flex;
+  align-items: center;
+}
+.hero__inner {
+  grid-template-columns: 1.1fr 0.95fr;
+  gap: 64px;
+  align-items: center;
+  padding: 0;
+}
+@media (max-width: 1040px) {
+  .hero__inner { grid-template-columns: 1fr; }
+  .hero { padding: 72px 0 60px; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 56px 0 48px; }
+}
+
+/* Hero typography — big & confident */
+.hero__title {
+  font-size: clamp(44px, 5.8vw, 78px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.0;
+  margin: 16px 0 22px;
+  text-wrap: balance;
+}
+.hero__sub {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  max-width: 450px;
+  text-wrap: pretty;
+}
+
+/* Status badge */
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-1);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 20px;
+}
+.hero__badge-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--pos);
+  box-shadow: 0 0 8px var(--pos);
+  flex-shrink: 0;
+}
+
+/* CTA row */
+.hero__cta-row {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.hero__browse-btn {
+  flex-shrink: 0;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 150ms, color 150ms;
+}
+.hero__browse-btn:hover { border-color: var(--brand-soft); color: var(--brand); }
+
+/* Design preview panel */
+.dp {
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.05) inset,
+    0 40px 80px -20px rgba(0,0,0,0.65),
+    0 0 120px -40px var(--brand-soft);
+  position: relative;
+  z-index: 1;
+}
+.dp__chrome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-1);
+}
+.dp__dot {
+  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+}
+.dp__filename {
+  margin-left: 8px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--ink-4);
+  letter-spacing: 0.04em;
+}
+.dp__body { padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+.dp__section-label {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  margin-bottom: 8px;
+}
+.dp__swatches {
+  display: flex;
+  gap: 3px;
+  border-radius: 7px;
+  overflow: hidden;
+  height: 36px;
+}
+.dp__swatch { flex: 1; }
+.dp__tokens { display: flex; flex-direction: column; gap: 5px; }
+.dp__token {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  background: var(--bg-1);
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+.dp__token-name {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.dp__token-val {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--brand);
+  letter-spacing: 0.04em;
+}
+.dp__comps { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* Stats row */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.stats-row__item {
+  padding: 32px 24px;
+  text-align: center;
+  border-right: 1px solid var(--line);
+}
+.stats-row__item:last-child { border-right: none; }
+.stats-row__num {
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stats-row__label {
+  font-size: 12px;
+  color: var(--ink-3);
+  font-family: var(--f-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@media (max-width: 600px) {
+  .stats-row { grid-template-columns: 1fr; }
+  .stats-row__item { border-right: none; border-bottom: 1px solid var(--line); }
+  .stats-row__item:last-child { border-bottom: none; }
+}
+
+/* Pillar cards — visual redesign */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.pillar-card {
+  background: var(--bg-1);
+  padding: 32px 28px;
+  position: relative;
+  transition: background 200ms;
+}
+.pillar-card:hover { background: var(--bg-2); }
+.pillar-card__stripe { display: none; }
+.pillar-card__num {
+  font-size: 11px;
+  font-family: var(--f-mono);
+  letter-spacing: 0.1em;
+  color: var(--ink-4);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: block;
+}
+.pillar-card__icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.pillar-card__title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+.pillar-card__desc {
+  font-size: 14px;
+  color: var(--ink-3);
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+.pillar-card__tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag {
+  font-size: 11px;
+  font-family: var(--f-mono);
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 3px 8px;
+}
+@media (max-width: 860px) {
+  .pillars { grid-template-columns: 1fr; }
+}
+
+/* Template gallery — section improvements */
+.tpl__art { aspect-ratio: 16/10; }
+
 </style><script src="/tracker.js" defer></script></head>
 <body class="grain"><div id="root"></div>
 <script>
@@ -3153,20 +3421,6 @@ var {
   function Hero() {
     const [hex, setHex] = useState("#7B5BFF");
     const [val, setVal] = useState("7B5BFF");
-    const twRef = useRef(null);
-
-    // Init canvas + typewriter
-    useEffect(() => {
-      var cleanupCanvas = window.initHeroCanvas && window.initHeroCanvas("heroCanvas");
-      var cleanupTw;
-      if (twRef.current) {
-        cleanupTw = window.TypewriterEffect(twRef.current,
-          ["design tokens", "Tailwind config", "component library", "brand guidelines PDF", "spacing system", "color palette", "type scale"],
-          { typeSpeed: 70, deleteSpeed: 35, pause: 1800 }
-        );
-      }
-      return () => { cleanupCanvas && cleanupCanvas(); cleanupTw && cleanupTw(); };
-    }, []);
 
     function commit(h) {
       if (!/^#?[0-9a-fA-F]{6}$/.test(h)) return;
@@ -3175,401 +3429,141 @@ var {
       PP.applyBrand(norm);
       try { localStorage.setItem("pp-brand", norm); } catch(_) {}
     }
-    return /*#__PURE__*/React.createElement("section", {
-      className: "hero"
-    },
-      /*#__PURE__*/React.createElement("canvas", { id: "heroCanvas", className: "hero__canvas" }),
-      /*#__PURE__*/React.createElement("div", { className: "hero__grid" }),
-      // Corner crosses
-      /*#__PURE__*/React.createElement("svg", { className: "hero__cross hero__cross--tl", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.5" },
-        /*#__PURE__*/React.createElement("path", { d: "M12 2v20M2 12h20" })
-      ),
-      /*#__PURE__*/React.createElement("svg", { className: "hero__cross hero__cross--tr", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.5" },
-        /*#__PURE__*/React.createElement("path", { d: "M12 2v20M2 12h20" })
-      ),
-      /*#__PURE__*/React.createElement("svg", { className: "hero__cross hero__cross--bl", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.5" },
-        /*#__PURE__*/React.createElement("path", { d: "M12 2v20M2 12h20" })
-      ),
-      /*#__PURE__*/React.createElement("svg", { className: "hero__cross hero__cross--br", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.5" },
-        /*#__PURE__*/React.createElement("path", { d: "M12 2v20M2 12h20" })
-      ),
-      /*#__PURE__*/React.createElement("div", {
-        className: "wrap hero__inner"
-      }, /*#__PURE__*/React.createElement("div", null,
-        /*#__PURE__*/React.createElement("div", { className: "announce-pill" },
-          /*#__PURE__*/React.createElement("span", { className: "dot" }),
-          "New: UI templates for every product type"
-        ),
-        /*#__PURE__*/React.createElement("h1", {
-          className: "hero__title"
-        }, "Design systems, templates & tokens ", /*#__PURE__*/React.createElement("em", null, "for\u00A0builders")),
-        /*#__PURE__*/React.createElement("p", {
-          className: "hero__sub"
-        }, "Paste a brand color and get export-ready ",
-          /*#__PURE__*/React.createElement("span", {
-            ref: twRef,
-            style: { color: "var(--brand)", fontWeight: 600 }
-          }, "design tokens"),
-          /*#__PURE__*/React.createElement("span", { className: "tw-cursor" }),
-          ". Or pick from ready-made systems and UI templates."
-        ),
-        /*#__PURE__*/React.createElement("div", {
-          className: "hex-input"
-        }, /*#__PURE__*/React.createElement("label", {
-          className: "hex-input__swatch",
-          style: { background: hex, cursor: "pointer", position: "relative", overflow: "hidden" }
-        }, /*#__PURE__*/React.createElement("input", {
-          type: "color", value: hex,
-          onChange: e => { const c = e.target.value.toUpperCase(); setHex(c); setVal(c.replace("#","")); PP.applyBrand(c); },
-          style: { position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0, cursor: "pointer", border: "none", padding: 0 }
-        })), /*#__PURE__*/React.createElement("span", {
-          style: { color: "var(--ink-3)", fontFamily: "var(--f-mono)", fontSize: "15px", userSelect: "none" }
-        }, "#"), /*#__PURE__*/React.createElement("input", {
-          value: val,
-          onChange: e => { const v = e.target.value.replace(/[^0-9a-fA-F]/g, "").slice(0, 6).toUpperCase(); setVal(v); if (v.length === 6) commit(v); },
-          placeholder: "7B5BFF",
-          spellCheck: "false", maxLength: "6"
-        }), /*#__PURE__*/React.createElement("button", {
-          onClick: () => {
-            const raw = val.replace("#", "");
-            if (/^[0-9a-fA-F]{6}$/.test(raw)) {
-              commit(raw);
-              try { localStorage.setItem("pp-brand", "#" + raw); } catch(_) {}
-              if (window.htd) htd.track("cta_click", { location: "hero" });
-              window.location.href = "preview?brand=" + raw;
-            }
-          }
-        }, "Generate →")),
-        /*#__PURE__*/React.createElement("div", { className: "hex-preview-strip" },
-          /*#__PURE__*/React.createElement("div", {
-            className: "hex-preview-strip__color",
-            style: { background: hex }
-          }),
-          /*#__PURE__*/React.createElement("span", {
-            className: "hex-preview-strip__label"
-          }, hex.toUpperCase())
-        ),
-        /*#__PURE__*/React.createElement("div", { className: "hex-suggestions" },
-          /*#__PURE__*/React.createElement("span", { className: "label" }, "Try"),
-          ["#7B5BFF", "#E8B26B", "#3FB984", "#E2516E", "#41A6E0", "#C9C9C9"].map(c =>
-            /*#__PURE__*/React.createElement("button", {
-              key: c, style: { background: c },
-              onClick: () => { setVal(c.replace("#", "").toUpperCase()); commit(c); }, title: c
-            })
+
+    return React.createElement("section", { className: "hero" },
+      React.createElement("div", { className: "hero__grid" }),
+      React.createElement("div", { className: "wrap hero__inner" },
+        React.createElement("div", null,
+          React.createElement("div", { className: "hero__badge" },
+            React.createElement("span", { className: "hero__badge-dot" }),
+            "Design Systems · Templates · Tokens"
+          ),
+          React.createElement("h1", { className: "hero__title" },
+            "The design platform",
+            React.createElement("br", null),
+            React.createElement("em", null, "for builders.")
+          ),
+          React.createElement("p", { className: "hero__sub" },
+            "Generate a complete design system from any hex color. Or pick from ready-made themes and UI templates — built for apps, dashboards, and landing pages."
+          ),
+          React.createElement("div", { className: "hero__cta-row" },
+            React.createElement("div", { className: "hex-input" },
+              React.createElement("label", { className: "hex-input__swatch", style: { background: hex, cursor: "pointer", position: "relative", overflow: "hidden" } },
+                React.createElement("input", {
+                  type: "color", value: hex,
+                  onChange: e => { const c = e.target.value.toUpperCase(); setHex(c); setVal(c.replace("#","")); PP.applyBrand(c); },
+                  style: { position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0, cursor: "pointer", border: "none", padding: 0 }
+                })
+              ),
+              React.createElement("span", { style: { color: "var(--ink-3)", fontFamily: "var(--f-mono)", fontSize: "15px", userSelect: "none" } }, "#"),
+              React.createElement("input", {
+                value: val,
+                onChange: e => { const v = e.target.value.replace(/[^0-9a-fA-F]/g, "").slice(0, 6).toUpperCase(); setVal(v); if (v.length === 6) commit(v); },
+                placeholder: "7B5BFF",
+                spellCheck: "false", maxLength: "6"
+              }),
+              React.createElement("button", {
+                onClick: () => {
+                  const raw = val.replace("#", "");
+                  if (/^[0-9a-fA-F]{6}$/.test(raw)) {
+                    commit(raw);
+                    try { localStorage.setItem("pp-brand", "#" + raw); } catch(_) {}
+                    if (window.htd) htd.track("cta_click", { location: "hero" });
+                    window.location.href = "preview?brand=" + raw;
+                  }
+                }
+              }, "Generate →")
+            ),
+            React.createElement("a", { className: "hero__browse-btn", href: "#templates" }, "Browse templates")
+          ),
+          React.createElement("div", { className: "hex-suggestions" },
+            React.createElement("span", { className: "label" }, "Try"),
+            ["#7B5BFF", "#E8B26B", "#3FB984", "#E2516E", "#41A6E0", "#C9C9C9"].map(c =>
+              React.createElement("button", {
+                key: c, style: { background: c },
+                onClick: () => { setVal(c.replace("#", "").toUpperCase()); commit(c); }, title: c
+              })
+            )
+          ),
+          React.createElement("div", { className: "hero__meta" },
+            React.createElement("span", { className: "check" },
+              React.createElement(Icon.check, { style: { color: "var(--brand)" } }), " Free preview, no signup"
+            ),
+            React.createElement("span", { className: "sep" }),
+            React.createElement("span", null, "WCAG AA · All formats included")
           )
         ),
-        /*#__PURE__*/React.createElement("div", { className: "hero__ctas" },
-          /*#__PURE__*/React.createElement("button", {
-            className: "btn btn--primary hero-cta-mobile",
-            onClick: () => {
-              try { localStorage.setItem("pp-brand", "#" + hex); } catch(_) {}
-              if (window.htd) htd.track("cta_click", { location: "hero_mobile" });
-              window.location.href = "preview?brand=" + hex;
-            }
-          }, "Generate now →")
-        ),
-        /*#__PURE__*/React.createElement("div", { className: "hero__meta" },
-          /*#__PURE__*/React.createElement("span", { className: "check" },
-            /*#__PURE__*/React.createElement(Icon.check, { style: { color: "var(--brand)" } }), " Free preview, no signup"
-          ),
-          /*#__PURE__*/React.createElement("span", { className: "sep" }),
-          /*#__PURE__*/React.createElement("span", null, "WCAG AA \xB7 All export formats included")
-        )
-      ), /*#__PURE__*/React.createElement(HeroStage, { hex: hex })));
+        React.createElement(DesignPreview, { hex: hex })
+      )
+    );
   }
-  function HeroStage({
-    hex
-  }) {
-    return /*#__PURE__*/React.createElement("div", {
-      className: "hero__stage"
-    }, /*#__PURE__*/React.createElement("div", {
-      className: "float float--1",
-      style: {
-        position: "absolute",
-        top: 30,
-        left: 0,
-        right: 40,
-        bottom: 60,
-        padding: 0
-      }
-    }, /*#__PURE__*/React.createElement(DashboardMini, null)), /*#__PURE__*/React.createElement("div", {
-      className: "float float--2",
-      style: {
-        position: "absolute",
-        top: 0,
-        right: 0,
-        width: 230,
-        padding: 16
-      }
-    }, /*#__PURE__*/React.createElement("div", {
-      style: {
-        fontFamily: "var(--f-mono)",
-        fontSize: 10,
-        letterSpacing: ".12em",
-        color: "var(--ink-3)",
-        textTransform: "uppercase",
-        marginBottom: 12
-      }
-    }, "tokens.json"), /*#__PURE__*/React.createElement("div", {
-      className: "col",
-      style: {
-        gap: 10
-      }
-    }, /*#__PURE__*/React.createElement("div", {
-      className: "token-row"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "sw",
-      style: {
-        background: "var(--brand)"
-      }
-    }), " brand/500"), /*#__PURE__*/React.createElement("div", {
-      className: "token-row"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "sw",
-      style: {
-        background: "var(--brand)",
-        filter: "brightness(.6)"
-      }
-    }), " brand/700"), /*#__PURE__*/React.createElement("div", {
-      className: "token-row"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "sw",
-      style: {
-        background: "var(--brand)",
-        filter: "brightness(1.4)"
-      }
-    }), " brand/300"), /*#__PURE__*/React.createElement("div", {
-      className: "token-row"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "sw",
-      style: {
-        background: "var(--bg-3)"
-      }
-    }), " surface/2"), /*#__PURE__*/React.createElement("div", {
-      className: "token-row"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "sw",
-      style: {
-        background: "var(--ink)"
-      }
-    }), " text/primary"))), /*#__PURE__*/React.createElement("div", {
-      className: "float float--3",
-      style: {
-        position: "absolute",
-        bottom: 120,
-        left: -28,
-        width: 240,
-        padding: 16
-      }
-    }, /*#__PURE__*/React.createElement("div", {
-      style: {
-        fontFamily: "var(--f-mono)",
-        fontSize: 10,
-        letterSpacing: ".12em",
-        color: "var(--ink-3)",
-        textTransform: "uppercase",
-        marginBottom: 12
-      }
-    }, "Button / variants"), /*#__PURE__*/React.createElement("div", {
-      className: "col",
-      style: {
-        gap: 8
-      }
-    }, /*#__PURE__*/React.createElement("button", {
-      className: "mini-btn mini-btn--primary themed"
-    }, "Continue ", /*#__PURE__*/React.createElement(Icon.arrow, null)), /*#__PURE__*/React.createElement("button", {
-      className: "mini-btn mini-btn--ghost themed"
-    }, "Cancel"), /*#__PURE__*/React.createElement("button", {
-      className: "mini-btn mini-btn--soft themed"
-    }, "Saved"))), /*#__PURE__*/React.createElement("div", {
-      className: "float float--4",
-      style: {
-        position: "absolute",
-        top: 200,
-        left: 60,
-        padding: "8px 12px",
-        display: "flex",
-        alignItems: "center",
-        gap: 8,
-        borderRadius: 999
-      }
-    }, /*#__PURE__*/React.createElement("span", {
-      style: {
-        width: 18,
-        height: 18,
-        borderRadius: 999,
-        background: hex,
-        boxShadow: "0 0 0 1px rgba(255,255,255,0.18) inset"
-      }
-    }), /*#__PURE__*/React.createElement("span", {
-      style: {
-        fontFamily: "var(--f-mono)",
-        fontSize: 12,
-        letterSpacing: ".05em"
-      }
-    }, hex.toUpperCase())));
+  function DesignPreview({ hex }) {
+    const shades = [0.12, 0.25, 0.38, 0.52, 0.68, 0.82, 1.0, 0.72];
+    const tokens = [
+      { name: "--brand-500", val: hex },
+      { name: "--brand-900", val: "oklch(0.22 0.14 var(--h))" },
+      { name: "--surface-1", val: "#0c0c0f" },
+      { name: "--text-primary", val: "#f3f1ec" },
+    ];
+    return React.createElement("div", { className: "dp" },
+      React.createElement("div", { className: "dp__chrome" },
+        React.createElement("div", { className: "dp__dot", style: { background: "#FF5F57" } }),
+        React.createElement("div", { className: "dp__dot", style: { background: "#FEBC2E" } }),
+        React.createElement("div", { className: "dp__dot", style: { background: "#28C840" } }),
+        React.createElement("span", { className: "dp__filename" }, "design-tokens.css — hextodesign")
+      ),
+      React.createElement("div", { className: "dp__body" },
+        React.createElement("div", null,
+          React.createElement("div", { className: "dp__section-label" }, "Color palette"),
+          React.createElement("div", { className: "dp__swatches" },
+            shades.map((op, i) =>
+              React.createElement("div", { key: i, className: "dp__swatch", style: { background: hex, opacity: op } })
+            )
+          )
+        ),
+        React.createElement("div", null,
+          React.createElement("div", { className: "dp__section-label" }, "CSS tokens"),
+          React.createElement("div", { className: "dp__tokens" },
+            tokens.map(({ name, val }) =>
+              React.createElement("div", { key: name, className: "dp__token" },
+                React.createElement("span", { className: "dp__token-name" }, name),
+                React.createElement("span", { className: "dp__token-val" }, name === "--brand-500" ? hex : val)
+              )
+            )
+          )
+        ),
+        React.createElement("div", null,
+          React.createElement("div", { className: "dp__section-label" }, "Components"),
+          React.createElement("div", { className: "dp__comps" },
+            React.createElement("button", {
+              style: {
+                background: hex, color: "#fff", border: "none",
+                borderRadius: 8, padding: "8px 18px", fontSize: 13, fontWeight: 600,
+                cursor: "default", fontFamily: "var(--f-sans)", letterSpacing: "-0.01em"
+              }
+            }, "Get started"),
+            React.createElement("button", {
+              style: {
+                background: "transparent", color: "var(--ink-2)",
+                border: "1px solid var(--line-2)",
+                borderRadius: 8, padding: "8px 16px", fontSize: 13, fontWeight: 500,
+                cursor: "default", fontFamily: "var(--f-sans)"
+              }
+            }, "Learn more"),
+            React.createElement("span", {
+              style: {
+                background: hex + "22", color: hex,
+                border: "1px solid " + hex + "55",
+                borderRadius: 999, padding: "3px 10px", fontSize: 11, fontWeight: 600,
+                fontFamily: "var(--f-mono)"
+              }
+            }, "PRO")
+          )
+        )
+      )
+    );
   }
 
-  // ============================================================
-  // Mini dashboard mockup (used in hero)
-  // ============================================================
-  function DashboardMini() {
-    return /*#__PURE__*/React.createElement("div", {
-      style: {
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        borderRadius: "inherit",
-        overflow: "hidden"
-      }
-    }, /*#__PURE__*/React.createElement("div", {
-      style: {
-        display: "flex",
-        alignItems: "center",
-        padding: "10px 14px",
-        borderBottom: "1px solid var(--line)",
-        gap: 10
-      }
-    }, /*#__PURE__*/React.createElement("div", {
-      style: {
-        width: 16,
-        height: 16,
-        borderRadius: 5,
-        background: "var(--brand)"
-      }
-    }), /*#__PURE__*/React.createElement("div", {
-      style: {
-        fontSize: 12,
-        fontWeight: 500
-      }
-    }, "Acme \xB7 Revenue"), /*#__PURE__*/React.createElement("div", {
-      style: {
-        marginLeft: "auto",
-        display: "flex",
-        gap: 6
-      }
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "chip"
-    }, "Last 30d"), /*#__PURE__*/React.createElement("span", {
-      className: "chip chip--brand"
-    }, "Live"))), /*#__PURE__*/React.createElement("div", {
-      style: {
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr 1fr",
-        gap: 10,
-        padding: 14
-      }
-    }, [{
-      l: "MRR",
-      v: "$284,310",
-      d: "+12.4%",
-      pos: true
-    }, {
-      l: "Customers",
-      v: "12,840",
-      d: "+318",
-      pos: true
-    }, {
-      l: "Churn",
-      v: "1.2%",
-      d: "-0.4%",
-      pos: true
-    }].map((s, i) => /*#__PURE__*/React.createElement("div", {
-      key: i,
-      style: {
-        border: "1px solid var(--line)",
-        borderRadius: 8,
-        padding: "10px 12px"
-      }
-    }, /*#__PURE__*/React.createElement("div", {
-      style: {
-        fontSize: 10,
-        color: "var(--ink-3)",
-        fontFamily: "var(--f-mono)",
-        letterSpacing: ".08em",
-        textTransform: "uppercase"
-      }
-    }, s.l), /*#__PURE__*/React.createElement("div", {
-      style: {
-        fontSize: 18,
-        fontWeight: 500,
-        letterSpacing: "-0.02em",
-        marginTop: 2
-      }
-    }, s.v), /*#__PURE__*/React.createElement("div", {
-      style: {
-        fontSize: 11,
-        marginTop: 2,
-        color: s.pos ? "var(--pos)" : "var(--neg)"
-      }
-    }, s.d)))), /*#__PURE__*/React.createElement("div", {
-      style: {
-        padding: "0 14px 14px",
-        flex: 1,
-        display: "flex",
-        flexDirection: "column",
-        minHeight: 0
-      }
-    }, /*#__PURE__*/React.createElement("div", {
-      style: {
-        flex: 1,
-        border: "1px solid var(--line)",
-        borderRadius: 10,
-        position: "relative",
-        overflow: "hidden",
-        background: "var(--bg-2)"
-      }
-    }, /*#__PURE__*/React.createElement(Sparkline, null))));
-  }
-  function Sparkline() {
-    const pts = "0,80 30,72 60,75 90,55 120,60 150,40 180,48 210,28 240,34 270,22 300,28 330,16 360,20";
-    return /*#__PURE__*/React.createElement("svg", {
-      viewBox: "0 0 360 100",
-      preserveAspectRatio: "none",
-      style: {
-        width: "100%",
-        height: "100%"
-      }
-    }, /*#__PURE__*/React.createElement("defs", null, /*#__PURE__*/React.createElement("linearGradient", {
-      id: "sg",
-      x1: "0",
-      x2: "0",
-      y1: "0",
-      y2: "1"
-    }, /*#__PURE__*/React.createElement("stop", {
-      offset: "0%",
-      stopColor: "var(--brand)",
-      stopOpacity: "0.25"
-    }), /*#__PURE__*/React.createElement("stop", {
-      offset: "100%",
-      stopColor: "var(--brand)",
-      stopOpacity: "0"
-    }))), /*#__PURE__*/React.createElement("polygon", {
-      points: `${pts} 360,100 0,100`,
-      fill: "url(#sg)"
-    }), /*#__PURE__*/React.createElement("polyline", {
-      points: pts,
-      fill: "none",
-      stroke: "var(--brand)",
-      strokeWidth: "2",
-      vectorEffect: "non-scaling-stroke",
-      strokeLinejoin: "round",
-      strokeLinecap: "round",
-      vectorEffect: "non-scaling-stroke"
-    }), pts.split(" ").map((p, i) => {
-      const [x, y] = p.split(",");
-      if (i % 3 !== 0) return null;
-      return /*#__PURE__*/React.createElement("circle", {
-        key: i,
-        cx: x,
-        cy: y,
-        r: "2",
-        fill: "var(--brand)",
-        vectorEffect: "non-scaling-stroke"
-      });
-    }));
-  }
 
   // ============================================================
   // MARQUEE - companies
@@ -6867,43 +6861,43 @@ var {
   // PLATFORM PILLARS
   // ============================================================
   function PlatformPillars() {
-    const BoltIcon = () => React.createElement("svg", { width: 20, height: 20, viewBox: "0 0 24 24", fill: "currentColor" },
-      React.createElement("path", { d: "M13 2 3 14h7l-1 8 10-12h-7l1-8z" })
-    );
-    const GridIcon = () => React.createElement("svg", { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round" },
-      React.createElement("rect", { x: "3", y: "3", width: "7", height: "7", rx: "1" }),
-      React.createElement("rect", { x: "14", y: "3", width: "7", height: "7", rx: "1" }),
-      React.createElement("rect", { x: "3", y: "14", width: "7", height: "7", rx: "1" }),
-      React.createElement("rect", { x: "14", y: "14", width: "7", height: "7", rx: "1" })
-    );
-    const PaletteIcon = () => React.createElement("svg", { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round" },
-      React.createElement("circle", { cx: "12", cy: "12", r: "10" }),
-      React.createElement("circle", { cx: "8", cy: "9", r: "1.5", fill: "currentColor", stroke: "none" }),
-      React.createElement("circle", { cx: "15", cy: "8", r: "1.5", fill: "currentColor", stroke: "none" }),
-      React.createElement("circle", { cx: "16.5", cy: "14", r: "1.5", fill: "currentColor", stroke: "none" }),
-      React.createElement("path", { d: "M12 22c0 0-4-2-4-6h8c0 3-4 6-4 6z" })
-    );
     const cards = [
       {
+        num: "01",
         stripe: "var(--brand)",
         iconBg: "var(--brand-faint)", iconColor: "var(--brand)",
-        Icon: BoltIcon,
+        icon: React.createElement("svg", { width: 20, height: 20, viewBox: "0 0 24 24", fill: "currentColor" },
+          React.createElement("path", { d: "M13 2 3 14h7l-1 8 10-12h-7l1-8z" })
+        ),
         title: "Generate from color",
         desc: "Paste any hex. Get a full design system — OKLCH palettes, type scale, spacing, and components in 30 seconds.",
         tags: ["CSS vars", "Tailwind", "JSON", "SCSS"],
       },
       {
+        num: "02",
         stripe: "oklch(0.72 0.17 165)",
         iconBg: "oklch(0.72 0.17 165 / 0.12)", iconColor: "oklch(0.72 0.17 165)",
-        Icon: GridIcon,
+        icon: React.createElement("svg", { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round" },
+          React.createElement("rect", { x: "3", y: "3", width: "7", height: "7", rx: "1" }),
+          React.createElement("rect", { x: "14", y: "3", width: "7", height: "7", rx: "1" }),
+          React.createElement("rect", { x: "3", y: "14", width: "7", height: "7", rx: "1" }),
+          React.createElement("rect", { x: "14", y: "14", width: "7", height: "7", rx: "1" })
+        ),
         title: "UI Templates",
         desc: "Component sets and layouts tuned for specific product types — just bring your brand color.",
         tags: ["Mobile app", "Website", "Dashboard", "Landing page"],
       },
       {
+        num: "03",
         stripe: "oklch(0.78 0.14 60)",
         iconBg: "oklch(0.78 0.14 60 / 0.12)", iconColor: "oklch(0.78 0.14 60)",
-        Icon: PaletteIcon,
+        icon: React.createElement("svg", { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round" },
+          React.createElement("circle", { cx: "12", cy: "12", r: "10" }),
+          React.createElement("circle", { cx: "8", cy: "9", r: "1.5", fill: "currentColor", stroke: "none" }),
+          React.createElement("circle", { cx: "15", cy: "8", r: "1.5", fill: "currentColor", stroke: "none" }),
+          React.createElement("circle", { cx: "16.5", cy: "14", r: "1.5", fill: "currentColor", stroke: "none" }),
+          React.createElement("path", { d: "M12 22c0 0-4-2-4-6h8c0 3-4 6-4 6z" })
+        ),
         title: "Ready-made systems",
         desc: "Curated, production-ready design systems. Pick a visual style, copy the tokens, and ship without starting from scratch.",
         tags: ["Midnight", "Forest", "Ocean", "Violet", "Ember"],
@@ -6913,9 +6907,9 @@ var {
       React.createElement("div", { className: "wrap" },
         React.createElement("div", { className: "pillars" },
           cards.map((c, i) => React.createElement("div", { className: "pillar-card", key: i },
-            React.createElement("div", { className: "pillar-card__stripe", style: { background: c.stripe } }),
+            React.createElement("span", { className: "pillar-card__num" }, c.num),
             React.createElement("div", { className: "pillar-card__icon", style: { background: c.iconBg, color: c.iconColor } },
-              React.createElement(c.Icon)
+              c.icon
             ),
             React.createElement("div", { className: "pillar-card__title" }, c.title),
             React.createElement("div", { className: "pillar-card__desc" }, c.desc),
@@ -6927,6 +6921,7 @@ var {
       )
     );
   }
+
 
   // ============================================================
   // TEMPLATE GALLERY
@@ -7126,9 +7121,24 @@ var {
     );
   }
 
+  function StatsRow() {
+    const stats = [
+      { num: "5K+", label: "Builders using it" },
+      { num: "5", label: "Export formats" },
+      { num: "Free", label: "To start, always" },
+    ];
+    return React.createElement("div", { className: "stats-row" },
+      stats.map((s, i) => React.createElement("div", { key: i, className: "stats-row__item" },
+        React.createElement("div", { className: "stats-row__num" }, s.num),
+        React.createElement("div", { className: "stats-row__label" }, s.label)
+      ))
+    );
+  }
+
+
   function App() {
     PP.useReveal();
-    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Nav, null), /*#__PURE__*/React.createElement(Hero, null), /*#__PURE__*/React.createElement(PlatformPillars, null), /*#__PURE__*/React.createElement(TemplateGallery, null), /*#__PURE__*/React.createElement(SystemsGallery, null), /*#__PURE__*/React.createElement(CodePreview, null), /*#__PURE__*/React.createElement(Playground, null), /*#__PURE__*/React.createElement(Bento, null), /*#__PURE__*/React.createElement(Pricing, null), /*#__PURE__*/React.createElement(FAQ, null), /*#__PURE__*/React.createElement(CTA, null), /*#__PURE__*/React.createElement(Footer, null), /*#__PURE__*/React.createElement(PPTweaks, null));
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Nav, null), /*#__PURE__*/React.createElement(Hero, null), /*#__PURE__*/React.createElement(StatsRow, null), /*#__PURE__*/React.createElement(PlatformPillars, null), /*#__PURE__*/React.createElement(TemplateGallery, null), /*#__PURE__*/React.createElement(SystemsGallery, null), /*#__PURE__*/React.createElement(CodePreview, null), /*#__PURE__*/React.createElement(Playground, null), /*#__PURE__*/React.createElement(Bento, null), /*#__PURE__*/React.createElement(Pricing, null), /*#__PURE__*/React.createElement(FAQ, null), /*#__PURE__*/React.createElement(CTA, null), /*#__PURE__*/React.createElement(Footer, null), /*#__PURE__*/React.createElement(PPTweaks, null));
   }
   ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
 
