@@ -7,11 +7,11 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0B82YLEYQ2"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0B82YLEYQ2');</script>
   <title>hextodesign - Paste a color, get a design system</title>
-  <meta name="description" content="Paste a brand hex color and instantly generate a complete design system — OKLCH color palettes, type scale, spacing tokens, components, dark &amp; light themes, and export-ready CSS, Tailwind, SCSS &amp; Figma tokens."/>
+  <meta name="description" content="Paste a brand hex color and instantly generate a complete design system — OKLCH color palettes, type scale, spacing tokens, components, dark &amp; light themes, and export-ready CSS, Tailwind, SCSS &amp; JSON tokens."/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://hextodesign.com/"/>
   <meta property="og:title" content="hextodesign — Paste a color, get a design system"/>
-  <meta property="og:description" content="Paste a brand hex color and instantly generate a complete design system — OKLCH color palettes, type scale, spacing tokens, components, and export-ready CSS, Tailwind &amp; Figma tokens."/>
+  <meta property="og:description" content="Paste a brand hex color and instantly generate a complete design system — OKLCH color palettes, type scale, spacing tokens, components, and export-ready CSS, Tailwind &amp; JSON tokens."/>
   <meta property="og:image" content="https://hextodesign.com/og-image.png"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="hextodesign — Paste a color, get a design system"/>
@@ -30,7 +30,7 @@
     "url": "https://hextodesign.com",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Web",
-    "description": "Paste a brand hex color and instantly generate a complete design system — OKLCH color palettes, type scale, spacing tokens, components, dark & light themes, and export-ready CSS, Tailwind, SCSS & Figma tokens.",
+    "description": "Paste a brand hex color and instantly generate a complete design system — OKLCH color palettes, type scale, spacing tokens, components, dark & light themes, and export-ready CSS, Tailwind, SCSS.",
     "offers": [
       {
         "@type": "Offer",
@@ -58,11 +58,11 @@
         "name": "Studio",
         "price": "0",
         "priceCurrency": "USD",
-        "description": "Figma tokens, documentation, and priority support — free for early users"
+        "description": "Design tokens (CSS, Tailwind, JSON, SCSS), documentation, and priority support — free for early users"
       }
     ],
     "screenshot": "https://hextodesign.com/og-image.png",
-    "featureList": "OKLCH color palettes, Typography scale, Spacing tokens, Component library, Dark & light themes, CSS variables, Tailwind config, JSON tokens, SCSS variables, Figma tokens, WCAG contrast audit"
+    "featureList": "OKLCH color palettes, Typography scale, Spacing tokens, Component library, Dark & light themes, CSS variables, Tailwind config, JSON tokens, SCSS variables, WCAG contrast audit"
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -211,7 +211,7 @@
 html, body {
   margin: 0;
   padding: 0;
-  background: var(--bg);
+  background: #f7f5f2;
   color: var(--ink);
   font-family: var(--f-sans);
   font-feature-settings: "ss01", "cv11";
@@ -224,10 +224,7 @@ html, body {
 
 body {
   overflow-x: hidden;
-  background:
-    radial-gradient(1100px 700px at 50% -100px, var(--brand-faint), transparent 60%),
-    radial-gradient(900px 600px at 92% 12%, rgba(120, 100, 220, 0.06), transparent 70%),
-    var(--bg);
+  background: #f7f5f2;
 }
 
 button {
@@ -403,19 +400,24 @@ body.grain::before {
 
 /* ===== nav ===== */
 .nav {
-  position: sticky;
-  top: 0;
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
   z-index: 50;
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  background: var(--nav-bg);
-  border-bottom: 1px solid var(--line);
+  background: transparent;
+  border: none;
+  padding: 0;
 }
 .nav__inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 64px;
+  height: 72px;
+  max-width: none;
+  width: auto;
+  margin: 0;
+  padding: 0 120px;
 }
 .nav__brand {
   display: flex;
@@ -423,24 +425,52 @@ body.grain::before {
   gap: 0;
   font-family: "Hanken Grotesk", sans-serif;
   font-weight: 500;
-  font-size: 28px;
+  font-size: 26px;
   letter-spacing: -0.01em;
-  color: var(--ink);
+  color: #fff;
   text-decoration: none;
 }
-.nav__brand .brand-accent { color: var(--brand); }
+.nav__brand .brand-accent { color: #fff; }
+/* Links sit on the right beside the theme toggle */
+/* ── Nav menu: plain links, liquid glass pill appears on hover ── */
 .nav__menu {
   display: flex;
   gap: 4px;
+  margin-left: auto;
+  margin-right: 12px;
 }
 .nav__menu a {
-  padding: 8px 14px;
-  border-radius: 6px;
+  position: relative;
+  padding: 8px 16px;
+  border-radius: 100px;
   font-size: 14px;
-  color: var(--ink-2);
-  transition: color 150ms, background 150ms;
+  font-weight: 500;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,.2);
+  transition: background 220ms ease, box-shadow 220ms ease, backdrop-filter 220ms ease;
+  -webkit-backdrop-filter: blur(0) saturate(100%);
+  backdrop-filter: blur(0) saturate(100%);
+  isolation: isolate;
 }
-.nav__menu a:hover { color: var(--ink); background: rgba(255,255,255,0.04); }
+/* Individual link liquid-glass on hover */
+.nav__menu a:hover {
+  background: rgba(255,255,255,.08);
+  -webkit-backdrop-filter: blur(6px) saturate(170%) brightness(1.08);
+  backdrop-filter: blur(6px) saturate(170%) brightness(1.08);
+  box-shadow:
+    /* ambient outer lift */
+    0 2px 6px rgba(0,0,0,.08),
+    0 12px 28px -10px rgba(0,0,0,.32),
+    /* bright outer rim */
+    0 0 0 0.5px rgba(255,255,255,.35),
+    /* refractive edge illusion */
+    inset 0 0 0 1px rgba(255,255,255,.22),
+    inset 0 2px 1px -1px rgba(255,255,255,.95),
+    inset 0 -2px 1px -1px rgba(255,255,255,.55),
+    inset 2px 0 2px -2px rgba(255,255,255,.55),
+    inset -2px 0 2px -2px rgba(255,255,255,.55),
+    inset 0 10px 20px -16px rgba(255,255,255,.4);
+}
 .nav__cta {
   display: flex;
   align-items: center;
@@ -924,8 +954,10 @@ body.grain::before {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
-  align-items: start;
+  align-items: stretch;
 }
+.price { display: flex; flex-direction: column; height: 100%; }
+.price__list { flex: 1 1 auto; }
 @media (max-width: 1080px) { .pricing { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .pricing { grid-template-columns: 1fr; } }
 
@@ -997,15 +1029,18 @@ body.grain::before {
 .price__badge {
   position: absolute;
   top: -10px;
-  left: 28px;
+  left: 50%;
+  transform: translateX(-50%);
   height: 22px;
-  padding: 0 10px;
+  padding: 0 12px;
   border-radius: 999px;
   background: var(--brand);
   color: var(--brand-ink);
   font-family: var(--f-mono);
   font-size: 10px;
   letter-spacing: 0.1em;
+  text-align: center;
+  white-space: nowrap;
   text-transform: uppercase;
   display: inline-flex;
   align-items: center;
@@ -2032,7 +2067,9 @@ body.grain::before {
     margin: 12px !important;
     border-radius: 24px !important;
     position: relative;
-    min-height: calc(96vh - 24px) !important;
+    min-height: calc(100vh - 24px) !important;
+    max-height: calc(100vh - 24px) !important;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -2080,7 +2117,7 @@ body.grain::before {
   /* ── Hero content ─────────────────────────────────────────── */
   .hero__inner { position: relative; z-index: 3; display: flex !important; flex-direction: column !important; align-items: center !important; max-width: 680px; width: 100% !important; gap: 0 !important; }
   .hero__badge { background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 100px; padding: 6px 16px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; margin-bottom: 28px; display: inline-flex; }
-  .hero__title { font-size: clamp(38px, 5.5vw, 80px); font-weight: 700; line-height: 1.04; color: #fff; text-shadow: 0 2px 24px rgba(0,20,80,.3); margin-bottom: 20px; letter-spacing: -.02em; }
+  .hero__title { font-size: clamp(38px, 5.5vw, 80px); font-weight: normal; line-height: 1.04; color: #fff; text-shadow: 0 2px 24px rgba(0,20,80,.3); margin-bottom: 20px; letter-spacing: -.02em; }
   .hero__title span { color: rgba(255,255,255,.75); }
   .hero__sub { font-size: clamp(15px, 1.6vw, 18px); color: rgba(255,255,255,.85); max-width: 480px; line-height: 1.6; margin-bottom: 32px; }
   .hero__badge {
@@ -2176,12 +2213,15 @@ body.grain::before {
   .hero__cta-primary:hover { transform: translateY(-1px); opacity: .92; }
   .hero__cta-ghost {
     display: inline-flex; align-items: center; gap: 8px;
-    color: rgba(255,255,255,.65); font-size: 14px; font-weight: 500;
-    text-decoration: none; transition: color .15s;
+    color: #ffffff !important; font-size: 14px; font-weight: 600;
+    text-decoration: none; transition: background .15s;
     padding: 13px 20px; border-radius: 12px;
-    border: 1px solid rgba(255,255,255,.15);
+    border: 1px solid #ffffff;
+    background: transparent;
+    opacity: 1;
   }
-  .hero__cta-ghost:hover { color: #fff; border-color: rgba(255,255,255,.35); }
+  .hero__cta-ghost, .hero__cta-ghost * { color: #ffffff !important; }
+  .hero__cta-ghost:hover { background: rgba(255,255,255,.05); }
   .hero__rating { display: flex; align-items: center; gap: 8px; margin-top: 20px; color: rgba(255,255,255,.45); font-size: 12px; }
   .hero__scroll-cta {
     display: inline-flex; align-items: center; gap: 8px;
@@ -2271,20 +2311,30 @@ body.grain::before {
   .strip__dot { width: 4px; height: 4px; border-radius: 50%; background: var(--line-bright); }
 
   /* ── CATEGORIES SECTION — BENTO PASTEL ──────────────── */
-  .cats { padding: 96px 0 104px; background: #f7f5f2; border-top: 1px solid #e8e4de; }
+  .cats { padding: 96px 0 104px; background: #f7f5f2; }
   .cats__wrap { max-width: 1160px; margin: 0 auto; padding: 0 40px; }
   .cats__header { text-align: center; margin-bottom: 52px; }
   .cats__eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #6d4aff; margin-bottom: 16px; }
   .cats__eyebrow::before, .cats__eyebrow::after { content: ""; width: 20px; height: 1px; background: #6d4aff; display: block; }
   .cats__h2 { font-size: clamp(28px, 3.4vw, 46px); font-weight: 800; letter-spacing: -.03em; color: #0f0f14; margin-bottom: 12px; line-height: 1.08; }
   .cats__sub { font-size: 16px; color: #666; max-width: 480px; margin: 0 auto; line-height: 1.6; }
-  /* Bento grid: 3-col, 2 rows */
+  /* Bento grid: 3-col 2-row; col 1 holds picker (compact) + DS (fills remaining) */
   .cats__grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: auto auto;
+    grid-template-columns: 1.15fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
     gap: 12px;
   }
+  .cats__col1 {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+  }
+  .cats__col1 > .cat-card--picker { flex: 0 0 auto; }
+  .cats__col1 > .cat-card--ds { flex: 1 1 auto; min-height: 0; }
   .cat-card {
     border-radius: 20px;
     padding: 32px 28px 28px;
@@ -2295,24 +2345,66 @@ body.grain::before {
     position: relative; overflow: hidden;
   }
   .cat-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,.08); }
-  /* Bento positions */
-  .cat-card--saas { grid-column: 1 / 3; }   /* wide */
-  .cat-card--lp   { grid-column: 3 / 4; }   /* tall right */
-  .cat-card--web  { grid-column: 1 / 2; }
-  .cat-card--mob  { grid-column: 2 / 4; }   /* wide */
+  /* Positions — 4 category cards unchanged in 2x2 on cols 2-3 */
+  .cat-card--picker { cursor: default; }
+  .cat-card--picker:hover { transform: none; box-shadow: none; }
+  .cat-card--saas { grid-column: 2; grid-row: 1; }
+  .cat-card--lp   { grid-column: 3; grid-row: 1; }
+  .cat-card--web  { grid-column: 2; grid-row: 2; }
+  .cat-card--mob  { grid-column: 3; grid-row: 2; }
   /* Pastel palettes */
-  .cat-card--saas { background: #edeaff; border-color: #d5cfff; }
-  .cat-card--lp   { background: #ffeef1; border-color: #ffd6dd; }
-  .cat-card--web  { background: #e8f8f2; border-color: #c0eddc; }
-  .cat-card--mob  { background: #e8f4ff; border-color: #c5dfff; }
-  .cat-card--ds   { background: #fff8e8; border-color: #fce9b2; grid-column: 1 / 4; padding: 28px; } /* full-width banner */
+  .cat-card--picker { background: #fff; border-color: #eaeaea; padding: 36px 32px; }
+  .cat-card--saas { background: #1a5cff; border-color: #1a5cff; }
+  .cat-card--lp   { background: #cafc45; border-color: #cafc45; }
+  .cat-card--web  { background: #0f0f14; border-color: #0f0f14; }
+  .cat-card--mob  { background: #f97316; border-color: #f97316; }
+  .cat-card--ds   { background: #ec4899; border-color: #ec4899; }
+  /* Dark-ground cards: inner content turns white */
+  .cat-card--saas, .cat-card--saas *,
+  .cat-card--web,  .cat-card--web *,
+  .cat-card--mob,  .cat-card--mob *,
+  .cat-card--ds,   .cat-card--ds *   { color: #fff !important; }
+  /* Lime card: dark ink reads better */
+  .cat-card--lp, .cat-card--lp *     { color: #0f0f14 !important; }
+  .cat-card--saas .cat-card__icon,
+  .cat-card--web  .cat-card__icon,
+  .cat-card--mob  .cat-card__icon,
+  .cat-card--ds   .cat-card__icon {
+    background: rgba(255,255,255,.18) !important;
+  }
+  .cat-card--lp .cat-card__icon {
+    background: rgba(15,15,20,.12) !important;
+  }
+  .cat-card--saas .cat-card__desc,
+  .cat-card--web  .cat-card__desc,
+  .cat-card--mob  .cat-card__desc,
+  .cat-card--ds   .cat-card__desc { color: rgba(255,255,255,.85) !important; }
+  .cat-card--lp .cat-card__desc { color: rgba(15,15,20,.75) !important; }
+
+  /* Picker tile contents */
+  .cp-tile { display: flex; flex-direction: column; height: 100%; }
+  .cp-tile__label { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #1a5cff; margin-bottom: 20px; }
+  .cp-tile__title { font-size: clamp(22px, 2.2vw, 30px); font-weight: 800; letter-spacing: -.025em; color: #0f0f14; line-height: 1.1; margin-bottom: 14px; }
+  .cp-tile__desc { font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 24px; }
+  .cp-tile__row { display: flex; align-items: center; gap: 10px; background: #f5f5f7; border: 1.5px solid #eaeaea; border-radius: 14px; padding: 6px 6px 6px 10px; margin-bottom: 20px; }
+  .cp-tile__swatch { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; cursor: pointer; border: none; outline: none; padding: 0; overflow: hidden; -webkit-appearance: none; appearance: none; }
+  .cp-tile__swatch::-webkit-color-swatch-wrapper { padding: 0; border-radius: 50%; }
+  .cp-tile__swatch::-webkit-color-swatch { border: none; border-radius: 50%; }
+  .cp-tile__swatch::-moz-color-swatch { border: none; border-radius: 50%; }
+  .cp-tile__hex { flex: 1; background: none; border: none; outline: none; font-family: var(--f-mono); font-size: 15px; font-weight: 600; color: #0f0f14; text-transform: uppercase; letter-spacing: .05em; min-width: 0; }
+  .cp-tile__hex::before { content: "#"; color: #aaa; margin-right: 2px; }
+  .cp-tile__btn { background: #0f0f14; color: #fff; border: none; border-radius: 10px; padding: 10px 18px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: opacity .15s; display: inline-flex; align-items: center; gap: 6px; }
+  .cp-tile__btn:hover { opacity: .88; }
+  .cp-tile__sugs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cp-tile__sug { width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: transform .15s, border-color .15s; padding: 0; }
+  .cp-tile__sug:hover { transform: scale(1.18); border-color: #ddd; }
   /* Icon badge */
   .cat-card__icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
   .cat-card--saas .cat-card__icon { background: rgba(109,74,255,.12); color: #5b3fd6; }
   .cat-card--lp   .cat-card__icon { background: rgba(225,29,72,.1);   color: #be1252; }
   .cat-card--web  .cat-card__icon { background: rgba(5,150,105,.12);  color: #047857; }
   .cat-card--mob  .cat-card__icon { background: rgba(2,132,199,.1);   color: #0369a1; }
-  .cat-card--ds   .cat-card__icon { background: rgba(217,119,6,.1);   color: #b45309; display:inline-flex; margin-bottom:0; margin-right:16px; flex-shrink:0; }
+  .cat-card--ds   .cat-card__icon { background: rgba(217,119,6,.1);   color: #b45309; }
   /* Count */
   .cat-card__count { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
   .cat-card--saas .cat-card__count { color: #5b3fd6; }
@@ -2322,39 +2414,74 @@ body.grain::before {
   .cat-card--ds   .cat-card__count { color: #b45309; }
   /* Name */
   .cat-card__name { font-size: 20px; font-weight: 800; margin-bottom: 10px; letter-spacing: -.02em; line-height: 1.1; color: #0f0f14; }
-  .cat-card--ds .cat-card__name { font-size: 17px; margin-bottom: 4px; }
   /* Desc */
   .cat-card__desc { font-size: 14px; line-height: 1.65; color: #555; flex: 1; margin-bottom: 24px; }
-  .cat-card--ds .cat-card__desc { font-size: 13px; color: #777; margin-bottom: 0; flex: 0; }
   /* Link */
-  .cat-card__link { font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; text-decoration: none; }
+  .cat-card__link {
+    font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 5px;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 100px;
+    align-self: flex-start;
+    background: transparent;
+    box-shadow: none;
+    transition: background 220ms ease, box-shadow 220ms ease, backdrop-filter 220ms ease, transform 220ms ease;
+    -webkit-backdrop-filter: blur(0) saturate(100%);
+    backdrop-filter: blur(0) saturate(100%);
+    isolation: isolate;
+  }
+  /* Liquid glass pill on card hover */
+  .cat-card:hover .cat-card__link {
+    background: rgba(255,255,255,.14);
+    -webkit-backdrop-filter: blur(8px) saturate(180%) brightness(1.1);
+    backdrop-filter: blur(8px) saturate(180%) brightness(1.1);
+    transform: translateX(2px);
+    box-shadow:
+      0 2px 6px rgba(0,0,0,.08),
+      0 12px 28px -10px rgba(0,0,0,.32),
+      0 0 0 0.5px rgba(255,255,255,.4),
+      inset 0 0 0 1px rgba(255,255,255,.25),
+      inset 0 2px 1px -1px rgba(255,255,255,.95),
+      inset 0 -2px 1px -1px rgba(255,255,255,.55),
+      inset 2px 0 2px -2px rgba(255,255,255,.55),
+      inset -2px 0 2px -2px rgba(255,255,255,.55),
+      inset 0 10px 20px -16px rgba(255,255,255,.4);
+  }
+  /* Lime card variant: dark liquid glass instead */
+  .cat-card--lp:hover .cat-card__link {
+    background: rgba(15,15,20,.12);
+    box-shadow:
+      0 2px 6px rgba(0,0,0,.08),
+      0 12px 28px -10px rgba(0,0,0,.25),
+      0 0 0 0.5px rgba(15,15,20,.3),
+      inset 0 0 0 1px rgba(15,15,20,.18),
+      inset 0 2px 1px -1px rgba(255,255,255,.6),
+      inset 0 -2px 1px -1px rgba(15,15,20,.2),
+      inset 2px 0 2px -2px rgba(15,15,20,.2),
+      inset -2px 0 2px -2px rgba(15,15,20,.2),
+      inset 0 10px 20px -16px rgba(255,255,255,.3);
+  }
   .cat-card--saas .cat-card__link { color: #5b3fd6; }
   .cat-card--lp   .cat-card__link { color: #be1252; }
   .cat-card--web  .cat-card__link { color: #047857; }
   .cat-card--mob  .cat-card__link { color: #0369a1; }
-  .cat-card--ds   .cat-card__link { color: #b45309; margin-left: auto; flex-shrink: 0; }
-  /* DS card horizontal layout */
-  .cat-card--ds { flex-direction: row; align-items: center; }
-  .cat-card--ds .cat-card__body { flex: 1; }
+  .cat-card--ds   .cat-card__link { color: #b45309; }
   @media (max-width: 1024px) {
-    .cats__grid { grid-template-columns: 1fr 1fr; }
-    .cat-card--saas { grid-column: 1/3; }
-    .cat-card--lp   { grid-column: 1/2; }
-    .cat-card--web  { grid-column: 2/3; }
-    .cat-card--mob  { grid-column: 1/3; }
-    .cat-card--ds   { grid-column: 1/3; }
+    .cats__grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .cats__col1 { grid-column: 1/3; grid-row: auto; }
+    .cat-card--saas,.cat-card--lp,.cat-card--web,.cat-card--mob { grid-column: auto; grid-row: auto; }
   }
   @media (max-width: 640px) {
     .cats__grid { grid-template-columns: 1fr; }
-    .cat-card--saas,.cat-card--lp,.cat-card--web,.cat-card--mob,.cat-card--ds { grid-column: 1/2; }
-    .cat-card--ds { flex-direction: column; }
-    .cat-card--ds .cat-card__link { margin-left: 0; margin-top: 12px; }
+    .cats__col1 { grid-column: 1/2; }
+    .cat-card--saas,.cat-card--lp,.cat-card--web,.cat-card--mob { grid-column: 1/2; }
     .cats__wrap { padding: 0 20px; }
   }
 
   /* ── DIFFERENTIATOR SECTION ──────────────────────────── */
   /* ── DIFFERENTIATOR — AELINE BENTO STYLE ─────────────── */
-  .diff { padding: 100px 0 110px; background: #fff; border-top: 1px solid #eaeaea; }
+  .diff { padding: 100px 0 110px; background: #fff; }
   .diff__wrap { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
   .diff__header { text-align: center; margin-bottom: 56px; }
   .diff__eye {
@@ -2371,39 +2498,35 @@ body.grain::before {
     display: grid;
     grid-template-columns: 1.3fr 1fr 1fr;
     grid-template-rows: 1fr auto;
-    gap: 10px;
+    gap: 12px;
     min-height: 420px;
+    background: #ececec;
+    border: none;
+    border-radius: 24px;
+    padding: 12px;
   }
-  .diff__feat { border-radius: 22px; padding: 36px 32px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  .diff__feat { background: #fff !important; border: none !important; border-radius: 16px; padding: 36px 32px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
   /* Blue tall card — left, 2 rows */
-  .diff__feat--blue { background: #1a5cff; grid-column:1; grid-row:1/3; justify-content:space-between; }
+  .diff__feat--blue { grid-column:1; grid-row:1/3; justify-content:space-between; }
   /* Light card — center top */
-  .diff__feat--light { background: #f5f5f7; border:1.5px solid #eaeaea; grid-column:2; grid-row:1; }
+  .diff__feat--light { grid-column:2; grid-row:1; }
   /* Lime card — right top */
-  .diff__feat--lime { background: #cafc45; grid-column:3; grid-row:1; }
+  .diff__feat--lime { grid-column:3; grid-row:1; }
   /* Dark wide card — bottom, spans col 2-3 */
-  .diff__feat--dark { background: #0f0f14; grid-column:2/4; grid-row:2; flex-direction:row; align-items:center; gap:32px; }
-  /* Big stat numbers */
-  .diff__big-num { font-size: clamp(50px,5.5vw,72px); font-weight:800; letter-spacing:-.04em; line-height:1; margin-bottom:10px; }
-  .diff__feat--blue  .diff__big-num { color:#fff; }
-  .diff__feat--light .diff__big-num { color:#0f0f14; font-size:52px; }
-  .diff__feat--lime  .diff__big-num { color:#0f0f14; font-size:44px; }
-  .diff__feat--dark  .diff__big-num { color:#fff; font-size:44px; margin-bottom:0; flex-shrink:0; }
+  .diff__feat--dark { grid-column:2/4; grid-row:2; flex-direction:row; align-items:center; gap:32px; }
+  /* Big stat numbers — all dark ink on white */
+  .diff__big-num { font-size: clamp(50px,5.5vw,72px); font-weight:800; letter-spacing:-.04em; line-height:1; margin-bottom:10px; color:#0f0f14; }
+  .diff__feat--light .diff__big-num { font-size:52px; }
+  .diff__feat--lime  .diff__big-num { font-size:44px; }
+  .diff__feat--dark  .diff__big-num { font-size:44px; margin-bottom:0; flex-shrink:0; }
   /* Labels */
-  .diff__feat-label { font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; margin-bottom:10px; }
-  .diff__feat--blue  .diff__feat-label { color:rgba(255,255,255,.6); }
-  .diff__feat--light .diff__feat-label { color:#888; }
-  .diff__feat--lime  .diff__feat-label { color:rgba(0,0,0,.5); }
-  .diff__feat--dark  .diff__feat-label { color:rgba(255,255,255,.4); }
+  .diff__feat-label { font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; margin-bottom:10px; color:#888; }
   /* Body copy */
-  .diff__feat-body { font-size:14px; line-height:1.65; }
-  .diff__feat--blue  .diff__feat-body { color:rgba(255,255,255,.75); }
-  .diff__feat--light .diff__feat-body { color:#666; }
-  .diff__feat--lime  .diff__feat-body { color:rgba(0,0,0,.6); }
-  .diff__feat--dark  .diff__feat-body { color:rgba(255,255,255,.5); font-size:13px; flex:1; }
+  .diff__feat-body { font-size:14px; line-height:1.65; color:#666; }
+  .diff__feat--dark .diff__feat-body { font-size:13px; flex:1; }
   /* Pill tags on blue card */
   .diff__pill-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:20px; }
-  .diff__pill { font-size:11px; font-weight:600; padding:5px 11px; border-radius:999px; border:1px solid rgba(255,255,255,.25); color:rgba(255,255,255,.8); }
+  .diff__pill { font-size:11px; font-weight:600; padding:5px 11px; border-radius:999px; border:1px solid #e5e5e5; color:#555; background:#fafafa; }
   /* Responsive */
   @media (max-width:900px) {
     .diff__grid { grid-template-columns:1fr 1fr; min-height:auto; }
@@ -2692,11 +2815,71 @@ body.grain::before {
     .b2card--c, .b2card--e { grid-column: auto; grid-row: auto; }
   }
 
+  /* Hide all eyebrow tags across the page */
+  .cats__eyebrow, .diff__eye, .psec__eyebrow, .bento2__eyebrow, .cp-tile__label, .eyebrow, .cat-card__count { display: none !important; }
+
+  /* Unify section widths (all sections after hero share the same inner width as the Categories section) */
+  .cats__wrap,
+  .diff__wrap,
+  .section .wrap {
+    max-width: 1160px !important;
+    width: 100% !important;
+    margin-inline: auto !important;
+    padding: 0 40px !important;
+    box-sizing: border-box;
+  }
+  @media (max-width: 720px) {
+    .cats__wrap,
+    .diff__wrap,
+    .section .wrap { padding: 0 20px !important; }
+  }
+
+  /* Unify headlines for sections after Categories (Diff/Pricing/FAQ/CTA) to match the Categories section */
+  .section .section-head,
+  .diff__header {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    margin-bottom: 52px !important;
+    gap: 12px !important;
+  }
+  .section .section-head > div:first-child { width: 100%; text-align: center; }
+  .section .section-head .nav__pill { display: none !important; }
+  .section .section-head > a.btn { display: none !important; }
+  .section .section-title,
+  .diff__h2 {
+    font-size: clamp(28px, 3.4vw, 46px) !important;
+    font-weight: 800 !important;
+    letter-spacing: -.03em !important;
+    color: #0f0f14 !important;
+    margin: 0 0 12px 0 !important;
+    line-height: 1.08 !important;
+    font-family: var(--f-sans) !important;
+    text-wrap: balance;
+  }
+  .section .section-title em,
+  .diff__h2 em {
+    font-family: var(--f-sans) !important;
+    font-style: normal !important;
+    font-weight: 800 !important;
+    color: #1a5cff !important;
+  }
+  .section .section-sub {
+    font-size: 16px !important;
+    color: #666 !important;
+    max-width: 480px !important;
+    margin: 0 auto !important;
+    line-height: 1.6 !important;
+  }
+
   /* ── AELINE LIGHT THEME: Pricing / FAQ / CTA sections ── */
   section.section {
     background: #fff;
-    border-top: 1px solid #eaeaea;
+    border-top: none;
   }
+  /* Pricing joins the Differentiator section seamlessly — remove top padding gap */
+  .diff { padding-bottom: 40px !important; }
+  section.section:first-of-type { padding-top: 0 !important; }
   /* Pricing cards — light */
   .price {
     background: #f5f5f7 !important;
@@ -2719,6 +2902,9 @@ body.grain::before {
   .price--feature .price__tag, .price--feature .price__list { color: rgba(255,255,255,.65) !important; }
   .price--feature .price__list li .ico { color: #cafc45 !important; }
   .price--feature .price__badge { background: #cafc45 !important; color: #0f0f14 !important; }
+  .price__suffix { font-size: 12px; color: #888; margin-top: -8px; margin-bottom: 14px; letter-spacing: .02em; }
+  .price--feature .price__suffix { color: rgba(255,255,255,.55); }
+  .price__amount--text { font-size: 42px !important; line-height: 1 !important; }
   /* Section headings — Aeline light */
   .section-title { color: #0f0f14 !important; }
   .section-title em { color: #1a5cff !important; }
@@ -2735,7 +2921,24 @@ body.grain::before {
   .strip__dot { background: #ccc !important; }
 
 </style><script src="/tracker.js" defer></script></head>
-<body class="grain"><div id="root"></div>
+<body class="grain">
+<!-- Apple Liquid Glass SVG filter (backdrop displacement for real refraction) -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="liquid-glass" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" seed="3" result="noise"/>
+      <feGaussianBlur in="noise" stdDeviation="3" result="smoothNoise"/>
+      <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="150" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- A cleaner, subtler variant we can tune later if the above is too intense -->
+    <filter id="liquid-glass-soft" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.008" numOctaves="2" seed="4" result="noise"/>
+      <feGaussianBlur in="noise" stdDeviation="3" result="smoothNoise"/>
+      <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="30" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+<div id="root"></div>
 <script>
 // ===== Canvas mouse-trail animation =====
 window.initHeroCanvas = function(canvasId) {
@@ -3851,12 +4054,7 @@ var {
       href: "#pricing"
     }, "Pricing")), /*#__PURE__*/React.createElement("div", {
       className: "nav__cta"
-    }, /*#__PURE__*/React.createElement(ThemeToggle, null), /*#__PURE__*/React.createElement("a", {
-      className: "btn btn--small btn--primary",
-      href: "#templates"
-    }, "Browse templates ", /*#__PURE__*/React.createElement(Icon.arrow, {
-      className: "arr"
-    })))));
+    }, /*#__PURE__*/React.createElement(ThemeToggle, null))));
   }
 
   // ============================================================
@@ -3978,7 +4176,7 @@ var {
                 React.createElement("div", { className: "mc__btn mc__btn--ghost" }, "Ghost")
               ),
               React.createElement("div", { className: "mc__tag-row", style:{marginTop:4} },
-                ["CSS","Tailwind","JSON","Figma"].map(function(t,j){
+                ["CSS","Tailwind","JSON","SCSS"].map(function(t,j){
                   return React.createElement("div", { key:j, className: "mc__tag-pill" }, t);
                 })
               )
@@ -4072,9 +4270,9 @@ var {
             ),
             React.createElement("div", { className: "mc__body" },
               React.createElement("div", { className: "mc__eyebrow" }, "Export formats"),
-              React.createElement("div", { className: "mc__num", style:{fontSize:20} }, "5 outputs"),
+              React.createElement("div", { className: "mc__num", style:{fontSize:20} }, "4 outputs"),
               React.createElement("div", { className: "mc__list", style:{marginTop:4} },
-                [["CSS","Variables","#7B5BFF"],["Tailwind","Config","#06b6d4"],["JSON","Tokens","#f59e0b"],["SCSS","Maps","#ec4899"],["Figma","Styles","#a855f7"]].map(function(r,j){
+                [["CSS","Variables","#7B5BFF"],["Tailwind","Config","#06b6d4"],["JSON","Tokens","#f59e0b"],["SCSS","Maps","#ec4899"]].map(function(r,j){
                   return React.createElement("div",{key:j,className:"mc__list-row"},
                     React.createElement("div",{className:"mc__list-dot",style:{background:r[2]}}),
                     React.createElement("div",{className:"mc__list-label"},r[1]),
@@ -7223,18 +7421,22 @@ var {
     var chk = function() { return React.createElement("span", { className: "ico" }, React.createElement(Icon.check, null)); };
     if (t.disabled) cls += " price--disabled";
     var priceEl;
-    if (t.originalPrice && t.originalPrice !== "0") {
-      priceEl = React.createElement("div", { className: "price__amount price__free" },
-        React.createElement("span", { className: "price__strike" }, "$" + t.originalPrice),
-        "Free"
+    if (t.price === "0") {
+      priceEl = React.createElement("div", { className: "price__amount" }, "Free");
+    } else if (/^\d+$/.test(t.price)) {
+      priceEl = React.createElement("div", { className: "price__amount" },
+        t.originalPrice && React.createElement("span", { key: "o", className: "price__strike" }, "$" + t.originalPrice),
+        React.createElement("sup", { key: "s" }, "$"),
+        t.price
       );
     } else {
-      priceEl = React.createElement("div", { className: "price__amount" }, t.price === "0" ? "Free" : [React.createElement("sup", { key: "s" }, "$"), t.price]);
+      priceEl = React.createElement("div", { className: "price__amount price__amount--text" }, t.price);
     }
     return React.createElement("div", { className: cls },
       t.badge && React.createElement("span", { className: "price__badge" }, t.badge),
       React.createElement("div", { className: "price__name" }, t.name),
       priceEl,
+      t.priceSuffix && React.createElement("div", { className: "price__suffix" }, t.priceSuffix),
       t.comingSoon && React.createElement("div", { className: "price__coming" }, "Coming soon"),
       React.createElement("div", { className: "price__tag" }, t.tag),
       React.createElement("ul", { className: "price__list" },
@@ -7255,68 +7457,67 @@ var {
       {
         name: "Free",
         price: "0",
-        tag: "Full preview — fall in love with your system.",
+        priceSuffix: "",
+        tag: "Just the design-system generator. Ship a palette in minutes.",
         featured: false,
-        badge: "free for limited users",
+        badge: "design system only",
         features: [
-          "Full color palette preview",
-          "Type scale & spacing preview",
-          "Component previews",
-          "Contrast accessibility report",
-          "Unlimited regenerations"
+          "Unlimited design-system generator",
+          "Preset brand palettes",
+          "HTML, CSS & Tailwind export",
+          "Full WCAG accessibility report"
         ],
-        cta: { label: "Try the Playground", href: "#playground" }
+        cta: { label: "Start free", href: "#pick" }
       },
       {
-        name: "Starter",
-        price: "0",
-        originalPrice: "19",
-        tag: "Essential tokens for your next project. No friction.",
-        featured: false,
-        badge: "free for limited users",
-        features: [
-          "Everything in Free",
-          "CSS custom properties file",
-          "JSON design tokens (W3C DTCG)",
-          "One brand color palette",
-          "Download & export"
-        ],
-        cta: { label: "Get Starter", href: "#playground" }
-      },
-      {
-        name: "Pro",
-        price: "0",
-        originalPrice: "39",
-        tag: "The complete toolkit for developers and design teams.",
+        name: "Unlimited",
+        price: "99",
+        priceSuffix: "one-time payment",
+        originalPrice: "149",
+        tag: "Every template, every design system — one price, forever.",
         featured: true,
-        badge: "free for limited users",
+        badge: "most popular",
         features: [
-          "Everything in Starter",
-          "Tailwind config file",
-          "SCSS variables & mixins",
-          "All brand color palettes",
-          "Semantic color tokens",
-          "Full ZIP bundle download"
+          "All templates across every category",
+          "All complete design systems",
+          "React, Vue & Svelte source code",
+          "Design tokens (CSS, Tailwind, JSON, SCSS)",
+          "AI-ready structure for Cursor, Bolt & v0",
+          "Lifetime updates & new drops"
         ],
-        cta: { label: "Get Pro", href: "#playground" }
+        cta: { label: "Go unlimited", href: "#" }
       },
       {
-        name: "Studio",
-        price: "0",
-        originalPrice: "69",
-        tag: "For agencies and teams building at scale.",
+        name: "Single template",
+        price: "19",
+        priceSuffix: "per template",
+        tag: "Pick the one template you need. Pay only for that.",
         featured: false,
-        badge: "coming soon",
-        disabled: true,
-        comingSoon: true,
+        badge: "pay per template",
         features: [
-          "Everything in Pro",
-          "Figma Tokens (Style Dictionary)",
-          "Figma Variables plugin",
-          "Design system docs template",
-          "Priority support"
+          "Any single template from the library",
+          "React, Vue & Svelte source code",
+          "Design tokens (CSS, Tailwind, JSON, SCSS)",
+          "AI-ready for Cursor, Bolt & v0",
+          "Lifetime updates to that template"
         ],
-        cta: { label: "Coming Soon", href: "#" }
+        cta: { label: "Browse templates", href: "#templates" }
+      },
+      {
+        name: "Custom",
+        price: "Custom",
+        priceSuffix: "",
+        tag: "Templates and systems designed for your product.",
+        featured: false,
+        badge: "built with you",
+        features: [
+          "Custom templates designed to your brand",
+          "Bespoke design system to match",
+          "White-label export rights",
+          "Dedicated Slack support",
+          "Invoicing & procurement support"
+        ],
+        cta: { label: "Talk to us", href: "mailto:sales@hextodesign.com" }
       }
     ];
 
@@ -7332,9 +7533,9 @@ var {
       React.createElement("span", { className: "eyebrow" },
         React.createElement("span", { className: "dot" }), " Pricing"),
       React.createElement("h2", { className: "section-title" },
-        "Everything is ", React.createElement("em", null, "free. For now.")),
+        "One library. ", React.createElement("em", null, "Four ways to ship.")),
       React.createElement("p", { className: "section-sub" },
-        "We're opening all tiers for free to early users. No payment, no signup — just generate and download.")
+        "Templates, design systems, and a color-to-tokens generator — bundled into plans that match how you build, from side projects to agency work.")
     )),
     React.createElement("div", {
       className: "pricing",
@@ -7360,10 +7561,10 @@ var {
       a: "Every template in the library is designed from scratch by a human designer with real product experience. We don't use AI to generate layouts, don't remix existing templates, and don't ship anything that looks like it came from a prompt. The output is intentional, opinionated, and built to ship."
     }, {
       q: "How do I use a template with an AI coding tool?",
-      a: "Drop the template's HTML or Figma file into your Cursor, Bolt, or v0 session as context. The templates are structured with clean components, semantic naming, and documented tokens — which means your AI tool can read, extend, and build on them without fighting the layout. Most teams are up and building in under 15 minutes."
+      a: "Drop the template's HTML, React, Vue or Svelte source into your Cursor, Bolt, or v0 session as context. The templates are structured with clean components, semantic naming, and documented tokens — which means your AI tool can read, extend, and build on them without fighting the layout. Most teams are up and building in under 15 minutes."
     }, {
       q: "What comes with each template?",
-      a: "HTML/CSS source, a React version, Figma source file, and a design system baked in — color tokens, type scale, spacing, and components. Apply your brand color and the whole system updates. No token drift, no manual style overrides, no detective work figuring out what variable does what."
+      a: "HTML/CSS source, React/Vue/Svelte versions, and a design system baked in — color tokens, type scale, spacing, and components. Apply your brand color and the whole system updates. No token drift, no manual style overrides, no detective work figuring out what variable does what."
     }, {
       q: "Is it free?",
       a: "Many templates are free — no signup required. Pro unlocks the full library including SaaS dashboards, mobile UI kits, and premium design systems. The design system generator is completely free with no limits."
@@ -7997,6 +8198,27 @@ var {
   // CATEGORIES SECTION
   // ============================================================
   function CategoriesSection() {
+    var [hex, setHex] = React.useState("7B5BFF");
+    var [draft, setDraft] = React.useState("7B5BFF");
+    var SUGS = ["7B5BFF","E8B26B","3FB984","E2516E","41A6E0","C084FC"];
+    function applyHex(v) {
+      var h = v.replace('#','').toUpperCase().slice(0, 6);
+      setDraft(h);
+      if (/^[0-9A-F]{6}$/.test(h)) setHex(h);
+    }
+    function chooseHex(v) {
+      var h = v.replace('#','').toUpperCase();
+      setDraft(h);
+      setHex(h);
+    }
+    // Pick readable text color for the generate button based on bg luminance
+    function textOn(h) {
+      var r = parseInt(h.substr(0,2),16),
+          g = parseInt(h.substr(2,2),16),
+          b = parseInt(h.substr(4,2),16);
+      var lum = (0.299*r + 0.587*g + 0.114*b) / 255;
+      return lum > 0.6 ? "#0f0f14" : "#fff";
+    }
     function ArrowIcon() {
       return React.createElement("svg", { width:12, height:12, viewBox:"0 0 24 24", fill:"none", stroke:"currentColor", strokeWidth:"2.5", strokeLinecap:"round" },
         React.createElement("path", { d:"M5 12h14M12 5l7 7-7 7" })
@@ -8066,9 +8288,74 @@ var {
           )
         ),
         React.createElement("div", { className: "cats__grid" },
+
+          // ── Column 1 wrapper: picker (compact) + DS (fills remaining)
+          React.createElement("div", { className: "cats__col1" },
+          React.createElement("div", { className: "cat-card cat-card--picker", id: "pick" },
+            React.createElement("div", { className: "cp-tile" },
+              React.createElement("div", { className: "cp-tile__label" }, "Color input"),
+              React.createElement("div", { className: "cp-tile__title" }, "Drop a hex. Get every token your product needs."),
+              React.createElement("div", { className: "cp-tile__desc" },
+                "Primary, surface, text, borders, semantic states — derived from one input. Mathematically consistent, WCAG-compliant, export-ready."
+              ),
+              React.createElement("div", { className: "cp-tile__row" },
+                React.createElement("input", {
+                  type: "color",
+                  className: "cp-tile__swatch",
+                  value: "#" + hex,
+                  onChange: function(e) { chooseHex(e.target.value); }
+                }),
+                React.createElement("input", {
+                  type: "text",
+                  className: "cp-tile__hex",
+                  value: draft,
+                  maxLength: 6,
+                  spellCheck: false,
+                  placeholder: "7B5BFF",
+                  onChange: function(e) { applyHex(e.target.value); },
+                  onPaste: function(e) {
+                    e.preventDefault();
+                    var t = (e.clipboardData || window.clipboardData).getData('text');
+                    applyHex(t);
+                  }
+                }),
+                React.createElement("button", {
+                  className: "cp-tile__btn",
+                  type: "button",
+                  style: { background: "#" + hex, color: textOn(hex) }
+                }, "Generate ", React.createElement(ArrowIcon))
+              ),
+              React.createElement("div", { className: "cp-tile__sugs" },
+                SUGS.map(function(s, i) {
+                  return React.createElement("button", {
+                    key: "sug" + i,
+                    type: "button",
+                    className: "cp-tile__sug",
+                    style: { background: "#" + s },
+                    onClick: function() { chooseHex(s); },
+                    "aria-label": "Use #" + s
+                  });
+                })
+              )
+            )
+          ),
+          // ── DS card (sits in col1 under picker, fills remaining height)
+          (function() {
+            var d = cats.filter(function(c){ return c.mod === "ds"; })[0];
+            if (!d) return null;
+            return React.createElement("div", { className: "cat-card cat-card--ds" },
+              React.createElement("div", { className: "cat-card__icon" }, d.icon),
+              React.createElement("div", { className: "cat-card__count" }, d.count),
+              React.createElement("div", { className: "cat-card__name" }, d.name),
+              React.createElement("div", { className: "cat-card__desc" }, d.desc),
+              React.createElement("a", { href: "#", className: "cat-card__link" }, "Browse ", "→")
+            );
+          })()
+          ),
+
           cats.map(function(c, i) {
             if (c.mod === "ds") {
-              // Design systems: horizontal banner row
+              return null;
               return React.createElement("div", { key: i, className: "cat-card cat-card--" + c.mod },
                 React.createElement("div", { className: "cat-card__icon" }, c.icon),
                 React.createElement("div", { className: "cat-card__body" },
@@ -8397,41 +8684,10 @@ var {
 
   function App() {
     PP.useReveal();
-    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Nav, null), /*#__PURE__*/React.createElement(Hero, null), /*#__PURE__*/React.createElement(BrandStrip, null), /*#__PURE__*/React.createElement(CategoriesSection, null), /*#__PURE__*/React.createElement(DifferentiatorSection, null), /*#__PURE__*/React.createElement(ProductSection, null), /*#__PURE__*/React.createElement(BentoV2, null), /*#__PURE__*/React.createElement(Playground, null), /*#__PURE__*/React.createElement(Pricing, null), /*#__PURE__*/React.createElement(FAQ, null), /*#__PURE__*/React.createElement(CTA, null), /*#__PURE__*/React.createElement(Footer, null), /*#__PURE__*/React.createElement(PPTweaks, null));
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Nav, null), /*#__PURE__*/React.createElement(Hero, null), /*#__PURE__*/React.createElement(CategoriesSection, null), /*#__PURE__*/React.createElement(DifferentiatorSection, null), /*#__PURE__*/React.createElement(Pricing, null), /*#__PURE__*/React.createElement(CTA, null), /*#__PURE__*/React.createElement(FAQ, null), /*#__PURE__*/React.createElement(Footer, null), /*#__PURE__*/React.createElement(PPTweaks, null));
   }
   ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
 
-  /* ── Floating theme toggle (rendered outside React app tree) ── */
-  (function() {
-    var el = document.createElement("div");
-    el.id = "theme-toggle-portal";
-    document.body.appendChild(el);
-    var isDark = (document.documentElement.getAttribute("data-theme") || "dark") === "dark";
-
-    function renderToggle() {
-      isDark = (document.documentElement.getAttribute("data-theme") || "dark") === "dark";
-      el.innerHTML = "";
-      var btn = document.createElement("button");
-      btn.className = "theme-toggle-float";
-      btn.title = isDark ? "Switch to light mode" : "Switch to dark mode";
-      btn.setAttribute("aria-label", "Toggle theme");
-      btn.innerHTML =
-        '<span class="theme-toggle-float__icon">' +
-          (isDark
-            ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z"/></svg>'
-            : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>'
-          ) +
-        '</span>' +
-        '<span class="theme-toggle-float__label">' + (isDark ? "Light" : "Dark") + '</span>';
-      btn.addEventListener("click", function() {
-        var next = isDark ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", next);
-        try { localStorage.setItem("pp-theme", next); } catch(e) {}
-        renderToggle();
-      });
-      el.appendChild(btn);
-    }
-    renderToggle();
-  })();
+  /* Theme toggle removed */
 })();
 </script></body></html>
