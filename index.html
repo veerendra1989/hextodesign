@@ -67,7 +67,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Finlandica+Headline&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
   <script src="/shield.js"></script>
   <script>
     (function() {
@@ -123,9 +123,9 @@
   --info: oklch(0.74 0.13 230);
 
   /* Type */
-  --f-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "SF Pro Text", sans-serif;
-  --f-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --f-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --f-sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "SF Pro Text", sans-serif;
+  --f-serif: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --f-mono: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
 
   /* Radii */
   --r-1: 4px;
@@ -421,7 +421,7 @@ body.grain::before {
   display: flex;
   align-items: center;
   gap: 0;
-  font-family: "Finlandica Headline", sans-serif;
+  font-family: "Hanken Grotesk", sans-serif;
   font-weight: 500;
   font-size: 28px;
   letter-spacing: -0.01em;
@@ -2022,6 +2022,718 @@ body.grain::before {
 :root[data-theme="light"] .system-card__swatch { border-color: rgba(0,0,0,0.08); }
 .system-card__name { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 3px; }
 .system-card__desc { font-size: 12px; color: var(--ink-3); font-family: var(--f-mono); }
+
+  /* ══════════════════════════════════════════════════════════
+     LOCAL REDESIGN — Cloud hero + arc carousel + bento v2
+  ═══════════════════════════════════════════════════════════ */
+
+  /* ── HERO wrapper (card-with-padding feel) ─────────────── */
+  .hero {
+    margin: 12px !important;
+    border-radius: 24px !important;
+    position: relative;
+    min-height: calc(96vh - 24px) !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 120px 24px 240px;
+    text-align: center;
+    /* Sky gradient */
+    background:
+      radial-gradient(ellipse 100% 55% at 50% 100%, rgba(255,255,255,.22) 0%, transparent 65%),
+      linear-gradient(175deg,
+        #071330 0%,
+        #0a2272 14%,
+        #1251c8 32%,
+        #2882f0 52%,
+        #4fb2f7 70%,
+        #9ed9f9 85%,
+        #d8f0ff 95%,
+        #eaf7ff 100%);
+  }
+
+  /* Cloud layers (pure CSS) */
+  .hero__clouds {
+    position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    overflow: hidden;
+  }
+  .cloud {
+    position: absolute;
+    background: rgba(255,255,255,.82);
+    border-radius: 50%;
+    filter: blur(28px);
+  }
+  .cloud-1  { width: 380px; height: 90px; top: 62%; left: -40px; }
+  .cloud-2  { width: 520px; height: 120px; top: 58%; left: 10%; }
+  .cloud-3  { width: 240px; height: 70px;  top: 70%; left: 58%; }
+  .cloud-4  { width: 460px; height: 100px; top: 60%; right: -30px; }
+  .cloud-5  { width: 300px; height: 80px;  top: 76%; left: 28%; }
+
+  /* Animate clouds drifting */
+  @keyframes drift { 0%,100% { transform: translateX(0); } 50% { transform: translateX(18px); } }
+  .cloud-1 { animation: drift 14s ease-in-out infinite; }
+  .cloud-2 { animation: drift 18s ease-in-out infinite reverse; }
+  .cloud-3 { animation: drift 11s ease-in-out infinite; animation-delay: -5s; }
+  .cloud-4 { animation: drift 16s ease-in-out infinite reverse; animation-delay: -8s; }
+  .cloud-5 { animation: drift 20s ease-in-out infinite; animation-delay: -3s; }
+
+  /* ── Hero content ─────────────────────────────────────────── */
+  .hero__inner { position: relative; z-index: 3; display: flex !important; flex-direction: column !important; align-items: center !important; max-width: 680px; width: 100% !important; gap: 0 !important; }
+  .hero__badge { background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 100px; padding: 6px 16px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; margin-bottom: 28px; display: inline-flex; }
+  .hero__title { font-size: clamp(38px, 5.5vw, 80px); font-weight: 700; line-height: 1.04; color: #fff; text-shadow: 0 2px 24px rgba(0,20,80,.3); margin-bottom: 20px; letter-spacing: -.02em; }
+  .hero__title span { color: rgba(255,255,255,.75); }
+  .hero__sub { font-size: clamp(15px, 1.6vw, 18px); color: rgba(255,255,255,.85); max-width: 480px; line-height: 1.6; margin-bottom: 32px; }
+  .hero__badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 14px 5px 10px;
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 999px;
+    font-family: var(--f-mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: .08em;
+    color: rgba(255,255,255,.8);
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(6px);
+    margin-bottom: 24px;
+  }
+  .hero__badge-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; flex-shrink: 0; }
+  .hero__title {
+    font-size: clamp(44px, 7vw, 94px);
+    font-weight: 800; line-height: 1.03; letter-spacing: -.048em;
+    color: #fff; margin: 0 0 10px; text-wrap: balance;
+  }
+  .hero__title-gradient {
+    color: rgba(255,255,255,.88);
+  }
+  .hero__sub {
+    font-size: clamp(15px, 1.7vw, 18px); color: rgba(255,255,255,.68);
+    line-height: 1.6; max-width: 460px; margin: 0 auto 32px;
+  }
+
+  /* Color picker CTA */
+  .hero__picker {
+    display: flex; align-items: center;
+    background: rgba(255,255,255,.95);
+    border-radius: 999px;
+    padding: 6px 6px 6px 16px;
+    gap: 10px; width: 100%; max-width: 400px;
+    box-shadow: 0 8px 40px rgba(0,30,100,.25);
+  }
+  .hero__color-swatch {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid rgba(0,0,0,.12); flex-shrink: 0;
+    cursor: pointer;
+  }
+  .hero__hex-input {
+    flex: 1; border: none; outline: none; background: transparent;
+    font-family: var(--f-mono); font-size: 14px; font-weight: 600;
+    color: #111; letter-spacing: .04em;
+  }
+  .hero__gen-btn {
+    height: 44px; padding: 0 20px;
+    background: #22c55e; color: #fff;
+    font-size: 14px; font-weight: 700;
+    border: none; border-radius: 999px; cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    transition: opacity .15s, transform .15s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .hero__gen-btn:hover { opacity: .9; transform: translateY(-1px); }
+  .hero__gen-btn .arrow-circle {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: rgba(0,0,0,.18);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Color suggestions row */
+  .hero__suggestions {
+    display: flex; gap: 8px; margin-top: 14px; justify-content: center;
+  }
+  .hero__sug-btn {
+    width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,.5);
+    cursor: pointer; transition: transform .15s, border-color .15s;
+  }
+  .hero__sug-btn:hover { transform: scale(1.2); border-color: #fff; }
+
+  /* Rating row */
+  .hero__badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: rgba(255,255,255,.65);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 20px; padding: 5px 14px;
+    margin-bottom: 24px; background: rgba(255,255,255,.05);
+  }
+  .hero__badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #34d399; display: block; }
+  .hero__ctas { display: flex; align-items: center; gap: 12px; margin-top: 28px; flex-wrap: wrap; justify-content: center; }
+  .hero__cta-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; color: #0a0a12;
+    font-size: 15px; font-weight: 700; letter-spacing: -.01em;
+    padding: 13px 24px; border-radius: 12px;
+    text-decoration: none; transition: transform .15s, opacity .15s;
+  }
+  .hero__cta-primary:hover { transform: translateY(-1px); opacity: .92; }
+  .hero__cta-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: rgba(255,255,255,.65); font-size: 14px; font-weight: 500;
+    text-decoration: none; transition: color .15s;
+    padding: 13px 20px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.15);
+  }
+  .hero__cta-ghost:hover { color: #fff; border-color: rgba(255,255,255,.35); }
+  .hero__rating { display: flex; align-items: center; gap: 8px; margin-top: 20px; color: rgba(255,255,255,.45); font-size: 12px; }
+  .hero__scroll-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 28px;
+    color: rgba(255,255,255,.65);
+    font-size: 14px; font-weight: 500;
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .hero__scroll-cta:hover { color: #fff; }
+  .hero__scroll-cta svg { animation: bounce-y 1.6s ease-in-out infinite; }
+  @keyframes bounce-y { 0%,100%{transform:translateY(0)} 50%{transform:translateY(4px)} }
+  .hero__stars { color: #fbbf24; letter-spacing: 2px; }
+
+  /* ── 3D CYLINDER CAROUSEL ────────────────────────────────── */
+  .hero__arc-wrap {
+    position: absolute !important;
+    bottom: 0; left: 5%; right: 5%;
+    height: 230px;
+    overflow: hidden;
+    z-index: 2;
+    perspective: 1500px;
+    perspective-origin: 50% 0%;   /* VP at top → back cards converge up = arc */
+  }
+  .arc-rotor {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .arc-card {
+    position: absolute;
+    width: 165px; height: 220px;
+    left: -82px; top: -110px;     /* centered on rotor */
+    border-radius: 14px; overflow: hidden;
+    background: #fff;
+    box-shadow: 0 12px 40px rgba(0,30,80,.14);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    will-change: transform;
+  }
+
+  .hero__fade { display: none; }
+
+  /* ── CARD INTERIOR: mc__ classes ──────────────────────────── */
+  .mc { width: 100%; height: 100%; background: #fff; display: flex; flex-direction: column; }
+  .mc--dark { background: #0f1117; }
+  .mc__chrome { height: 32px; display: flex; align-items: center; padding: 0 12px; gap: 5px; flex-shrink: 0; border-bottom: 1px solid rgba(0,0,0,.06); }
+  .mc__chrome--dark { border-bottom: 1px solid rgba(255,255,255,.06); }
+  .mc__dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .mc__url { font-size: 9px; color: #bbb; font-family: monospace; margin-left: 4px; }
+  .mc__body { flex: 1; padding: 13px 14px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+  .mc__eyebrow { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #aaa; }
+  .mc__eyebrow--inv { color: #555; }
+  .mc__num { font-size: 26px; font-weight: 900; letter-spacing: -.04em; color: #111; line-height: 1.1; }
+  .mc__num--inv { color: #fff; }
+  .mc__sub { font-size: 10px; color: #bbb; }
+  .mc__pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+  .mc__pill--green { background: #dcfce7; color: #16a34a; }
+  .mc__pill--blue  { background: #dbeafe; color: #1d4ed8; }
+  .mc__bars { display: flex; align-items: flex-end; gap: 3px; height: 48px; margin-top: auto; }
+  .mc__bar-col { border-radius: 3px 3px 0 0; flex: 1; }
+  .mc__swatches { display: flex; gap: 5px; }
+  .mc__swatch { width: 24px; height: 24px; border-radius: 6px; }
+  .mc__list { display: flex; flex-direction: column; gap: 5px; }
+  .mc__list-row { display: flex; align-items: center; gap: 7px; }
+  .mc__list-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .mc__list-label { font-size: 10px; color: #666; flex: 1; }
+  .mc__list-label--inv { color: #555; }
+  .mc__list-val { font-size: 10px; font-weight: 700; color: #111; font-family: monospace; }
+  .mc__list-val--inv { color: #ccc; }
+  .mc__btn-row { display: flex; gap: 5px; margin-top: auto; }
+  .mc__btn { font-size: 10px; font-weight: 700; padding: 5px 11px; border-radius: 999px; }
+  .mc__btn--pri { background: #7B5BFF; color: #fff; }
+  .mc__btn--ghost { border: 1px solid #e0e0e0; color: #555; }
+  .mc__spark { overflow: visible; }
+  .mc__divider { height: 1px; background: rgba(0,0,0,.07); flex-shrink: 0; }
+  .mc__tag-row { display: flex; gap: 4px; flex-wrap: wrap; }
+  .mc__tag-pill { font-size: 9px; padding: 2px 7px; border-radius: 999px; background: #f4f4f6; color: #555; font-weight: 600; }
+
+  /* ── BRAND STRIP ──────────────────────────────────────────── */
+  .strip { border-bottom: 1px solid var(--line); padding: 16px 0; overflow: hidden; background: var(--bg-1); }
+  .strip__track { display: flex; gap: 44px; align-items: center; animation: strip-scroll 22s linear infinite; white-space: nowrap; width: max-content; }
+  .strip__track:hover { animation-play-state: paused; }
+  @keyframes strip-scroll { to { transform: translateX(-50%); } }
+  .strip__item { font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-4); display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .strip__dot { width: 4px; height: 4px; border-radius: 50%; background: var(--line-bright); }
+
+  /* ── CATEGORIES SECTION — BENTO PASTEL ──────────────── */
+  .cats { padding: 96px 0 104px; background: #f7f5f2; border-top: 1px solid #e8e4de; }
+  .cats__wrap { max-width: 1160px; margin: 0 auto; padding: 0 40px; }
+  .cats__header { text-align: center; margin-bottom: 52px; }
+  .cats__eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #6d4aff; margin-bottom: 16px; }
+  .cats__eyebrow::before, .cats__eyebrow::after { content: ""; width: 20px; height: 1px; background: #6d4aff; display: block; }
+  .cats__h2 { font-size: clamp(28px, 3.4vw, 46px); font-weight: 800; letter-spacing: -.03em; color: #0f0f14; margin-bottom: 12px; line-height: 1.08; }
+  .cats__sub { font-size: 16px; color: #666; max-width: 480px; margin: 0 auto; line-height: 1.6; }
+  /* Bento grid: 3-col, 2 rows */
+  .cats__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 12px;
+  }
+  .cat-card {
+    border-radius: 20px;
+    padding: 32px 28px 28px;
+    border: 1.5px solid transparent;
+    display: flex; flex-direction: column;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    position: relative; overflow: hidden;
+  }
+  .cat-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,.08); }
+  /* Bento positions */
+  .cat-card--saas { grid-column: 1 / 3; }   /* wide */
+  .cat-card--lp   { grid-column: 3 / 4; }   /* tall right */
+  .cat-card--web  { grid-column: 1 / 2; }
+  .cat-card--mob  { grid-column: 2 / 4; }   /* wide */
+  /* Pastel palettes */
+  .cat-card--saas { background: #edeaff; border-color: #d5cfff; }
+  .cat-card--lp   { background: #ffeef1; border-color: #ffd6dd; }
+  .cat-card--web  { background: #e8f8f2; border-color: #c0eddc; }
+  .cat-card--mob  { background: #e8f4ff; border-color: #c5dfff; }
+  .cat-card--ds   { background: #fff8e8; border-color: #fce9b2; grid-column: 1 / 4; padding: 28px; } /* full-width banner */
+  /* Icon badge */
+  .cat-card__icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+  .cat-card--saas .cat-card__icon { background: rgba(109,74,255,.12); color: #5b3fd6; }
+  .cat-card--lp   .cat-card__icon { background: rgba(225,29,72,.1);   color: #be1252; }
+  .cat-card--web  .cat-card__icon { background: rgba(5,150,105,.12);  color: #047857; }
+  .cat-card--mob  .cat-card__icon { background: rgba(2,132,199,.1);   color: #0369a1; }
+  .cat-card--ds   .cat-card__icon { background: rgba(217,119,6,.1);   color: #b45309; display:inline-flex; margin-bottom:0; margin-right:16px; flex-shrink:0; }
+  /* Count */
+  .cat-card__count { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
+  .cat-card--saas .cat-card__count { color: #5b3fd6; }
+  .cat-card--lp   .cat-card__count { color: #be1252; }
+  .cat-card--web  .cat-card__count { color: #047857; }
+  .cat-card--mob  .cat-card__count { color: #0369a1; }
+  .cat-card--ds   .cat-card__count { color: #b45309; }
+  /* Name */
+  .cat-card__name { font-size: 20px; font-weight: 800; margin-bottom: 10px; letter-spacing: -.02em; line-height: 1.1; color: #0f0f14; }
+  .cat-card--ds .cat-card__name { font-size: 17px; margin-bottom: 4px; }
+  /* Desc */
+  .cat-card__desc { font-size: 14px; line-height: 1.65; color: #555; flex: 1; margin-bottom: 24px; }
+  .cat-card--ds .cat-card__desc { font-size: 13px; color: #777; margin-bottom: 0; flex: 0; }
+  /* Link */
+  .cat-card__link { font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; text-decoration: none; }
+  .cat-card--saas .cat-card__link { color: #5b3fd6; }
+  .cat-card--lp   .cat-card__link { color: #be1252; }
+  .cat-card--web  .cat-card__link { color: #047857; }
+  .cat-card--mob  .cat-card__link { color: #0369a1; }
+  .cat-card--ds   .cat-card__link { color: #b45309; margin-left: auto; flex-shrink: 0; }
+  /* DS card horizontal layout */
+  .cat-card--ds { flex-direction: row; align-items: center; }
+  .cat-card--ds .cat-card__body { flex: 1; }
+  @media (max-width: 1024px) {
+    .cats__grid { grid-template-columns: 1fr 1fr; }
+    .cat-card--saas { grid-column: 1/3; }
+    .cat-card--lp   { grid-column: 1/2; }
+    .cat-card--web  { grid-column: 2/3; }
+    .cat-card--mob  { grid-column: 1/3; }
+    .cat-card--ds   { grid-column: 1/3; }
+  }
+  @media (max-width: 640px) {
+    .cats__grid { grid-template-columns: 1fr; }
+    .cat-card--saas,.cat-card--lp,.cat-card--web,.cat-card--mob,.cat-card--ds { grid-column: 1/2; }
+    .cat-card--ds { flex-direction: column; }
+    .cat-card--ds .cat-card__link { margin-left: 0; margin-top: 12px; }
+    .cats__wrap { padding: 0 20px; }
+  }
+
+  /* ── DIFFERENTIATOR SECTION ──────────────────────────── */
+  /* ── DIFFERENTIATOR — AELINE BENTO STYLE ─────────────── */
+  .diff { padding: 100px 0 110px; background: #fff; border-top: 1px solid #eaeaea; }
+  .diff__wrap { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+  .diff__header { text-align: center; margin-bottom: 56px; }
+  .diff__eye {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
+    color: #888; margin-bottom: 18px;
+  }
+  .diff__eye::before { content:""; width:5px; height:5px; border-radius:50%; background:#888; display:block; }
+  .diff__h2 { font-size: clamp(30px,3.8vw,52px); font-weight:800; letter-spacing:-.03em; line-height:1.07; color:#0f0f14; margin-bottom:0; }
+  .diff__h2 em { font-style:normal; color:#1a5cff; }
+  .diff__lead { display:none; }
+  /* Asymmetric bento grid */
+  .diff__grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    grid-template-rows: 1fr auto;
+    gap: 10px;
+    min-height: 420px;
+  }
+  .diff__feat { border-radius: 22px; padding: 36px 32px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  /* Blue tall card — left, 2 rows */
+  .diff__feat--blue { background: #1a5cff; grid-column:1; grid-row:1/3; justify-content:space-between; }
+  /* Light card — center top */
+  .diff__feat--light { background: #f5f5f7; border:1.5px solid #eaeaea; grid-column:2; grid-row:1; }
+  /* Lime card — right top */
+  .diff__feat--lime { background: #cafc45; grid-column:3; grid-row:1; }
+  /* Dark wide card — bottom, spans col 2-3 */
+  .diff__feat--dark { background: #0f0f14; grid-column:2/4; grid-row:2; flex-direction:row; align-items:center; gap:32px; }
+  /* Big stat numbers */
+  .diff__big-num { font-size: clamp(50px,5.5vw,72px); font-weight:800; letter-spacing:-.04em; line-height:1; margin-bottom:10px; }
+  .diff__feat--blue  .diff__big-num { color:#fff; }
+  .diff__feat--light .diff__big-num { color:#0f0f14; font-size:52px; }
+  .diff__feat--lime  .diff__big-num { color:#0f0f14; font-size:44px; }
+  .diff__feat--dark  .diff__big-num { color:#fff; font-size:44px; margin-bottom:0; flex-shrink:0; }
+  /* Labels */
+  .diff__feat-label { font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; margin-bottom:10px; }
+  .diff__feat--blue  .diff__feat-label { color:rgba(255,255,255,.6); }
+  .diff__feat--light .diff__feat-label { color:#888; }
+  .diff__feat--lime  .diff__feat-label { color:rgba(0,0,0,.5); }
+  .diff__feat--dark  .diff__feat-label { color:rgba(255,255,255,.4); }
+  /* Body copy */
+  .diff__feat-body { font-size:14px; line-height:1.65; }
+  .diff__feat--blue  .diff__feat-body { color:rgba(255,255,255,.75); }
+  .diff__feat--light .diff__feat-body { color:#666; }
+  .diff__feat--lime  .diff__feat-body { color:rgba(0,0,0,.6); }
+  .diff__feat--dark  .diff__feat-body { color:rgba(255,255,255,.5); font-size:13px; flex:1; }
+  /* Pill tags on blue card */
+  .diff__pill-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:20px; }
+  .diff__pill { font-size:11px; font-weight:600; padding:5px 11px; border-radius:999px; border:1px solid rgba(255,255,255,.25); color:rgba(255,255,255,.8); }
+  /* Responsive */
+  @media (max-width:900px) {
+    .diff__grid { grid-template-columns:1fr 1fr; min-height:auto; }
+    .diff__feat--blue { grid-column:1/3; grid-row:auto; }
+    .diff__feat--light,.diff__feat--lime { grid-column:auto; grid-row:auto; }
+    .diff__feat--dark { grid-column:1/3; flex-direction:column; align-items:flex-start; gap:12px; }
+  }
+  @media (max-width:600px) {
+    .diff__grid { grid-template-columns:1fr; }
+    .diff__feat--blue,.diff__feat--light,.diff__feat--lime,.diff__feat--dark { grid-column:1; }
+    .diff__wrap { padding:0 20px; }
+    .diff { padding:72px 0 80px; }
+  }
+
+  /* ── PRODUCT USE SECTION ─────────────────────────────── */
+  .psec {
+    background: #f7f5f2;
+    padding: 100px 0 110px;
+    border-top: 1px solid #e8e4de;
+  }
+  .psec__wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  .psec__header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  .psec__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 18px;
+  }
+  .psec__eyebrow::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #888; display: block; }
+  .psec__eyebrow::after  { display: none; }
+  .psec__h2 {
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.08;
+    color: #0f0f14;
+    margin-bottom: 16px;
+  }
+  .psec__sub {
+    font-size: 17px;
+    color: #666;
+    max-width: 540px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  /* Grid layout: picker left, 3 use-case cards right */
+  .psec__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  /* LEFT: color picker panel */
+  .psec__picker-panel {
+    background: #fff;
+    border: 1.5px solid #eaeaea;
+    border-radius: 24px;
+    padding: 48px 40px 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .psec__picker-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #1a5cff;
+    margin-bottom: 14px;
+  }
+  .psec__picker-h3 {
+    font-size: clamp(24px, 2.4vw, 34px);
+    font-weight: 800;
+    letter-spacing: -.025em;
+    color: #0f0f14;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .psec__picker-p {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 32px;
+  }
+  .psec__picker-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f5f5f7;
+    border: 1.5px solid #eaeaea;
+    border-radius: 14px;
+    padding: 6px 6px 6px 10px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .psec__swatch {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    cursor: pointer;
+    border: none;
+    outline: none;
+  }
+  .psec__hex-input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    font-family: var(--f-mono);
+    font-size: 15px;
+    font-weight: 600;
+    color: #0f0f14;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .psec__hex-input::before { content: "#"; color: #aaa; margin-right: 2px; }
+  .psec__gen-btn {
+    background: #0f0f14;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity .15s;
+  }
+  .psec__gen-btn:hover { opacity: .88; }
+  .psec__swatches {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .psec__sug {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform .15s, border-color .15s;
+  }
+  .psec__sug:hover { transform: scale(1.18); border-color: var(--line-2); }
+  /* RIGHT: use-case cards stack */
+  .psec__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .psec__card {
+    border-radius: 20px;
+    padding: 28px 28px 24px;
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .psec__card { background: #fff; border-color: #eaeaea; }
+  .psec__card--mobile  { background: #edeaff; border-color: #d5cfff; }
+  .psec__card--web     { background: #fff; border-color: #eaeaea; }
+  .psec__card--ds      { background: #0f0f14; }
+  .psec__card-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+    font-size: 18px;
+  }
+  .psec__card--mobile  .psec__card-icon { background: rgba(109,74,255,.15); color: #5b3fd6; }
+  .psec__card--web     .psec__card-icon { background: #cafc45; color: #2a4000; }
+  .psec__card--ds      .psec__card-icon { background: rgba(255,255,255,.1); color: rgba(255,255,255,.8); }
+  .psec__card-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    margin-bottom: 8px;
+  }
+  .psec__card--mobile .psec__card-title { color: #0f0f14; }
+  .psec__card--web    .psec__card-title { color: #0f0f14; }
+  .psec__card--ds     .psec__card-title { color: #fff; }
+  .psec__card-desc {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .psec__card--mobile .psec__card-desc { color: #555; }
+  .psec__card--web    .psec__card-desc { color: #666; }
+  .psec__card--ds     .psec__card-desc { color: rgba(255,255,255,.55); }
+  .psec__card-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .psec__tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .psec__card--mobile .psec__tag { background: rgba(109,74,255,.12); color: #5b3fd6; }
+  .psec__card--web    .psec__tag { background: #e8f5e3; color: #2a6000; }
+  .psec__card--ds     .psec__tag { background: rgba(255,255,255,.1); color: rgba(255,255,255,.7); }
+  @media (max-width:900px) {
+    .psec__grid { grid-template-columns: 1fr; }
+    .psec__picker-panel { padding: 36px 28px 32px; }
+  }
+  @media (max-width:600px) {
+    .psec { padding: 72px 0 80px; }
+    .psec__wrap { padding: 0 20px; }
+    .psec__header { margin-bottom: 48px; }
+  }
+
+  .bento2 { padding: 80px 0; background: #fff; border-top: 1px solid #eaeaea; }
+  .bento2__wrap { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+  .bento2__eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: #888; margin-bottom: 16px; display: flex; align-items: center; gap: 7px; font-weight: 700; }
+  .bento2__eyebrow::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #888; display: block; }
+  .bento2__title { font-size: clamp(28px, 3.8vw, 48px); font-weight: 800; letter-spacing: -.03em; color: #0f0f14; max-width: 560px; line-height: 1.1; margin-bottom: 48px; }
+  .bento2__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 0.9fr;
+    grid-template-rows: auto auto;
+    gap: 10px;
+  }
+  .b2card {
+    border-radius: 22px; padding: 32px 28px;
+    display: flex; flex-direction: column; gap: 16px;
+    overflow: hidden; position: relative;
+  }
+  .b2card--a { background: #1a5cff; grid-column: 1; grid-row: 1 / 3; min-height: 360px; }
+  .b2card--b { background: #f5f5f7; border: 1.5px solid #eaeaea; grid-column: 2; grid-row: 1; }
+  .b2card--c { background: #cafc45; grid-column: 3; grid-row: 1; }
+  .b2card--d { background: #fff; border: 1.5px solid #eaeaea; grid-column: 2; grid-row: 2; }
+  .b2card--e { background: #0f0f14; grid-column: 3; grid-row: 2; }
+  .b2card__eyebrow { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+  .b2card--a .b2card__eyebrow { color: rgba(255,255,255,.55); }
+  .b2card--b .b2card__eyebrow,.b2card--d .b2card__eyebrow { color: #888; }
+  .b2card--c .b2card__eyebrow { color: rgba(0,0,0,.5); }
+  .b2card--e .b2card__eyebrow { color: rgba(255,255,255,.45); }
+  .b2card__num { font-size: clamp(40px, 5vw, 64px); font-weight: 900; letter-spacing: -.05em; line-height: 1; }
+  .b2card--a .b2card__num { color: #fff; }
+  .b2card--b .b2card__num { color: #0f0f14; }
+  .b2card--c .b2card__num { color: #0f0f14; }
+  .b2card--d .b2card__num { color: #0f0f14; }
+  .b2card--e .b2card__num { color: #fff; }
+  .b2card__body { font-size: 14px; line-height: 1.6; }
+  .b2card--a .b2card__body { color: rgba(255,255,255,.75); }
+  .b2card--b .b2card__body,.b2card--d .b2card__body { color: #666; }
+  .b2card--c .b2card__body { color: rgba(0,0,0,.6); }
+  .b2card--e .b2card__body { color: rgba(255,255,255,.55); }
+  .b2card__logo {
+    font-family: var(--f-mono); font-size: 13px; font-weight: 700;
+    letter-spacing: .04em; color: rgba(255,255,255,.9);
+    display: flex; align-items: center; gap: 8px; margin-bottom: auto;
+  }
+  .b2card__logo-dot { width: 8px; height: 8px; border-radius: 50%; background: #cafc45; }
+  .b2card__pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .b2card__pill {
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    border: 1px solid;
+  }
+  .b2card--a .b2card__pill { border-color: rgba(255,255,255,.25); color: rgba(255,255,255,.75); }
+  .b2card--b .b2card__pill,.b2card--d .b2card__pill { border-color: #ddd; color: #555; }
+  .b2card__sparkline { margin-top: auto; }
+  .b2card__quote { font-size: 15px; font-style: italic; color: #555; line-height: 1.6; }
+  .b2card__quote-author { font-size: 12px; color: #999; margin-top: 8px; }
+
+  @media (max-width: 860px) {
+    .hero { margin: 8px; border-radius: 16px; }
+    .arc-card:nth-child(1), .arc-card:nth-child(7) { display: none; }
+    .arc-card:nth-child(2) { transform: translateX(-290px) translateY(42px) rotate(-18deg) scale(.88); }
+    .arc-card:nth-child(6) { transform: translateX(290px) translateY(42px) rotate(18deg) scale(.88); }
+    .bento2__grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto; }
+    .b2card--a { grid-column: 1 / 3; grid-row: 1; min-height: 220px; }
+    .b2card--c, .b2card--e { grid-column: auto; grid-row: auto; }
+  }
+
+  /* ── AELINE LIGHT THEME: Pricing / FAQ / CTA sections ── */
+  section.section {
+    background: #fff;
+    border-top: 1px solid #eaeaea;
+  }
+  /* Pricing cards — light */
+  .price {
+    background: #f5f5f7 !important;
+    border-color: #e0e0e4 !important;
+  }
+  .price__name { color: #888 !important; }
+  .price__amount { color: #0f0f14 !important; }
+  .price__amount sup, .price__amount sub { color: #999 !important; }
+  .price__tag { color: #777 !important; }
+  .price__list { color: #555 !important; }
+  .price__list li .ico { color: #1a5cff !important; }
+  .price--feature {
+    background: #0f0f14 !important;
+    border-color: #0f0f14 !important;
+    box-shadow: 0 20px 60px rgba(0,0,0,.12) !important;
+  }
+  .price--feature .price__name { color: rgba(255,255,255,.5) !important; }
+  .price--feature .price__amount { color: #fff !important; }
+  .price--feature .price__amount sup, .price--feature .price__amount sub { color: rgba(255,255,255,.45) !important; }
+  .price--feature .price__tag, .price--feature .price__list { color: rgba(255,255,255,.65) !important; }
+  .price--feature .price__list li .ico { color: #cafc45 !important; }
+  .price--feature .price__badge { background: #cafc45 !important; color: #0f0f14 !important; }
+  /* Section headings — Aeline light */
+  .section-title { color: #0f0f14 !important; }
+  .section-title em { color: #1a5cff !important; }
+  .section-sub { color: #666 !important; }
+  /* FAQ lines */
+  .faq__row { border-top-color: #eaeaea !important; }
+  .faq__row:last-child { border-bottom-color: #eaeaea !important; }
+  .faq__q h3 { color: #0f0f14 !important; }
+  .faq__a { color: #555 !important; }
+  .faq__icon { background: #f0f0f4 !important; color: #0f0f14 !important; border: none !important; }
+  /* Strip on light bg */
+  .strip { background: #f7f5f2 !important; border-color: #e8e4de !important; }
+  .strip__item { color: #888 !important; }
+  .strip__dot { background: #ccc !important; }
+
 </style><script src="/tracker.js" defer></script></head>
 <body class="grain"><div id="root"></div>
 <script>
@@ -3133,16 +3845,16 @@ var {
       href: "#templates"
     }, "Templates"), /*#__PURE__*/React.createElement("a", {
       href: "#systems"
-    }, "Systems"), /*#__PURE__*/React.createElement("a", {
+    }, "Design Systems"), /*#__PURE__*/React.createElement("a", {
+      href: "#pick"
+    }, "Color Tool"), /*#__PURE__*/React.createElement("a", {
       href: "#pricing"
-    }, "Pricing"), /*#__PURE__*/React.createElement("a", {
-      href: "#faq"
-    }, "FAQ")), /*#__PURE__*/React.createElement("div", {
+    }, "Pricing")), /*#__PURE__*/React.createElement("div", {
       className: "nav__cta"
     }, /*#__PURE__*/React.createElement(ThemeToggle, null), /*#__PURE__*/React.createElement("a", {
       className: "btn btn--small btn--primary",
-      href: "#playground"
-    }, "Start free ", /*#__PURE__*/React.createElement(Icon.arrow, {
+      href: "#templates"
+    }, "Browse templates ", /*#__PURE__*/React.createElement(Icon.arrow, {
       className: "arr"
     })))));
   }
@@ -3151,132 +3863,273 @@ var {
   // HERO
   // ============================================================
   function Hero() {
-    const [hex, setHex] = useState("#7B5BFF");
-    const [val, setVal] = useState("7B5BFF");
-    const twRef = useRef(null);
+    var [hex, setHex] = useState("7B5BFF");
+    var SUGS = ["7B5BFF","E8B26B","3FB984","E2516E","41A6E0","C084FC"];
+    var arcWrapRef = React.useRef(null);
+    var rafRef     = React.useRef(null);
 
-    // Init canvas + typewriter
-    useEffect(() => {
-      var cleanupCanvas = window.initHeroCanvas && window.initHeroCanvas("heroCanvas");
-      var cleanupTw;
-      if (twRef.current) {
-        cleanupTw = window.TypewriterEffect(twRef.current,
-          ["design tokens", "Tailwind config", "component library", "brand guidelines PDF", "spacing system", "color palette", "type scale"],
-          { typeSpeed: 70, deleteSpeed: 35, pause: 1800 }
-        );
+    React.useEffect(function() {
+      var wrap = arcWrapRef.current;
+      if (!wrap) return;
+
+      var rotor = wrap.querySelector('.arc-rotor');
+      if (!rotor) return;
+
+      var N = 18, STEP_DEG = 360 / N, R = 500;
+      var cards = rotor.querySelectorAll('.arc-card');
+
+      // Place each card at its fixed position on the cylinder
+      cards.forEach(function(card, i) {
+        card.style.transform = 'rotateY(' + (i * STEP_DEG) + 'deg) translateZ(' + R + 'px)';
+      });
+
+      var angle = 0;
+      function tick() {
+        angle -= 0.07;         // rotate forward → cards drift right→left
+        rotor.style.transform = 'rotateY(' + angle + 'deg)';
+        rafRef.current = requestAnimationFrame(tick);
       }
-      return () => { cleanupCanvas && cleanupCanvas(); cleanupTw && cleanupTw(); };
+
+      rafRef.current = requestAnimationFrame(tick);
+      return function() { cancelAnimationFrame(rafRef.current); };
     }, []);
 
-    function commit(h) {
-      if (!/^#?[0-9a-fA-F]{6}$/.test(h)) return;
-      const norm = h.startsWith("#") ? h : "#" + h;
-      setHex(norm);
-      PP.applyBrand(norm);
-      try { localStorage.setItem("pp-brand", norm); } catch(_) {}
+    function applyHex(v) {
+      var h = v.replace('#','');
+      if (!/^[0-9a-fA-F]{6}$/.test(h)) return;
+      setHex(h);
+      PP.applyBrand('#' + h);
+      try { localStorage.setItem('pp-brand', '#' + h); } catch(_) {}
     }
-    return /*#__PURE__*/React.createElement("section", {
-      className: "hero"
-    },
-      /*#__PURE__*/React.createElement("canvas", { id: "heroCanvas", className: "hero__canvas" }),
-      /*#__PURE__*/React.createElement("div", { className: "hero__grid" }),
-      // Corner crosses
-      /*#__PURE__*/React.createElement("svg", { className: "hero__cross hero__cross--tl", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.5" },
-        /*#__PURE__*/React.createElement("path", { d: "M12 2v20M2 12h20" })
+
+    function handleGen(e) {
+      e && e.preventDefault();
+      window.location.href = '/generate?hex=' + hex.replace('#','');
+    }
+
+    // 7 UI mockup cards on the arc
+    function mkCard(i) {
+      var configs = [
+        // 1 — dark token card
+        { dark: true, content: function() {
+          return React.createElement("div", { className: "mc mc--dark" },
+            React.createElement("div", { className: "mc__chrome mc__chrome--dark", style:{background:"#18181c"} },
+              React.createElement("div", { className: "mc__dot", style:{background:"#ff5f57"} }),
+              React.createElement("div", { className: "mc__dot", style:{background:"#febc2e"} }),
+              React.createElement("div", { className: "mc__dot", style:{background:"#28c840"} }),
+              React.createElement("span", { className: "mc__url" }, "tokens.json")
+            ),
+            React.createElement("div", { className: "mc__body" },
+              React.createElement("div", { className: "mc__eyebrow mc__eyebrow--inv" }, "Design tokens"),
+              React.createElement("div", { className: "mc__num mc__num--inv", style:{fontSize:22} }, "5 formats"),
+              React.createElement("div", { className: "mc__list" },
+                [["--brand","#"+hex],["--bg","#08080a"],["--ink","#f0f0f0"],["--r-2","8px"]].map(function(p,j){
+                  return React.createElement("div", { key:j, className: "mc__list-row" },
+                    React.createElement("div", { className: "mc__list-dot", style:{background: j===0?"#"+hex:["#08080a","#f0f0f0","#7B5BFF"][j-1]||"#999"} }),
+                    React.createElement("div", { className: "mc__list-label mc__list-label--inv" }, p[0]),
+                    React.createElement("div", { className: "mc__list-val mc__list-val--inv" }, p[1])
+                  );
+                })
+              )
+            )
+          );
+        }},
+        // 2 — revenue bar chart
+        { dark: false, content: function() {
+          return React.createElement("div", { className: "mc" },
+            React.createElement("div", { className: "mc__chrome", style:{background:"#f8f8fa"} },
+              React.createElement("div", { className: "mc__dot", style:{background:"#ff5f57"} }),
+              React.createElement("div", { className: "mc__dot", style:{background:"#febc2e"} }),
+              React.createElement("div", { className: "mc__dot", style:{background:"#28c840"} })
+            ),
+            React.createElement("div", { className: "mc__body" },
+              React.createElement("div", { className: "mc__eyebrow" }, "Exports this month"),
+              React.createElement("div", { className: "mc__num" }, "4,900"),
+              React.createElement("div", { className: "mc__pill mc__pill--green" }, "↑ 18% vs last month"),
+              React.createElement("div", { className: "mc__bars" },
+                [32,55,42,70,52,78,60,90].map(function(h,j){
+                  var cols=["#c084fc","#a855f7","#7c3aed","#6d28d9","#7c3aed","#9333ea","#a855f7","#7B5BFF"];
+                  return React.createElement("div", { key:j, className: "mc__bar-col", style:{background:cols[j],height:h+"%"} });
+                })
+              )
+            )
+          );
+        }},
+        // 3 — color swatches
+        { dark: false, content: function() {
+          return React.createElement("div", { className: "mc" },
+            React.createElement("div", { className: "mc__chrome", style:{background:"#f4f4f6"} },
+              React.createElement("div", { className: "mc__dot", style:{background:"#ff5f57"} }),
+              React.createElement("div", { className: "mc__dot", style:{background:"#febc2e"} }),
+              React.createElement("div", { className: "mc__dot", style:{background:"#28c840"} }),
+              React.createElement("span", { className: "mc__url" }, "palette")
+            ),
+            React.createElement("div", { className: "mc__body", style:{gap:12} },
+              React.createElement("div", { className: "mc__eyebrow" }, "Color palette"),
+              React.createElement("div", { className: "mc__swatches" },
+                ["oklch(0.9 0.08 290)","oklch(0.78 0.16 290)","#7B5BFF","oklch(0.5 0.22 290)","oklch(0.35 0.2 290)"].map(function(c,j){
+                  return React.createElement("div", { key:j, className: "mc__swatch", style:{background:c,flex:1,height:36,borderRadius:8} });
+                })
+              ),
+              React.createElement("div", { className: "mc__divider" }),
+              React.createElement("div", { className: "mc__eyebrow", style:{marginTop:4} }, "Components"),
+              React.createElement("div", { className: "mc__btn-row" },
+                React.createElement("div", { className: "mc__btn mc__btn--pri" }, "Primary"),
+                React.createElement("div", { className: "mc__btn mc__btn--ghost" }, "Ghost")
+              ),
+              React.createElement("div", { className: "mc__tag-row", style:{marginTop:4} },
+                ["CSS","Tailwind","JSON","Figma"].map(function(t,j){
+                  return React.createElement("div", { key:j, className: "mc__tag-pill" }, t);
+                })
+              )
+            )
+          );
+        }},
+        // 4 — CENTER: live hextodesign preview
+        { dark: false, center: true, content: function() {
+          return React.createElement("div", { className: "mc" },
+            React.createElement("div", { className: "mc__chrome", style:{background:"#f0f0f4"} },
+              React.createElement("div", { className: "mc__dot", style:{background:"#ff5f57"} }),
+              React.createElement("div", { className: "mc__dot", style:{background:"#febc2e"} }),
+              React.createElement("div", { className: "mc__dot", style:{background:"#28c840"} }),
+              React.createElement("span", { className: "mc__url" }, "hextodesign.com")
+            ),
+            React.createElement("div", { className: "mc__body", style:{padding:"16px 14px",gap:14} },
+              React.createElement("div", { style:{display:"flex",gap:6} },
+                ["#"+hex,"oklch(0.78 0.16 290)","oklch(0.5 0.22 290)","#f0f0f0"].map(function(c,j){
+                  return React.createElement("div", { key:j, style:{width:28,height:28,borderRadius:7,background:c,border:"1px solid rgba(0,0,0,.08)"} });
+                })
+              ),
+              React.createElement("div", { style:{fontSize:15,fontWeight:800,color:"#111",letterSpacing:"-.03em",lineHeight:1.2} }, "Your brand.\nOne color."),
+              React.createElement("div", { style:{fontSize:10,color:"#999",lineHeight:1.5} }, "Full design system — tokens, components, and export-ready code in seconds."),
+              React.createElement("div", { className: "mc__divider" }),
+              React.createElement("div", { className: "mc__btn-row" },
+                React.createElement("div", { className: "mc__btn mc__btn--pri", style:{background:"#"+hex} }, "Generate →"),
+                React.createElement("div", { className: "mc__btn mc__btn--ghost" }, "Preview")
+              )
+            )
+          );
+        }},
+        // 5 — analytics sparkline
+        { dark: false, content: function() {
+          return React.createElement("div", { className: "mc" },
+            React.createElement("div", { className: "mc__chrome", style:{background:"#f8f8fa"} },
+              React.createElement("div", { className: "mc__dot", style:{background:"#ff5f57"} }),
+              React.createElement("div", { className: "mc__dot", style:{background:"#febc2e"} }),
+              React.createElement("div", { className: "mc__dot", style:{background:"#28c840"} })
+            ),
+            React.createElement("div", { className: "mc__body" },
+              React.createElement("div", { className: "mc__eyebrow" }, "Builders this week"),
+              React.createElement("div", { className: "mc__num" }, "5,142"),
+              React.createElement("div", { className: "mc__pill mc__pill--blue" }, "↑ 23% growth"),
+              React.createElement("svg", { width:"100%", height:60, viewBox:"0 0 200 60", preserveAspectRatio:"none", style:{marginTop:"auto"}, className:"mc__spark" },
+                React.createElement("defs", null,
+                  React.createElement("linearGradient", { id:"sg5", x1:"0", y1:"0", x2:"0", y2:"1" },
+                    React.createElement("stop", { offset:"0%", stopColor:"#7B5BFF", stopOpacity:.35 }),
+                    React.createElement("stop", { offset:"100%", stopColor:"#7B5BFF", stopOpacity:0 })
+                  )
+                ),
+                React.createElement("path", { d:"M0 55 C30 50 50 35 70 28 S110 32 130 18 165 8 200 5", stroke:"#7B5BFF", strokeWidth:2, fill:"none" }),
+                React.createElement("path", { d:"M0 55 C30 50 50 35 70 28 S110 32 130 18 165 8 200 5 V60 H0 Z", fill:"url(#sg5)" })
+              )
+            )
+          );
+        }},
+        // 6 — mobile UI dark
+        { dark: true, content: function() {
+          return React.createElement("div", { className: "mc mc--dark" },
+            React.createElement("div", { className: "mc__chrome mc__chrome--dark", style:{background:"#1c1c1f",justifyContent:"space-between"} },
+              React.createElement("span", { style:{fontSize:9,color:"#666",fontFamily:"monospace"} }, "9:41"),
+              React.createElement("div", { style:{display:"flex",gap:4} },
+                ["#f43f5e","#8b5cf6","#06b6d4"].map(function(c,j){
+                  return React.createElement("div",{key:j,style:{width:5,height:5,borderRadius:"50%",background:c}});
+                })
+              )
+            ),
+            React.createElement("div", { className: "mc__body" },
+              React.createElement("div", { className: "mc__eyebrow mc__eyebrow--inv" }, "Mobile template"),
+              React.createElement("div", { className: "mc__num mc__num--inv", style:{fontSize:20} }, "App UI kit"),
+              React.createElement("div", { style:{display:"flex",gap:6,flexWrap:"wrap",marginTop:4} },
+                [["Nav","#7B5BFF"],["Cards","#3FB984"],["Forms","#E8B26B"],["Charts","#E2516E"]].map(function(t,j){
+                  return React.createElement("div",{key:j,style:{background:t[1]+"22",color:t[1],fontSize:9,fontWeight:700,padding:"3px 7px",borderRadius:4}},t[0]);
+                })
+              ),
+              React.createElement("div", { style:{marginTop:"auto",height:48,display:"flex",alignItems:"flex-end",gap:3} },
+                [60,80,45,90,70,55,85,40].map(function(h,j){
+                  return React.createElement("div",{key:j,style:{flex:1,height:h+"%",borderRadius:"2px 2px 0 0",background:"#7B5BFF",opacity:.4+j*.07}});
+                })
+              )
+            )
+          );
+        }},
+        // 7 — export formats
+        { dark: false, content: function() {
+          return React.createElement("div", { className: "mc" },
+            React.createElement("div", { className: "mc__chrome", style:{background:"#f4f4f6"} },
+              React.createElement("div", { className: "mc__dot", style:{background:"#ff5f57"} }),
+              React.createElement("div", { className: "mc__dot", style:{background:"#febc2e"} }),
+              React.createElement("div", { className: "mc__dot", style:{background:"#28c840"} })
+            ),
+            React.createElement("div", { className: "mc__body" },
+              React.createElement("div", { className: "mc__eyebrow" }, "Export formats"),
+              React.createElement("div", { className: "mc__num", style:{fontSize:20} }, "5 outputs"),
+              React.createElement("div", { className: "mc__list", style:{marginTop:4} },
+                [["CSS","Variables","#7B5BFF"],["Tailwind","Config","#06b6d4"],["JSON","Tokens","#f59e0b"],["SCSS","Maps","#ec4899"],["Figma","Styles","#a855f7"]].map(function(r,j){
+                  return React.createElement("div",{key:j,className:"mc__list-row"},
+                    React.createElement("div",{className:"mc__list-dot",style:{background:r[2]}}),
+                    React.createElement("div",{className:"mc__list-label"},r[1]),
+                    React.createElement("div",{className:"mc__list-val",style:{color:r[2],fontWeight:700}},r[0])
+                  );
+                })
+              )
+            )
+          );
+        }},
+      ];
+      var cfg = configs[i];
+      return React.createElement("div", { className: "arc-card", key: (arguments[1] !== undefined ? arguments[1] : i) }, cfg.content());
+    }
+
+    return React.createElement("section", { className: "hero" },
+      // Cloud layer
+      React.createElement("div", { className: "hero__clouds" },
+        React.createElement("div", { className: "cloud cloud-1" }),
+        React.createElement("div", { className: "cloud cloud-2" }),
+        React.createElement("div", { className: "cloud cloud-3" }),
+        React.createElement("div", { className: "cloud cloud-4" }),
+        React.createElement("div", { className: "cloud cloud-5" })
       ),
-      /*#__PURE__*/React.createElement("svg", { className: "hero__cross hero__cross--tr", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.5" },
-        /*#__PURE__*/React.createElement("path", { d: "M12 2v20M2 12h20" })
-      ),
-      /*#__PURE__*/React.createElement("svg", { className: "hero__cross hero__cross--bl", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.5" },
-        /*#__PURE__*/React.createElement("path", { d: "M12 2v20M2 12h20" })
-      ),
-      /*#__PURE__*/React.createElement("svg", { className: "hero__cross hero__cross--br", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.5" },
-        /*#__PURE__*/React.createElement("path", { d: "M12 2v20M2 12h20" })
-      ),
-      /*#__PURE__*/React.createElement("div", {
-        className: "wrap hero__inner"
-      }, /*#__PURE__*/React.createElement("div", null,
-        /*#__PURE__*/React.createElement("div", { className: "announce-pill" },
-          /*#__PURE__*/React.createElement("span", { className: "dot" }),
-          "New: UI templates for every product type"
+      // Text content
+      React.createElement("div", { className: "hero__inner" },
+        React.createElement("h1", { className: "hero__title" },
+          "Stop shipping",
+          React.createElement("br"),
+          React.createElement("span", { className: "hero__title-gradient" }, "generic AI design.")
         ),
-        /*#__PURE__*/React.createElement("h1", {
-          className: "hero__title"
-        }, "Design systems, templates & tokens ", /*#__PURE__*/React.createElement("em", null, "for\u00A0builders")),
-        /*#__PURE__*/React.createElement("p", {
-          className: "hero__sub"
-        }, "Paste a brand color and get export-ready ",
-          /*#__PURE__*/React.createElement("span", {
-            ref: twRef,
-            style: { color: "var(--brand)", fontWeight: 600 }
-          }, "design tokens"),
-          /*#__PURE__*/React.createElement("span", { className: "tw-cursor" }),
-          ". Or pick from ready-made systems and UI templates."
+        React.createElement("div", { className: "hero__rating", style: { marginTop: 24, marginBottom: 4 } },
+          React.createElement("span", { className: "hero__stars" }, "★★★★★"),
+          React.createElement("span", null, "Trusted by 5,000+ AI builders")
         ),
-        /*#__PURE__*/React.createElement("div", {
-          className: "hex-input"
-        }, /*#__PURE__*/React.createElement("label", {
-          className: "hex-input__swatch",
-          style: { background: hex, cursor: "pointer", position: "relative", overflow: "hidden" }
-        }, /*#__PURE__*/React.createElement("input", {
-          type: "color", value: hex,
-          onChange: e => { const c = e.target.value.toUpperCase(); setHex(c); setVal(c.replace("#","")); PP.applyBrand(c); },
-          style: { position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0, cursor: "pointer", border: "none", padding: 0 }
-        })), /*#__PURE__*/React.createElement("span", {
-          style: { color: "var(--ink-3)", fontFamily: "var(--f-mono)", fontSize: "15px", userSelect: "none" }
-        }, "#"), /*#__PURE__*/React.createElement("input", {
-          value: val,
-          onChange: e => { const v = e.target.value.replace(/[^0-9a-fA-F]/g, "").slice(0, 6).toUpperCase(); setVal(v); if (v.length === 6) commit(v); },
-          placeholder: "7B5BFF",
-          spellCheck: "false", maxLength: "6"
-        }), /*#__PURE__*/React.createElement("button", {
-          onClick: () => {
-            const raw = val.replace("#", "");
-            if (/^[0-9a-fA-F]{6}$/.test(raw)) {
-              commit(raw);
-              try { localStorage.setItem("pp-brand", "#" + raw); } catch(_) {}
-              if (window.htd) htd.track("cta_click", { location: "hero" });
-              window.location.href = "preview?brand=" + raw;
-            }
-          }
-        }, "Generate →")),
-        /*#__PURE__*/React.createElement("div", { className: "hex-preview-strip" },
-          /*#__PURE__*/React.createElement("div", {
-            className: "hex-preview-strip__color",
-            style: { background: hex }
-          }),
-          /*#__PURE__*/React.createElement("span", {
-            className: "hex-preview-strip__label"
-          }, hex.toUpperCase())
-        ),
-        /*#__PURE__*/React.createElement("div", { className: "hex-suggestions" },
-          /*#__PURE__*/React.createElement("span", { className: "label" }, "Try"),
-          ["#7B5BFF", "#E8B26B", "#3FB984", "#E2516E", "#41A6E0", "#C9C9C9"].map(c =>
-            /*#__PURE__*/React.createElement("button", {
-              key: c, style: { background: c },
-              onClick: () => { setVal(c.replace("#", "").toUpperCase()); commit(c); }, title: c
-            })
-          )
-        ),
-        /*#__PURE__*/React.createElement("div", { className: "hero__ctas" },
-          /*#__PURE__*/React.createElement("button", {
-            className: "btn btn--primary hero-cta-mobile",
-            onClick: () => {
-              try { localStorage.setItem("pp-brand", "#" + hex); } catch(_) {}
-              if (window.htd) htd.track("cta_click", { location: "hero_mobile" });
-              window.location.href = "preview?brand=" + hex;
-            }
-          }, "Generate now →")
-        ),
-        /*#__PURE__*/React.createElement("div", { className: "hero__meta" },
-          /*#__PURE__*/React.createElement("span", { className: "check" },
-            /*#__PURE__*/React.createElement(Icon.check, { style: { color: "var(--brand)" } }), " Free preview, no signup"
+        React.createElement("div", { className: "hero__ctas" },
+          React.createElement("a", { href: "#templates", className: "hero__cta-primary" },
+            "Browse templates",
+            React.createElement("svg", { width:14, height:14, viewBox:"0 0 24 24", fill:"none", stroke:"currentColor", strokeWidth:"2.5", strokeLinecap:"round" },
+              React.createElement("path", { d:"M5 12h14M12 5l7 7-7 7" })
+            )
           ),
-          /*#__PURE__*/React.createElement("span", { className: "sep" }),
-          /*#__PURE__*/React.createElement("span", null, "WCAG AA \xB7 All export formats included")
+          React.createElement("a", { href: "#pick", className: "hero__cta-ghost" }, "Generate from color")
         )
-      ), /*#__PURE__*/React.createElement(HeroStage, { hex: hex })));
+      ),
+      // Arc carousel — dynamic RAF-driven arc
+      React.createElement("div", { className: "hero__arc-wrap", ref: arcWrapRef },
+        React.createElement("div", { className: "arc-rotor" },
+          [0,1,2,3,4,5,6,0,1,2,3,4,5,6,0,1,2,3].map(function(i, idx){ return mkCard(i, idx); })
+        )
+      )
+    );
   }
+
+
   function HeroStage({
     hex
   }) {
@@ -6497,23 +7350,23 @@ var {
   function FAQ() {
     const [open, setOpen] = useState(0);
     const items = [{
-      q: "What exactly does hextodesign generate?",
-      a: "From a single brand hex code, it builds a complete design system: an 11-step OKLCH color palette, semantic color tokens (success, warning, error, info), a type scale, spacing grid, 7 elevation levels, and 27 component sections — all export-ready in CSS, Tailwind, SCSS, and JSON."
+      q: "Is hextodesign just a design system generator?",
+      a: "No. The color-to-design-system generator is one tool on the platform. The main product is a library of 150+ human-made templates — SaaS dashboards, landing pages, websites, mobile apps, and complete design systems. The generator is a bonus for teams that already have a brand color and need tokens fast."
     }, {
-      q: "Do I need design experience to use it?",
-      a: "No. Paste your hex, choose a font and button style, and hit Generate. Color theory, contrast ratios, spacing rhythm, and typography hierarchy are handled automatically. The output is production-ready."
+      q: "Who is hextodesign for?",
+      a: "Developers and indie builders using AI coding tools like Cursor, Bolt, or v0. When AI writes your code, the design quality depends entirely on what you give it to work from. hextodesign gives it a real, human-designed foundation — not a blank page or a generic component kit."
     }, {
-      q: "What export formats are included?",
-      a: "CSS custom properties, Tailwind config (theme.extend), SCSS variables and mixins, JSON tokens in W3C DTCG format, and a ready-made AI prompt pre-loaded with all your tokens for use in Claude, Cursor, or Codex."
+      q: "What makes these templates 'human-made'?",
+      a: "Every template in the library is designed from scratch by a human designer with real product experience. We don't use AI to generate layouts, don't remix existing templates, and don't ship anything that looks like it came from a prompt. The output is intentional, opinionated, and built to ship."
     }, {
-      q: "Can I use the output with any stack?",
-      a: "Yes. The CSS variables drop into any project with a <link> or <style> tag. The Tailwind config works with v3 and v4. The JSON tokens are compatible with Style Dictionary, Tokens Studio, and most design tooling."
+      q: "How do I use a template with an AI coding tool?",
+      a: "Drop the template's HTML or Figma file into your Cursor, Bolt, or v0 session as context. The templates are structured with clean components, semantic naming, and documented tokens — which means your AI tool can read, extend, and build on them without fighting the layout. Most teams are up and building in under 15 minutes."
     }, {
-      q: "How is this different from just picking colors manually?",
-      a: "hextodesign generates a perceptually uniform palette in OKLCH — not just lighter/darker hex values. Every shade maintains consistent lightness and chroma steps, which means your 100 looks as light relative to your 900 as it should, across any hue."
+      q: "What comes with each template?",
+      a: "HTML/CSS source, a React version, Figma source file, and a design system baked in — color tokens, type scale, spacing, and components. Apply your brand color and the whole system updates. No token drift, no manual style overrides, no detective work figuring out what variable does what."
     }, {
       q: "Is it free?",
-      a: "Yes, fully free right now. No signup, no payment, no limits. Generate and download as many systems as you need."
+      a: "Many templates are free — no signup required. Pro unlocks the full library including SaaS dashboards, mobile UI kits, and premium design systems. The design system generator is completely free with no limits."
     }];
     return /*#__PURE__*/React.createElement("section", {
       className: "section"
@@ -6535,7 +7388,7 @@ var {
         margin: "14px auto 0",
         maxWidth: 720
       }
-    }, "Things designers ", /*#__PURE__*/React.createElement("em", null, "quietly wonder."))), /*#__PURE__*/React.createElement("div", {
+    }, "Things AI builders ", /*#__PURE__*/React.createElement("em", null, "actually ask."))), /*#__PURE__*/React.createElement("div", {
       className: "faq",
       "data-reveal": true
     }, items.map((it, i) => /*#__PURE__*/React.createElement("div", {
@@ -6575,19 +7428,19 @@ var {
       className: "eyebrow"
     }, /*#__PURE__*/React.createElement("span", {
       className: "dot"
-    }), " Your brand color is waiting"), /*#__PURE__*/React.createElement("h2", {
+    }), " Start building"), /*#__PURE__*/React.createElement("h2", {
       className: "section-title",
       style: {
         margin: "16px auto 16px",
         maxWidth: 800
       }
-    }, "The next time you need a design system, ", /*#__PURE__*/React.createElement("em", null, "just paste a color.")), /*#__PURE__*/React.createElement("p", {
+    }, "Your next product deserves better than ", /*#__PURE__*/React.createElement("em", null, "generic AI design.")), /*#__PURE__*/React.createElement("p", {
       className: "section-sub",
       style: {
         margin: "0 auto",
         textAlign: "center"
       }
-    }, "100% free for early users. No signup, no payment, no nonsense."), /*#__PURE__*/React.createElement("div", {
+    }, "Browse 150+ human-made templates. Free to start. No signup required."), /*#__PURE__*/React.createElement("div", {
       style: {
         display: "flex",
         gap: 12,
@@ -6597,13 +7450,13 @@ var {
       }
     }, /*#__PURE__*/React.createElement("a", {
       className: "btn btn--primary",
-      href: "#playground"
-    }, "Try the Playground ", /*#__PURE__*/React.createElement(Icon.arrow, {
+      href: "#templates"
+    }, "Browse templates ", /*#__PURE__*/React.createElement(Icon.arrow, {
       className: "arr"
     })), /*#__PURE__*/React.createElement("a", {
       className: "btn btn--ghost",
-      href: "#pricing"
-    }, "See pricing")))));
+      href: "#pick"
+    }, "Generate from color")))));
   }
   function Footer() {
     return /*#__PURE__*/React.createElement("footer", {
@@ -6616,7 +7469,7 @@ var {
       style: { fontFamily: '"Finlandica Headline", sans-serif', fontSize: 28, fontWeight: 500, letterSpacing: "-0.01em", color: "var(--ink)" }
     }, /*#__PURE__*/React.createElement("span", { style: { color: "var(--brand)" } }, "#"), "hex", /*#__PURE__*/React.createElement("span", { style: { color: "var(--brand)" } }, "to"), "design"), /*#__PURE__*/React.createElement("p", {
       style: { color: "var(--ink-3)", fontSize: 14, lineHeight: 1.55, maxWidth: 300 }
-    }, "Paste a brand color, get a production-ready design system. That simple."), /*#__PURE__*/React.createElement("div", {
+    }, "Human-made templates for AI-built products. Ship something that actually looks good."), /*#__PURE__*/React.createElement("div", {
       style: { display: "flex", gap: 8 }
     }, [/*#__PURE__*/React.createElement(Icon.twitter, null), /*#__PURE__*/React.createElement(Icon.github, null)].map((I, i) => /*#__PURE__*/React.createElement("a", {
       key: i, href: "#",
@@ -7058,8 +7911,8 @@ var {
               className: "nav__pill",
               style: { marginBottom: 10, display: "inline-flex" }
             }, "Templates"),
-            React.createElement("h2", { className: "section-title" }, "Built for every ", React.createElement("em", null, "product type")),
-            React.createElement("p", { className: "section-sub" }, "Component sets tuned for specific products — just add your brand color.")
+            React.createElement("h2", { className: "section-title" }, "What ", React.createElement("em", null, "human-made"), " looks like"),
+            React.createElement("p", { className: "section-sub" }, "A sample from the library — each template designed from scratch, not generated.")
           ),
           React.createElement("a", { className: "btn btn--ghost btn--small", href: "#" },
             "Browse all ", React.createElement(PP.Icon.arrow, { className: "arr" })
@@ -7126,9 +7979,425 @@ var {
     );
   }
 
+  function BrandStrip() {
+    var items = ["Human-made","Not AI-generated","SaaS Dashboards","Landing Pages","Mobile Apps","Website Templates","Design Systems","Figma Included","AI-ready Code","150+ Templates","Human-made","Not AI-generated","SaaS Dashboards","Landing Pages","Mobile Apps","Website Templates","Design Systems","Figma Included","AI-ready Code","150+ Templates"];
+    return React.createElement("div", { className: "strip" },
+      React.createElement("div", { className: "strip__track" },
+        items.map(function(label, i) {
+          return React.createElement("span", { key: i, className: "strip__item" },
+            React.createElement("span", { className: "strip__dot" }),
+            label
+          );
+        })
+      )
+    );
+  }
+
+  // ============================================================
+  // CATEGORIES SECTION
+  // ============================================================
+  function CategoriesSection() {
+    function ArrowIcon() {
+      return React.createElement("svg", { width:12, height:12, viewBox:"0 0 24 24", fill:"none", stroke:"currentColor", strokeWidth:"2.5", strokeLinecap:"round" },
+        React.createElement("path", { d:"M5 12h14M12 5l7 7-7 7" })
+      );
+    }
+    var cats = [
+      {
+        mod: "saas",
+        count: "32 templates",
+        name: "SaaS Dashboards",
+        desc: "Analytics, admin panels, CRMs, and billing UIs. Built for the complexity real SaaS products ship with.",
+        icon: React.createElement("svg", { width:20, height:20, viewBox:"0 0 24 24", fill:"none", stroke:"currentColor", strokeWidth:"1.8", strokeLinecap:"round" },
+          React.createElement("rect", { x:3, y:3, width:7, height:7, rx:1 }),
+          React.createElement("rect", { x:14, y:3, width:7, height:5, rx:1 }),
+          React.createElement("rect", { x:14, y:12, width:7, height:9, rx:1 }),
+          React.createElement("rect", { x:3, y:14, width:7, height:7, rx:1 })
+        )
+      },
+      {
+        mod: "lp",
+        count: "28 templates",
+        name: "Landing Pages",
+        desc: "Conversion-focused layouts for SaaS, apps, and products. Hero, features, pricing, social proof — all done.",
+        icon: React.createElement("svg", { width:20, height:20, viewBox:"0 0 24 24", fill:"none", stroke:"currentColor", strokeWidth:"1.8", strokeLinecap:"round" },
+          React.createElement("path", { d:"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" }),
+          React.createElement("polyline", { points:"9 22 9 12 15 12 15 22" })
+        )
+      },
+      {
+        mod: "web",
+        count: "24 templates",
+        name: "Website Templates",
+        desc: "Agency sites, portfolio, documentation, blogs, and marketing pages. Full-site designs, not just components.",
+        icon: React.createElement("svg", { width:20, height:20, viewBox:"0 0 24 24", fill:"none", stroke:"currentColor", strokeWidth:"1.8", strokeLinecap:"round" },
+          React.createElement("circle", { cx:12, cy:12, r:10 }),
+          React.createElement("path", { d:"M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10A15.3 15.3 0 0 1 8 12a15.3 15.3 0 0 1 4-10z" })
+        )
+      },
+      {
+        mod: "mob",
+        count: "30 templates",
+        name: "Mobile Apps",
+        desc: "iOS and Android UI patterns. Onboarding, home, navigation, settings — tuned for thumb zones and real use.",
+        icon: React.createElement("svg", { width:20, height:20, viewBox:"0 0 24 24", fill:"none", stroke:"currentColor", strokeWidth:"1.8", strokeLinecap:"round" },
+          React.createElement("rect", { x:5, y:2, width:14, height:20, rx:3 }),
+          React.createElement("circle", { cx:12, cy:17, r:1.2, fill:"currentColor" })
+        )
+      },
+      {
+        mod: "ds",
+        count: "18 systems",
+        name: "Design Systems",
+        desc: "Complete, opinionated systems with tokens, type scale, spacing, and component libraries. Ready to extend.",
+        icon: React.createElement("svg", { width:20, height:20, viewBox:"0 0 24 24", fill:"none", stroke:"currentColor", strokeWidth:"1.8", strokeLinecap:"round" },
+          React.createElement("path", { d:"M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" })
+        )
+      }
+    ];
+
+    return React.createElement("section", { id: "templates", className: "cats" },
+      React.createElement("div", { className: "cats__wrap" },
+        React.createElement("div", { className: "cats__header" },
+          React.createElement("div", { className: "cats__eyebrow" }, "What's in the library"),
+          React.createElement("h2", { className: "cats__h2" }, "Every type of product you're building with AI."),
+          React.createElement("p", { className: "cats__sub" },
+            "Not a one-size-fits-all kit. Each category is designed for the specific product type, audience, and use case."
+          )
+        ),
+        React.createElement("div", { className: "cats__grid" },
+          cats.map(function(c, i) {
+            if (c.mod === "ds") {
+              // Design systems: horizontal banner row
+              return React.createElement("div", { key: i, className: "cat-card cat-card--" + c.mod },
+                React.createElement("div", { className: "cat-card__icon" }, c.icon),
+                React.createElement("div", { className: "cat-card__body" },
+                  React.createElement("div", { className: "cat-card__count" }, c.count),
+                  React.createElement("div", { className: "cat-card__name" }, c.name),
+                  React.createElement("div", { className: "cat-card__desc" }, c.desc)
+                ),
+                React.createElement("a", { href: "#", className: "cat-card__link" },
+                  "Browse", " →"
+                )
+              );
+            }
+            return React.createElement("div", { key: i, className: "cat-card cat-card--" + c.mod },
+              React.createElement("div", { className: "cat-card__icon" }, c.icon),
+              React.createElement("div", { className: "cat-card__count" }, c.count),
+              React.createElement("div", { className: "cat-card__name" }, c.name),
+              React.createElement("div", { className: "cat-card__desc" }, c.desc),
+              React.createElement("a", { href: "#", className: "cat-card__link" },
+                "Browse", " →"
+              )
+            );
+          })
+        )
+      )
+    );
+  }
+
+  // ============================================================
+  // DIFFERENTIATOR SECTION
+  // ============================================================
+  function DifferentiatorSection() {
+    return React.createElement("section", { className: "diff" },
+      React.createElement("div", { className: "diff__wrap" },
+        React.createElement("div", { className: "diff__header" },
+          React.createElement("div", { className: "diff__eye" }, "Why hextodesign"),
+          React.createElement("h2", { className: "diff__h2" },
+            "AI builds it. Make it look like a",
+            React.createElement("br"),
+            React.createElement("em", null, "human"), " designed it."
+          )
+        ),
+        React.createElement("div", { className: "diff__grid" },
+
+          // ── Blue tall card: big stat + human-made story
+          React.createElement("div", { className: "diff__feat diff__feat--blue" },
+            React.createElement("div", null,
+              React.createElement("div", { className: "diff__feat-label" }, "Templates in the library"),
+              React.createElement("div", { className: "diff__big-num" }, "150+"),
+              React.createElement("div", { className: "diff__feat-body" },
+                "Every template built from scratch by a human designer with real product experience. The kind of craft that takes taste and intention — not a prompt."
+              )
+            ),
+            React.createElement("div", { className: "diff__pill-row" },
+              React.createElement("span", { className: "diff__pill" }, "SaaS Dashboards"),
+              React.createElement("span", { className: "diff__pill" }, "Landing Pages"),
+              React.createElement("span", { className: "diff__pill" }, "Mobile Apps"),
+              React.createElement("span", { className: "diff__pill" }, "Design Systems")
+            )
+          ),
+
+          // ── Light center card: quality commitment
+          React.createElement("div", { className: "diff__feat diff__feat--light" },
+            React.createElement("div", { className: "diff__feat-label" }, "Commitment to quality"),
+            React.createElement("div", { className: "diff__big-num" }, "100%"),
+            React.createElement("div", { className: "diff__feat-body" },
+              "Human-made. Not a single template generated by AI. Each one reviewed, refined, and shipped with intent — so the design actually communicates something."
+            )
+          ),
+
+          // ── Lime top-right card: speed
+          React.createElement("div", { className: "diff__feat diff__feat--lime" },
+            React.createElement("div", { className: "diff__feat-label" }, "Drop-in time"),
+            React.createElement("div", { className: "diff__big-num" }, "5 min"),
+            React.createElement("div", { className: "diff__feat-body" },
+              "Into Cursor, Bolt, or v0. Structured so your AI tool reads and extends it without fighting the layout."
+            )
+          ),
+
+          // ── Dark bottom-wide card: social proof
+          React.createElement("div", { className: "diff__feat diff__feat--dark" },
+            React.createElement("div", { className: "diff__big-num" }, "5,000+"),
+            React.createElement("div", null,
+              React.createElement("div", { className: "diff__feat-label" }, "AI builders trust hextodesign"),
+              React.createElement("div", { className: "diff__feat-body" },
+                "Developers building with AI tools who got tired of generic output — and found a library that actually looks like a human designed it."
+              )
+            )
+          )
+        )
+      )
+    );
+  }
+
+  // ============================================================
+  // PRODUCT USE SECTION  —  color picker + use-case cards
+  // ============================================================
+  function ProductSection() {
+    var [hex, setHex] = React.useState("7B5BFF");
+    var SUGS = ["7B5BFF","E8B26B","3FB984","E2516E","41A6E0","C084FC"];
+
+    function applyHex(v) {
+      var h = v.replace('#','');
+      if (!/^[0-9a-fA-F]{6}$/.test(h)) return;
+      setHex(h);
+      PP.applyBrand('#' + h);
+    }
+
+    function handleGen(e) {
+      e.preventDefault();
+      applyHex(hex);
+      var pg = document.getElementById("playground");
+      if (pg) pg.scrollIntoView({ behavior: "smooth" });
+    }
+
+    return React.createElement("section", { id: "pick", className: "psec" },
+      React.createElement("div", { className: "psec__wrap" },
+
+        // Header
+        React.createElement("div", { className: "psec__header" },
+          React.createElement("div", { className: "psec__eyebrow" }, "Design system generator"),
+          React.createElement("h2", { className: "psec__h2" }, "Also: generate a design system from your brand color."),
+          React.createElement("p", { className: "psec__sub" },
+            "Already have a brand color? Paste it here and get production-ready tokens, type scale, and color ramps in CSS, Tailwind, SCSS, and JSON — in 30 seconds."
+          )
+        ),
+
+        // 2-column grid
+        React.createElement("div", { className: "psec__grid" },
+
+          // LEFT — color picker panel
+          React.createElement("div", { className: "psec__picker-panel" },
+            React.createElement("div", { className: "psec__picker-label" }, "Color input"),
+            React.createElement("h3", { className: "psec__picker-h3" }, "Drop a hex. Get every token your product needs."),
+            React.createElement("p", { className: "psec__picker-p" },
+              "hextodesign derives your full color system — primary, surface, text, borders, semantic states — from one input. Mathematically consistent, WCAG-compliant, and export-ready in four formats."
+            ),
+            React.createElement("form", { onSubmit: handleGen },
+              React.createElement("div", { className: "psec__picker-row" },
+                React.createElement("div", {
+                  className: "psec__swatch",
+                  style: { background: "#" + hex },
+                  onClick: function(){ document.getElementById("psec-color-picker").click(); }
+                }),
+                React.createElement("input", {
+                  type: "color",
+                  id: "psec-color-picker",
+                  style: { position:"absolute", opacity:0, pointerEvents:"none", width:0, height:0 },
+                  value: "#" + hex,
+                  onChange: function(e){ applyHex(e.target.value); }
+                }),
+                React.createElement("input", {
+                  className: "psec__hex-input",
+                  value: hex,
+                  maxLength: 6,
+                  placeholder: "7B5BFF",
+                  onChange: function(e){ setHex(e.target.value.replace('#','').toUpperCase()); },
+                  onBlur: function(e){ applyHex(e.target.value); }
+                }),
+                React.createElement("button", { type: "submit", className: "psec__gen-btn" }, "Generate →")
+              )
+            ),
+            React.createElement("div", { className: "psec__swatches" },
+              SUGS.map(function(c, i) {
+                return React.createElement("button", {
+                  key: i,
+                  type: "button",
+                  className: "psec__sug",
+                  style: { background: "#" + c },
+                  onClick: function(){ applyHex(c); },
+                  title: "#" + c
+                });
+              })
+            )
+          ),
+
+          // RIGHT — use-case cards
+          React.createElement("div", { className: "psec__cards" },
+
+            // Card 1 — Mobile Apps
+            React.createElement("div", { className: "psec__card psec__card--mobile" },
+              React.createElement("div", { className: "psec__card-icon" },
+                React.createElement("svg", { width:20, height:20, viewBox:"0 0 24 24", fill:"none", stroke:"currentColor", strokeWidth:"1.8", strokeLinecap:"round" },
+                  React.createElement("rect", { x:5, y:2, width:14, height:20, rx:3 }),
+                  React.createElement("line", { x1:12, y1:18, x2:12, y2:18, strokeWidth:2.5 })
+                )
+              ),
+              React.createElement("div", { className: "psec__card-title" }, "Mobile Apps"),
+              React.createElement("div", { className: "psec__card-desc" },
+                "4px-grid spacing. WCAG-safe contrast across light and dark. Token output for iOS, Android, and React Native — your design system ships with the app, not after it."
+              ),
+              React.createElement("div", { className: "psec__card-tags" },
+                ["iOS","Android","React Native","Flutter"].map(function(t, i) {
+                  return React.createElement("span", { key: i, className: "psec__tag" }, t);
+                })
+              )
+            ),
+
+            // Card 2 — Websites & Landing Pages
+            React.createElement("div", { className: "psec__card psec__card--web" },
+              React.createElement("div", { className: "psec__card-icon" },
+                React.createElement("svg", { width:20, height:20, viewBox:"0 0 24 24", fill:"none", stroke:"currentColor", strokeWidth:"1.8", strokeLinecap:"round" },
+                  React.createElement("rect", { x:2, y:3, width:20, height:14, rx:2 }),
+                  React.createElement("line", { x1:8, y1:21, x2:16, y2:21 }),
+                  React.createElement("line", { x1:12, y1:17, x2:12, y2:21 })
+                )
+              ),
+              React.createElement("div", { className: "psec__card-title" }, "Websites & Landing Pages"),
+              React.createElement("div", { className: "psec__card-desc" },
+                "CSS custom properties, Tailwind config, and responsive type scale — wired from a single source of truth. No handoff debt. No token drift between designer and developer."
+              ),
+              React.createElement("div", { className: "psec__card-tags" },
+                ["CSS Variables","Tailwind","SCSS","Responsive"].map(function(t, i) {
+                  return React.createElement("span", { key: i, className: "psec__tag" }, t);
+                })
+              )
+            ),
+
+            // Card 3 — Ready-made Design Systems
+            React.createElement("div", { className: "psec__card psec__card--ds" },
+              React.createElement("div", { className: "psec__card-icon" },
+                React.createElement("svg", { width:20, height:20, viewBox:"0 0 24 24", fill:"none", stroke:"currentColor", strokeWidth:"1.8", strokeLinecap:"round" },
+                  React.createElement("circle", { cx:12, cy:12, r:3 }),
+                  React.createElement("circle", { cx:4, cy:6, r:2 }),
+                  React.createElement("circle", { cx:20, cy:6, r:2 }),
+                  React.createElement("circle", { cx:4, cy:18, r:2 }),
+                  React.createElement("circle", { cx:20, cy:18, r:2 }),
+                  React.createElement("line", { x1:6, y1:6.5, x2:9.5, y2:11 }),
+                  React.createElement("line", { x1:18, y1:6.5, x2:14.5, y2:11 }),
+                  React.createElement("line", { x1:6, y1:17.5, x2:9.5, y2:13 }),
+                  React.createElement("line", { x1:18, y1:17.5, x2:14.5, y2:13 })
+                )
+              ),
+              React.createElement("div", { className: "psec__card-title" }, "Ready-made Design Systems"),
+              React.createElement("div", { className: "psec__card-desc" },
+                "Not a starter kit. A complete, opinionated system: semantic tokens, component styles, Figma library, and documentation — consistent from day one, maintainable from day two."
+              ),
+              React.createElement("div", { className: "psec__card-tags" },
+                ["Figma","Tokens JSON","Components","Docs"].map(function(t, i) {
+                  return React.createElement("span", { key: i, className: "psec__tag" }, t);
+                })
+              )
+            )
+          )
+        )
+      )
+    );
+  }
+
+  function BentoV2() {
+    return React.createElement("section", { className: "bento2" },
+      React.createElement("div", { className: "bento2__wrap" },
+        React.createElement("div", { className: "bento2__eyebrow" }, "By the numbers"),
+        React.createElement("h2", { className: "bento2__title" },
+          "Built for the way real products ship."
+        ),
+        React.createElement("div", { className: "bento2__grid" },
+
+          // A — left tall card (dark blue)
+          React.createElement("div", { className: "b2card b2card--a" },
+            React.createElement("div", { className: "b2card__logo" },
+              React.createElement("span", { className: "b2card__logo-dot" }),
+              "#hextodesign"
+            ),
+            React.createElement("div", { className: "b2card__num b2card__num--light" }, "5K+"),
+            React.createElement("div", { className: "b2card__body b2card__body--light" },
+              "Developers and builders actively shipping AI-built products with hextodesign templates."
+            ),
+            React.createElement("div", { className: "b2card__pill-row" },
+              ["Indie builders","SaaS founders","Agencies","AI developers"].map(function(p, i) {
+                return React.createElement("span", { key: i, className: "b2card__pill b2card__pill--outline-light" }, p);
+              })
+            ),
+            // Mini sparkline
+            React.createElement("svg", { width:"100%", height:60, viewBox:"0 0 200 60", preserveAspectRatio:"none", style:{marginTop:8} },
+              React.createElement("defs", null,
+                React.createElement("linearGradient", { id:"bg-sg", x1:"0", y1:"0", x2:"0", y2:"1" },
+                  React.createElement("stop", { offset:"0%", stopColor:"#7B5BFF", stopOpacity:.6 }),
+                  React.createElement("stop", { offset:"100%", stopColor:"#7B5BFF", stopOpacity:0 })
+                )
+              ),
+              React.createElement("path", { d:"M0 55 C20 52 40 44 60 36 S100 28 130 16 160 8 200 4", stroke:"#7B5BFF", strokeWidth:2, fill:"none" }),
+              React.createElement("path", { d:"M0 55 C20 52 40 44 60 36 S100 28 130 16 160 8 200 4 V60 H0 Z", fill:"url(#bg-sg)" })
+            )
+          ),
+
+          // B — top center (light)
+          React.createElement("div", { className: "b2card b2card--b" },
+            React.createElement("div", { className: "b2card__eyebrow b2card__eyebrow--dark" }, "Templates in library"),
+            React.createElement("div", { className: "b2card__num", style:{color:"var(--ink)",fontSize:"clamp(36px,4vw,52px)"} }, "150+"),
+            React.createElement("div", { className: "b2card__body b2card__body--dark" },
+              "Human-made. Zero AI-generated designs. Every template is reviewed and shipped with intent."
+            )
+          ),
+
+          // C — top right (dark green)
+          React.createElement("div", { className: "b2card b2card--c" },
+            React.createElement("div", { className: "b2card__eyebrow b2card__eyebrow--light" }, "Product categories"),
+            React.createElement("div", { className: "b2card__num b2card__num--green" }, "5"),
+            React.createElement("div", { className: "b2card__body b2card__body--light" },
+              "SaaS dashboards, landing pages, websites, mobile apps, and design systems — not all dumped in one bucket."
+            )
+          ),
+
+          // D — bottom center (subtle)
+          React.createElement("div", { className: "b2card b2card--d" },
+            React.createElement("div", { className: "b2card__eyebrow b2card__eyebrow--dark" }, "AI-compatible"),
+            React.createElement("div", { className: "b2card__num", style:{color:"var(--brand)"} }, "100%"),
+            React.createElement("div", { className: "b2card__body b2card__body--dark" },
+              "Every template is structured so Cursor, Bolt, and v0 can read, extend, and build on it without fighting the layout."
+            )
+          ),
+
+          // E — bottom right (black)
+          React.createElement("div", { className: "b2card b2card--e" },
+            React.createElement("div", { className: "b2card__eyebrow b2card__eyebrow--light" }, "Free to start"),
+            React.createElement("div", { className: "b2card__num b2card__num--light" }, "Free"),
+            React.createElement("div", { className: "b2card__body b2card__body--light" },
+              "Browse, preview, and use free templates with no signup. Pro templates unlock the full library."
+            )
+          )
+        )
+      )
+    );
+  }
+
+
   function App() {
     PP.useReveal();
-    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Nav, null), /*#__PURE__*/React.createElement(Hero, null), /*#__PURE__*/React.createElement(PlatformPillars, null), /*#__PURE__*/React.createElement(TemplateGallery, null), /*#__PURE__*/React.createElement(SystemsGallery, null), /*#__PURE__*/React.createElement(CodePreview, null), /*#__PURE__*/React.createElement(Playground, null), /*#__PURE__*/React.createElement(Bento, null), /*#__PURE__*/React.createElement(Pricing, null), /*#__PURE__*/React.createElement(FAQ, null), /*#__PURE__*/React.createElement(CTA, null), /*#__PURE__*/React.createElement(Footer, null), /*#__PURE__*/React.createElement(PPTweaks, null));
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Nav, null), /*#__PURE__*/React.createElement(Hero, null), /*#__PURE__*/React.createElement(BrandStrip, null), /*#__PURE__*/React.createElement(CategoriesSection, null), /*#__PURE__*/React.createElement(DifferentiatorSection, null), /*#__PURE__*/React.createElement(ProductSection, null), /*#__PURE__*/React.createElement(BentoV2, null), /*#__PURE__*/React.createElement(Playground, null), /*#__PURE__*/React.createElement(Pricing, null), /*#__PURE__*/React.createElement(FAQ, null), /*#__PURE__*/React.createElement(CTA, null), /*#__PURE__*/React.createElement(Footer, null), /*#__PURE__*/React.createElement(PPTweaks, null));
   }
   ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
 
