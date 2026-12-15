@@ -2290,6 +2290,375 @@ body.grain::before {
 /* Template gallery — section improvements */
 .tpl__art { aspect-ratio: 16/10; }
 
+
+  /* ── REDESIGN v2: Aeline-style corporate ───────────────────── */
+
+  /* Reset hero to full-width centered */
+  .hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 24px 0;
+    overflow: hidden;
+    text-align: center;
+  }
+  .hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    max-width: 760px;
+    width: 100%;
+  }
+  .hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 14px 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+    background: var(--bg-2);
+    margin-bottom: 28px;
+  }
+  .hero__badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pos);
+    box-shadow: 0 0 8px var(--pos);
+    flex-shrink: 0;
+  }
+  .hero__title {
+    font-family: var(--f-sans);
+    font-size: clamp(42px, 6.5vw, 86px);
+    font-weight: 700;
+    line-height: 1.07;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+    margin: 0 0 20px;
+    text-wrap: balance;
+  }
+  .hero__title em {
+    font-style: normal;
+    color: var(--brand);
+  }
+  .hero__sub {
+    font-size: clamp(15px, 1.6vw, 18px);
+    color: var(--ink-3);
+    line-height: 1.6;
+    max-width: 520px;
+    margin: 0 auto 36px;
+  }
+  .hero__cta-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 0;
+  }
+  .hero__cta-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 52px;
+    padding: 0 28px;
+    background: var(--brand);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: opacity .15s;
+    text-decoration: none;
+  }
+  .hero__cta-primary:hover { opacity: .88; }
+  .hero__cta-primary svg { flex-shrink: 0; }
+  .hero__cta-ghost {
+    display: inline-flex;
+    align-items: center;
+    height: 52px;
+    padding: 0 28px;
+    border: 1px solid var(--line-bright);
+    color: var(--ink-2);
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: border-color .15s, color .15s;
+  }
+  .hero__cta-ghost:hover { border-color: var(--ink-3); color: var(--ink); }
+
+  /* Floating cards fan */
+  .hero__cards {
+    width: 100%;
+    max-width: 1100px;
+    margin: 56px auto 0;
+    height: 320px;
+    position: relative;
+    perspective: 1200px;
+    flex-shrink: 0;
+  }
+  .hcard {
+    position: absolute;
+    width: 220px;
+    height: 280px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--bg-2);
+    top: 0;
+    box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    transition: transform .4s ease;
+  }
+  .hcard img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+  }
+  /* 5 cards, fan spread */
+  .hcard:nth-child(1) { left: 50%; transform: translateX(-540px) rotateY(18deg) rotateZ(-1.5deg) scale(.88); z-index: 1; }
+  .hcard:nth-child(2) { left: 50%; transform: translateX(-330px) rotateY(10deg) rotateZ(-.8deg) scale(.93); z-index: 2; }
+  .hcard:nth-child(3) { left: 50%; transform: translateX(-110px) rotateY(0deg) rotateZ(0deg) scale(1); z-index: 5; box-shadow: 0 32px 80px rgba(0,0,0,.55); }
+  .hcard:nth-child(4) { left: 50%; transform: translateX(110px) rotateY(-10deg) rotateZ(.8deg) scale(.93); z-index: 2; }
+  .hcard:nth-child(5) { left: 50%; transform: translateX(320px) rotateY(-18deg) rotateZ(1.5deg) scale(.88); z-index: 1; }
+  .hcard:nth-child(1):hover, .hcard:nth-child(5):hover { transform: translateX(-540px) rotateY(18deg) rotateZ(-1.5deg) scale(.93); }
+  .hcard:nth-child(2):hover { transform: translateX(-330px) rotateY(10deg) rotateZ(-.8deg) scale(.98); }
+  .hcard:nth-child(4):hover { transform: translateX(110px) rotateY(-10deg) rotateZ(.8deg) scale(.98); }
+  .hcard:nth-child(5):hover { transform: translateX(320px) rotateY(-18deg) rotateZ(1.5deg) scale(.93); }
+  .hcard:nth-child(3):hover { transform: translateX(-110px) scale(1.04); }
+
+  /* Fade gradient at bottom of hero cards area */
+  .hero__fade {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(to bottom, transparent, var(--bg));
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  /* Strip / brand bar */
+  .strip {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 20px 0;
+    overflow: hidden;
+    background: var(--bg-1);
+  }
+  .strip__track {
+    display: flex;
+    gap: 48px;
+    align-items: center;
+    animation: strip-scroll 20s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+  .strip__track:hover { animation-play-state: paused; }
+  @keyframes strip-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .strip__item {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-4);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .strip__dot { width: 4px; height: 4px; border-radius: 50%; background: var(--line-bright); }
+
+  /* Template carousel section */
+  .tpl-row {
+    padding: 80px 0;
+  }
+  .tpl-row__head {
+    padding: 0 48px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+  .tpl-row__title {
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .tpl-row__link {
+    font-size: 14px;
+    color: var(--brand);
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .tpl-row__link:hover { text-decoration: underline; }
+  .tpl-row__scroll {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 8px 48px 24px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tpl-row__scroll::-webkit-scrollbar { display: none; }
+  .tpl-card {
+    flex-shrink: 0;
+    width: 300px;
+    scroll-snap-align: start;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--bg-1);
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .tpl-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px rgba(0,0,0,.35);
+  }
+  .tpl-card__img {
+    aspect-ratio: 16/10;
+    overflow: hidden;
+    background: var(--bg-3);
+  }
+  .tpl-card__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+  }
+  .tpl-card__body {
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tpl-card__name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .tpl-card__tag {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--ink-4);
+    background: var(--bg-3);
+    border: 1px solid var(--line);
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  /* Pillars → 3-col feature cards */
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .feat-card {
+    background: var(--bg-1);
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: background .15s;
+  }
+  .feat-card:hover { background: var(--bg-2); }
+  .feat-card__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .feat-card__label {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--ink-4);
+  }
+  .feat-card__title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .feat-card__desc {
+    font-size: 14px;
+    color: var(--ink-3);
+    line-height: 1.65;
+  }
+  .feat-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  /* Stats strip */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .kpi-item {
+    background: var(--bg);
+    padding: 36px 40px;
+    text-align: center;
+  }
+  .kpi-num {
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    display: block;
+  }
+  .kpi-label {
+    font-size: 13px;
+    color: var(--ink-4);
+    margin-top: 4px;
+    display: block;
+  }
+
+  @media (max-width: 768px) {
+    .hero__cards { height: 240px; }
+    .hcard { width: 160px; height: 200px; }
+    .hcard:nth-child(1) { transform: translateX(-380px) rotateY(18deg) rotateZ(-1.5deg) scale(.82); }
+    .hcard:nth-child(2) { transform: translateX(-220px) rotateY(10deg) rotateZ(-.8deg) scale(.88); }
+    .hcard:nth-child(3) { transform: translateX(-80px) scale(1); }
+    .hcard:nth-child(4) { transform: translateX(80px) rotateY(-10deg) rotateZ(.8deg) scale(.88); }
+    .hcard:nth-child(5) { transform: translateX(220px) rotateY(-18deg) rotateZ(1.5deg) scale(.82); }
+    .tpl-row__head { padding: 0 20px; }
+    .tpl-row__scroll { padding: 8px 20px 24px; }
+    .feat-grid { grid-template-columns: 1fr; }
+    .kpi-row { grid-template-columns: 1fr; }
+  }
+
 </style><script src="/tracker.js" defer></script></head>
 <body class="grain"><div id="root"></div>
 <script>
@@ -3419,84 +3788,64 @@ var {
   // HERO
   // ============================================================
   function Hero() {
-    const [hex, setHex] = useState("#7B5BFF");
-    const [val, setVal] = useState("7B5BFF");
+    var [hex, setHex] = useState("7B5BFF");
+    var SUGGESTIONS = ["7B5BFF","E8B26B","3FB984","E2516E","41A6E0"];
 
-    function commit(h) {
-      if (!/^#?[0-9a-fA-F]{6}$/.test(h)) return;
-      const norm = h.startsWith("#") ? h : "#" + h;
-      setHex(norm);
-      PP.applyBrand(norm);
-      try { localStorage.setItem("pp-brand", norm); } catch(_) {}
+    function handleGenerate(e) {
+      e.preventDefault();
+      var el = document.getElementById('hero-hex-input');
+      var v = (el ? el.value : hex).replace('#','');
+      window.location.href = '/generate?hex=' + v;
     }
 
+    var images = [
+      "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=440&h=640&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=440&h=640&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=440&h=640&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=440&h=640&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=440&h=640&fit=crop&q=80",
+    ];
+
     return React.createElement("section", { className: "hero" },
-      React.createElement("div", { className: "hero__grid" }),
-      React.createElement("div", { className: "wrap hero__inner" },
-        React.createElement("div", null,
-          React.createElement("div", { className: "hero__badge" },
-            React.createElement("span", { className: "hero__badge-dot" }),
-            "Design Systems · Templates · Tokens"
-          ),
-          React.createElement("h1", { className: "hero__title" },
-            "The design platform",
-            React.createElement("br", null),
-            React.createElement("em", null, "for builders.")
-          ),
-          React.createElement("p", { className: "hero__sub" },
-            "Generate a complete design system from any hex color. Or pick from ready-made themes and UI templates — built for apps, dashboards, and landing pages."
-          ),
-          React.createElement("div", { className: "hero__cta-row" },
-            React.createElement("div", { className: "hex-input" },
-              React.createElement("label", { className: "hex-input__swatch", style: { background: hex, cursor: "pointer", position: "relative", overflow: "hidden" } },
-                React.createElement("input", {
-                  type: "color", value: hex,
-                  onChange: e => { const c = e.target.value.toUpperCase(); setHex(c); setVal(c.replace("#","")); PP.applyBrand(c); },
-                  style: { position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0, cursor: "pointer", border: "none", padding: 0 }
-                })
-              ),
-              React.createElement("span", { style: { color: "var(--ink-3)", fontFamily: "var(--f-mono)", fontSize: "15px", userSelect: "none" } }, "#"),
-              React.createElement("input", {
-                value: val,
-                onChange: e => { const v = e.target.value.replace(/[^0-9a-fA-F]/g, "").slice(0, 6).toUpperCase(); setVal(v); if (v.length === 6) commit(v); },
-                placeholder: "7B5BFF",
-                spellCheck: "false", maxLength: "6"
-              }),
-              React.createElement("button", {
-                onClick: () => {
-                  const raw = val.replace("#", "");
-                  if (/^[0-9a-fA-F]{6}$/.test(raw)) {
-                    commit(raw);
-                    try { localStorage.setItem("pp-brand", "#" + raw); } catch(_) {}
-                    if (window.htd) htd.track("cta_click", { location: "hero" });
-                    window.location.href = "preview?brand=" + raw;
-                  }
-                }
-              }, "Generate →")
-            ),
-            React.createElement("a", { className: "hero__browse-btn", href: "#templates" }, "Browse templates")
-          ),
-          React.createElement("div", { className: "hex-suggestions" },
-            React.createElement("span", { className: "label" }, "Try"),
-            ["#7B5BFF", "#E8B26B", "#3FB984", "#E2516E", "#41A6E0", "#C9C9C9"].map(c =>
-              React.createElement("button", {
-                key: c, style: { background: c },
-                onClick: () => { setVal(c.replace("#", "").toUpperCase()); commit(c); }, title: c
-              })
+      React.createElement("div", { className: "hero__inner" },
+        React.createElement("div", { className: "hero__badge" },
+          React.createElement("span", { className: "hero__badge-dot" }),
+          "Design · Build · Ship"
+        ),
+        React.createElement("h1", { className: "hero__title" },
+          "The design platform",
+          React.createElement("br"),
+          React.createElement("em", null, "for builders.")
+        ),
+        React.createElement("p", { className: "hero__sub" },
+          "Generate a complete design system from any color. Or pick from ready-made themes and UI templates."
+        ),
+        React.createElement("div", { className: "hero__cta-row" },
+          React.createElement("a", {
+            href: "#playground",
+            className: "hero__cta-primary",
+            onClick: handleGenerate
+          },
+            "Get started free",
+            React.createElement("svg", { width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round" },
+              React.createElement("path", { d: "M5 12h14M12 5l7 7-7 7" })
             )
           ),
-          React.createElement("div", { className: "hero__meta" },
-            React.createElement("span", { className: "check" },
-              React.createElement(Icon.check, { style: { color: "var(--brand)" } }), " Free preview, no signup"
-            ),
-            React.createElement("span", { className: "sep" }),
-            React.createElement("span", null, "WCAG AA · All formats included")
-          )
-        ),
-        React.createElement(DesignPreview, { hex: hex })
+          React.createElement("a", { href: "#templates", className: "hero__cta-ghost" }, "Browse templates")
+        )
+      ),
+      React.createElement("div", { className: "hero__cards" },
+        images.map(function(src, i) {
+          return React.createElement("div", { key: i, className: "hcard" },
+            React.createElement("img", { src: src, alt: "", loading: i > 0 ? "lazy" : "eager" })
+          );
+        }),
+        React.createElement("div", { className: "hero__fade" })
       )
     );
   }
+
+
   function DesignPreview({ hex }) {
     const shades = [0.12, 0.25, 0.38, 0.52, 0.68, 0.82, 1.0, 0.72];
     const tokens = [
@@ -7121,24 +7470,129 @@ var {
     );
   }
 
-  function StatsRow() {
-    const stats = [
+  function BrandStrip() {
+    var items = ["Figma","Tailwind CSS","CSS Variables","Design Tokens","React","OKLCH Color","Export JSON","Figma","Tailwind CSS","CSS Variables","Design Tokens","React","OKLCH Color","Export JSON"];
+    return React.createElement("div", { className: "strip" },
+      React.createElement("div", { className: "strip__track" },
+        items.map(function(label, i) {
+          return React.createElement("span", { key: i, className: "strip__item" },
+            React.createElement("span", { className: "strip__dot" }),
+            label
+          );
+        })
+      )
+    );
+  }
+
+  function TemplateCarousel() {
+    var cards = [
+      { name: "Mobile App", tag: "Mobile", img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&h=400&fit=crop&q=80" },
+      { name: "Landing Page", tag: "Web", img: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&h=400&fit=crop&q=80" },
+      { name: "Dashboard", tag: "SaaS", img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop&q=80" },
+      { name: "Website", tag: "Web", img: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=600&h=400&fit=crop&q=80" },
+      { name: "Portfolio", tag: "Web", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop&q=80" },
+      { name: "E-commerce", tag: "Web", img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop&q=80" },
+      { name: "Saas App", tag: "SaaS", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop&q=80" },
+    ];
+    return React.createElement("section", { className: "tpl-row", id: "templates" },
+      React.createElement("div", { className: "tpl-row__head" },
+        React.createElement("h2", { className: "tpl-row__title" }, "Browse templates"),
+        React.createElement("a", { href: "#templates", className: "tpl-row__link" }, "View all →")
+      ),
+      React.createElement("div", { className: "tpl-row__scroll" },
+        cards.map(function(c, i) {
+          return React.createElement("div", { key: i, className: "tpl-card" },
+            React.createElement("div", { className: "tpl-card__img" },
+              React.createElement("img", { src: c.img, alt: c.name, loading: "lazy" })
+            ),
+            React.createElement("div", { className: "tpl-card__body" },
+              React.createElement("span", { className: "tpl-card__name" }, c.name),
+              React.createElement("span", { className: "tpl-card__tag" }, c.tag)
+            )
+          );
+        })
+      )
+    );
+  }
+
+  function KpiRow() {
+    var kpis = [
       { num: "5K+", label: "Builders using it" },
       { num: "5", label: "Export formats" },
       { num: "Free", label: "To start, always" },
     ];
-    return React.createElement("div", { className: "stats-row" },
-      stats.map((s, i) => React.createElement("div", { key: i, className: "stats-row__item" },
-        React.createElement("div", { className: "stats-row__num" }, s.num),
-        React.createElement("div", { className: "stats-row__label" }, s.label)
-      ))
+    return React.createElement("div", { className: "kpi-row" },
+      kpis.map(function(k, i) {
+        return React.createElement("div", { key: i, className: "kpi-item" },
+          React.createElement("span", { className: "kpi-num" }, k.num),
+          React.createElement("span", { className: "kpi-label" }, k.label)
+        );
+      })
+    );
+  }
+
+  function FeatGrid() {
+    var cards = [
+      {
+        label: "01 — Generate",
+        iconBg: "var(--brand-faint)", iconColor: "var(--brand)",
+        icon: React.createElement("svg", { width: 22, height: 22, viewBox: "0 0 24 24", fill: "currentColor" },
+          React.createElement("path", { d: "M13 2 3 14h7l-1 8 10-12h-7l1-8z" })
+        ),
+        title: "From any hex",
+        desc: "Paste any color. Get OKLCH palettes, type scale, spacing, and components in seconds.",
+        tags: ["CSS vars","Tailwind","JSON","SCSS"],
+      },
+      {
+        label: "02 — Templates",
+        iconBg: "oklch(0.72 0.17 165 / 0.12)", iconColor: "oklch(0.72 0.17 165)",
+        icon: React.createElement("svg", { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round" },
+          React.createElement("rect", { x: "3", y: "3", width: "7", height: "7", rx: "1" }),
+          React.createElement("rect", { x: "14", y: "3", width: "7", height: "7", rx: "1" }),
+          React.createElement("rect", { x: "3", y: "14", width: "7", height: "7", rx: "1" }),
+          React.createElement("rect", { x: "14", y: "14", width: "7", height: "7", rx: "1" })
+        ),
+        title: "UI templates",
+        desc: "Component sets for mobile apps, websites, dashboards and landing pages.",
+        tags: ["Mobile","Website","Dashboard","Landing"],
+      },
+      {
+        label: "03 — Systems",
+        iconBg: "oklch(0.78 0.14 60 / 0.12)", iconColor: "oklch(0.78 0.14 60)",
+        icon: React.createElement("svg", { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round" },
+          React.createElement("circle", { cx: "12", cy: "12", r: "10" }),
+          React.createElement("circle", { cx: "8", cy: "9", r: "1.5", fill: "currentColor", stroke: "none" }),
+          React.createElement("circle", { cx: "15", cy: "8", r: "1.5", fill: "currentColor", stroke: "none" }),
+          React.createElement("circle", { cx: "16.5", cy: "14", r: "1.5", fill: "currentColor", stroke: "none" })
+        ),
+        title: "Ready-made systems",
+        desc: "Production-ready design systems. Pick a visual style and ship without starting from scratch.",
+        tags: ["Midnight","Forest","Ocean","Ember"],
+      },
+    ];
+    return React.createElement("section", { className: "section section--tight" },
+      React.createElement("div", { className: "wrap" },
+        React.createElement("div", { className: "feat-grid" },
+          cards.map(function(c, i) {
+            return React.createElement("div", { key: i, className: "feat-card" },
+              React.createElement("span", { className: "feat-card__label" }, c.label),
+              React.createElement("div", { className: "feat-card__icon", style: { background: c.iconBg, color: c.iconColor } }, c.icon),
+              React.createElement("div", { className: "feat-card__title" }, c.title),
+              React.createElement("div", { className: "feat-card__desc" }, c.desc),
+              React.createElement("div", { className: "feat-card__tags" },
+                c.tags.map(function(t) { return React.createElement("span", { key: t, className: "tag" }, t); })
+              )
+            );
+          })
+        )
+      )
     );
   }
 
 
   function App() {
     PP.useReveal();
-    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Nav, null), /*#__PURE__*/React.createElement(Hero, null), /*#__PURE__*/React.createElement(StatsRow, null), /*#__PURE__*/React.createElement(PlatformPillars, null), /*#__PURE__*/React.createElement(TemplateGallery, null), /*#__PURE__*/React.createElement(SystemsGallery, null), /*#__PURE__*/React.createElement(CodePreview, null), /*#__PURE__*/React.createElement(Playground, null), /*#__PURE__*/React.createElement(Bento, null), /*#__PURE__*/React.createElement(Pricing, null), /*#__PURE__*/React.createElement(FAQ, null), /*#__PURE__*/React.createElement(CTA, null), /*#__PURE__*/React.createElement(Footer, null), /*#__PURE__*/React.createElement(PPTweaks, null));
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Nav, null), /*#__PURE__*/React.createElement(Hero, null), /*#__PURE__*/React.createElement(BrandStrip, null), /*#__PURE__*/React.createElement(TemplateCarousel, null), /*#__PURE__*/React.createElement(KpiRow, null), /*#__PURE__*/React.createElement(FeatGrid, null), /*#__PURE__*/React.createElement(CodePreview, null), /*#__PURE__*/React.createElement(Playground, null), /*#__PURE__*/React.createElement(Pricing, null), /*#__PURE__*/React.createElement(FAQ, null), /*#__PURE__*/React.createElement(CTA, null), /*#__PURE__*/React.createElement(Footer, null), /*#__PURE__*/React.createElement(PPTweaks, null));
   }
   ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
 
