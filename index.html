@@ -4315,7 +4315,7 @@ var {
               React.createElement("path", { d:"M5 12h14M12 5l7 7-7 7" })
             )
           ),
-          React.createElement("a", { href: "#pick", className: "hero__cta-ghost" }, "Generate from color")
+          React.createElement("a", { href: "/generate", className: "hero__cta-ghost" }, "Generate from color")
         )
       ),
       // Arc carousel — dynamic RAF-driven arc
@@ -7467,7 +7467,7 @@ var {
           "HTML, CSS & Tailwind export",
           "Full WCAG accessibility report"
         ],
-        cta: { label: "Start free", href: "#pick" }
+        cta: { label: "Start free", href: "/generate" }
       },
       {
         name: "Unlimited",
@@ -7656,7 +7656,7 @@ var {
       className: "arr"
     })), /*#__PURE__*/React.createElement("a", {
       className: "btn btn--ghost",
-      href: "#pick"
+      href: "/generate"
     }, "Generate from color")))));
   }
   function Footer() {
@@ -8319,10 +8319,11 @@ var {
                     applyHex(t);
                   }
                 }),
-                React.createElement("button", {
+                React.createElement("a", {
                   className: "cp-tile__btn",
-                  type: "button",
-                  style: { background: "#" + hex, color: textOn(hex) }
+                  href: "/generate?hex=" + hex,
+                  onClick: function() { try { localStorage.setItem("pp-brand", hex); } catch(e) {} },
+                  style: { background: "#" + hex, color: textOn(hex), textDecoration: "none" }
                 }, "Generate ", React.createElement(ArrowIcon))
               ),
               React.createElement("div", { className: "cp-tile__sugs" },

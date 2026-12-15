@@ -27,7 +27,9 @@
   <script src="/shield.js"></script>
   <script>
     (function() {
-      var b = (localStorage.getItem("pp-brand") || "7B5BFF").replace("#","");
+      var qp = new URLSearchParams(window.location.search).get("hex");
+      var b = (qp || localStorage.getItem("pp-brand") || "7B5BFF").replace("#","").toUpperCase();
+      if (/^[0-9A-F]{6}$/.test(b)) { try { localStorage.setItem("pp-brand", b); } catch(e) {} }
       window.location.replace("preview?brand=" + b);
     })();
   </script>
