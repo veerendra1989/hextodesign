@@ -3056,6 +3056,7 @@ body.grain::before {
   /* — Section headings (unified) — */
   .section .section-title,
   .diff__h2,
+  .cats__h2,
   .cta-fold__title {
     font-size: clamp(32px, 3.6vw, 44px) !important;
     font-weight: 800 !important;
@@ -3206,25 +3207,118 @@ body.grain::before {
 
   /* ≤ 900px (tablet & down) — unify horizontal rhythm */
   @media (max-width: 900px) {
-    .cats__grid {
-      grid-template-columns: minmax(0, 1fr) !important;
-      grid-template-rows: auto !important;
-      gap: 12px !important;
-    }
-    .cats__grid > * { min-width: 0 !important; }
-    .cats__col1 { flex-direction: column; min-width: 0 !important; }
-    .cat-card--saas, .cat-card--lp, .cat-card--web,
-    .cat-card--mob, .cat-card--ds {
-      grid-column: 1 !important;
-      grid-row: auto !important;
-    }
-    .cat-card { min-height: 180px !important; padding: 24px !important; min-width: 0 !important; width: auto !important; }
-    .cat-card--picker { padding: 24px !important; }
     .cp-tile__row { flex-wrap: wrap !important; }
     .cp-tile__input { min-width: 0 !important; flex: 1 1 120px !important; }
     .cp-tile__sugs { flex-wrap: wrap !important; }
-    .pricing { gap: 20px !important; }
+    .pricing { gap: 16px !important; }
     .price--feature { margin-top: 10px !important; }
+  }
+
+  /* Mobile bento for categories: DS hero + 2×2 of SaaS/LP/Web/Mobile */
+  @media (max-width: 720px) {
+    .cats__grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      grid-template-rows: auto !important;
+      gap: 12px !important;
+    }
+    .cats__col1 {
+      display: contents !important;
+    }
+    .cat-card--picker {
+      grid-column: 1 / -1 !important;
+      grid-row: auto !important;
+      order: -1 !important;
+      padding: 20px !important;
+    }
+    .cat-card--ds {
+      grid-column: 1 / -1 !important;
+      grid-row: auto !important;
+      min-height: 200px !important;
+    }
+    .cat-card--saas { grid-column: 1 !important; grid-row: auto !important; }
+    .cat-card--lp   { grid-column: 2 !important; grid-row: auto !important; }
+    .cat-card--web  { grid-column: 1 !important; grid-row: auto !important; }
+    .cat-card--mob  { grid-column: 2 !important; grid-row: auto !important; }
+    .cat-card {
+      min-height: 160px !important;
+      padding: 20px 18px !important;
+      min-width: 0 !important;
+      width: auto !important;
+      border-radius: 18px !important;
+    }
+    /* Compact the inner content on bento tiles */
+    .cat-card__icon { width: 36px !important; height: 36px !important; margin-bottom: 14px !important; border-radius: 10px !important; }
+    .cat-card__count { font-size: 10px !important; margin-bottom: 4px !important; }
+    .cat-card__title { font-size: 17px !important; margin-bottom: 4px !important; }
+    .cat-card__desc {
+      font-size: 12.5px !important;
+      line-height: 1.4 !important;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .cat-card__link { font-size: 12px !important; margin-top: 10px !important; }
+    /* DS hero can show a longer line */
+    .cat-card--ds .cat-card__desc { -webkit-line-clamp: 3 !important; font-size: 13.5px !important; }
+    .cat-card--ds .cat-card__title { font-size: 20px !important; }
+
+    /* ── Differentiator stats cards — minimal on mobile ── */
+    .diff__grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 10px !important;
+    }
+    .diff__feat,
+    .diff__feat--blue,
+    .diff__feat--light,
+    .diff__feat--lime,
+    .diff__feat--dark {
+      grid-column: auto !important;
+      grid-row: auto !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      padding: 18px 16px !important;
+      border-radius: 14px !important;
+      min-height: 140px !important;
+      gap: 0 !important;
+      background: #fff !important;
+      border: 1px solid #ececec !important;
+    }
+    .diff__feat-label {
+      font-size: 10px !important;
+      letter-spacing: .08em !important;
+      color: #8a8a92 !important;
+      margin-bottom: 6px !important;
+      order: 1;
+    }
+    .diff__big-num,
+    .diff__feat--light .diff__big-num,
+    .diff__feat--lime  .diff__big-num,
+    .diff__feat--dark  .diff__big-num {
+      font-size: 28px !important;
+      font-weight: 800 !important;
+      letter-spacing: -.03em !important;
+      line-height: 1 !important;
+      margin: 0 0 8px 0 !important;
+      color: #0f0f14 !important;
+      order: 2;
+    }
+    .diff__feat-body,
+    .diff__feat--dark .diff__feat-body {
+      font-size: 12.5px !important;
+      line-height: 1.45 !important;
+      color: #6a6a74 !important;
+      margin: 0 !important;
+      order: 3;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    /* Hide pill row to keep tiles truly minimal */
+    .diff__pill-row { display: none !important; }
   }
 
   /* Mobile content trimming — less text on small screens */
@@ -3304,6 +3398,7 @@ body.grain::before {
     /* Section headings */
     .section .section-title,
     .diff__h2,
+    .cats__h2,
     .cta-fold__title {
       font-size: 28px !important;
       line-height: 1.12 !important;
@@ -3318,12 +3413,7 @@ body.grain::before {
     .faq__q h3, .faq__row h3 { font-size: 15px !important; }
     .faq__a { font-size: 14px !important; }
 
-    /* Differentiator — single column */
-    .diff__grid {
-      grid-template-columns: 1fr !important;
-      gap: 10px !important;
-    }
-    .diff__feat { padding: 22px !important; }
+    /* Differentiator — minimal 2-col bento handled above */
 
     /* Nav: hide pill menu, show logo + hamburger stub */
     .nav__inner { padding: 0 16px !important; }
@@ -3351,6 +3441,7 @@ body.grain::before {
     /* Section headings */
     .section .section-title,
     .diff__h2,
+    .cats__h2,
     .cta-fold__title {
       font-size: 24px !important;
     }
@@ -3440,7 +3531,7 @@ body.grain::before {
       max-height: none !important;
       height: auto !important;
       display: block !important;
-      padding: 100px 20px 210px !important;
+      padding: 140px 20px 210px !important;
       border-radius: 0 !important;
       overflow: hidden;
       text-align: center;
@@ -3451,6 +3542,8 @@ body.grain::before {
     section.cats:first-of-type {
       padding-top: 60px !important;
     }
+    /* Hide cloud effect on mobile so the secondary CTA reads clearly */
+    .hero__clouds { display: none !important; }
     .hero__inner,
     .hero > .wrap,
     .hero > div:not(.hero__arc-wrap):not(.hero__clouds) {
