@@ -3176,12 +3176,14 @@ body.grain::before {
     list-style: none; margin: 0; padding: 0;
     display: flex; flex-direction: column; gap: 10px;
   }
-  .footer__list a {
-    font-size: 14px; color: #6b6b74;
+  .footer .footer__list a,
+  .footer ul.footer__list a {
+    font-size: 14px !important; color: #4a4a52 !important;
     text-decoration: none;
     transition: color .15s;
   }
-  .footer__list a:hover { color: #0f0f14; }
+  .footer .footer__list a:hover { color: #0f0f14 !important; }
+  .footer .footer__col-title { color: #0f0f14 !important; }
   .footer__bar {
     margin-top: 56px; padding-top: 24px;
     border-top: 1px solid #ececec;
@@ -3470,7 +3472,7 @@ body.grain::before {
   }
 
   /* Guard: never let images, pres, or inline elements cause horizontal scroll */
-  html, body { overflow-x: hidden; max-width: 100vw; }
+  body { overflow-x: hidden; }
   img, svg, video, canvas { max-width: 100%; height: auto; }
   pre, code { overflow-x: auto; }
 
@@ -3520,9 +3522,13 @@ body.grain::before {
     }
     .nav__inner {
       padding: 0 16px !important;
-      height: 56px !important;
+      height: 68px !important;
       max-width: none !important;
       width: 100% !important;
+    }
+    /* Account for fixed header when jumping to an anchor */
+    section[id], div[id="faq"], #pricing, #templates, #pick {
+      scroll-margin-top: 80px;
     }
     /* Hero sized to content; 100 top · 60 gap + 150 arc at bottom */
     .hero {
@@ -4845,11 +4851,45 @@ var {
     }, [isOpen]);
     var links = [
       { label: "Templates", href: "#templates" },
-      { label: "Design Systems", href: "#systems" },
       { label: "Color Tool", href: "#pick" },
       { label: "Pricing", href: "#pricing" },
       { label: "FAQ", href: "#faq" }
     ];
+    function smoothTo(href, after) {
+      var id = (href || "").replace("#", "");
+      var el = id && document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      if (after) after();
+    }
+    var sheet = isOpen && /*#__PURE__*/React.createElement("div", {
+      className: "nav__sheet",
+      onClick: function(e) { if (e.target === e.currentTarget) setOpen(false); }
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "nav__sheet-panel",
+      onClick: function(e) { e.stopPropagation(); }
+    }, links.map(function(l, i) {
+      return /*#__PURE__*/React.createElement("a", {
+        key: i,
+        href: l.href,
+        onClick: function(e) {
+          e.preventDefault();
+          setOpen(false);
+          setTimeout(function() { smoothTo(l.href); }, 50);
+        }
+      }, l.label);
+    }), /*#__PURE__*/React.createElement("a", {
+      href: "#talk",
+      className: "nav__sheet-cta",
+      onClick: function(e) {
+        e.preventDefault();
+        setOpen(false);
+        setTimeout(function() {
+          window.dispatchEvent(new CustomEvent("openContactModal"));
+        }, 50);
+      }
+    }, "Talk to us →")));
     return /*#__PURE__*/React.createElement(React.Fragment, null,
       /*#__PURE__*/React.createElement("button", {
         className: "nav__burger",
@@ -4860,22 +4900,7 @@ var {
         /*#__PURE__*/React.createElement("span", null),
         /*#__PURE__*/React.createElement("span", null)
       ),
-      isOpen && /*#__PURE__*/React.createElement("div", {
-        className: "nav__sheet",
-        onClick: function(e) { if (e.target === e.currentTarget) setOpen(false); }
-      }, /*#__PURE__*/React.createElement("div", {
-        className: "nav__sheet-panel"
-      }, links.map(function(l, i) {
-        return /*#__PURE__*/React.createElement("a", {
-          key: i,
-          href: l.href,
-          onClick: function() { setOpen(false); }
-        }, l.label);
-      }), /*#__PURE__*/React.createElement("a", {
-        href: "/generate",
-        className: "nav__sheet-cta",
-        onClick: function() { setOpen(false); }
-      }, "Generate from color →")))
+      sheet ? ReactDOM.createPortal(sheet, document.body) : null
     );
   }
 
@@ -8514,6 +8539,7 @@ var {
       a: "Unlimited includes lifetime updates — every new template, new design system, and every revision lands in your account automatically. Single-template purchases include updates to that specific template for one year."
     }];
     return /*#__PURE__*/React.createElement("section", {
+      id: "faq",
       className: "section"
     }, /*#__PURE__*/React.createElement("div", {
       className: "wrap"

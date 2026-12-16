@@ -13,6 +13,13 @@ var analyticsHandler = require("./analytics");
 
 var PORT = 3001;
 
+function shimRes(res) {
+  res.status = function(code) { res.statusCode = code; return res; };
+  res.json   = function(obj)  { res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify(obj)); return res; };
+  res.send   = function(body) { res.end(typeof body === "string" ? body : JSON.stringify(body)); return res; };
+  return res;
+}
+
 function parseBody(req, callback) {
   var body = "";
   req.on("data", function(chunk) { body += chunk; });
@@ -42,6 +49,7 @@ var server = http.createServer(function(req, res) {
     return res.end();
   }
 
+  shimRes(res);
   parseBody(req, function() {
     if (pathname === "/api/generate" || pathname === "/api/generate/") {
       return generateHandler(req, res);
