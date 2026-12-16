@@ -3197,6 +3197,336 @@ body.grain::before {
     .footer__cols { grid-template-columns: 1fr 1fr; gap: 28px; }
     .footer__bar { flex-direction: column; gap: 8px; text-align: center; }
   }
+
+  /* ==================================================================
+     RESPONSIVE: 360px → up
+     Collapses grids, scales type, trims padding so the page fits any
+     phone from 360 wide.
+  ================================================================== */
+
+  /* ≤ 900px (tablet & down) — unify horizontal rhythm */
+  @media (max-width: 900px) {
+    .cats__grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+      grid-template-rows: auto !important;
+      gap: 12px !important;
+    }
+    .cats__grid > * { min-width: 0 !important; }
+    .cats__col1 { flex-direction: column; min-width: 0 !important; }
+    .cat-card--saas, .cat-card--lp, .cat-card--web,
+    .cat-card--mob, .cat-card--ds {
+      grid-column: 1 !important;
+      grid-row: auto !important;
+    }
+    .cat-card { min-height: 180px !important; padding: 24px !important; min-width: 0 !important; width: auto !important; }
+    .cat-card--picker { padding: 24px !important; }
+    .cp-tile__row { flex-wrap: wrap !important; }
+    .cp-tile__input { min-width: 0 !important; flex: 1 1 120px !important; }
+    .cp-tile__sugs { flex-wrap: wrap !important; }
+    .pricing { gap: 20px !important; }
+    .price--feature { margin-top: 10px !important; }
+  }
+
+  /* Mobile content trimming — less text on small screens */
+  @media (max-width: 720px) {
+    /* Trim overly long section subs to 2 lines */
+    .section .section-sub,
+    .diff__sub,
+    .cats__sub {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    /* Trim long differentiator feature bodies */
+    .diff__body,
+    .diff__feat p {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    /* Hide differentiator chips/lists on mobile */
+    .diff__chips { display: none !important; }
+    /* Trim pricing tier tag line to 1 line */
+    .price__tag {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    /* Trim CTA fold sub to 2 lines */
+    .cta-fold__sub {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    /* FAQ answers — a touch tighter */
+    .faq__a {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    /* Footer tag line — shorter */
+    .footer__tag {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+
+  /* ≤ 720px (phone landscape and down) */
+  @media (max-width: 720px) {
+    /* Hero: shrink padding, title scales down naturally via clamp */
+    .hero {
+      padding: 80px 16px 120px !important;
+      min-height: calc(100vh - 24px) !important;
+      max-height: none !important;
+    }
+    .hero__title { font-size: clamp(32px, 9vw, 44px) !important; line-height: 1.08 !important; }
+    .hero__sub,
+    .hero p {
+      font-size: 14px !important;
+      padding: 0 8px;
+    }
+    .hero__ctas {
+      flex-direction: column !important;
+      gap: 10px !important;
+      width: 100% !important;
+      max-width: 280px;
+    }
+    .hero__ctas > a { width: 100%; justify-content: center !important; }
+    .hero__badge { font-size: 11px !important; padding: 5px 12px !important; }
+
+    /* Section headings */
+    .section .section-title,
+    .diff__h2,
+    .cta-fold__title {
+      font-size: 28px !important;
+      line-height: 1.12 !important;
+    }
+    .section .section-sub { font-size: 14px !important; }
+
+    /* CTA fold */
+    .cta-fold { padding: 0 16px !important; }
+    .cta-fold__inner { padding: 56px 24px !important; border-radius: 20px; }
+
+    /* FAQ */
+    .faq__q h3, .faq__row h3 { font-size: 15px !important; }
+    .faq__a { font-size: 14px !important; }
+
+    /* Differentiator — single column */
+    .diff__grid {
+      grid-template-columns: 1fr !important;
+      gap: 10px !important;
+    }
+    .diff__feat { padding: 22px !important; }
+
+    /* Nav: hide pill menu, show logo + hamburger stub */
+    .nav__inner { padding: 0 16px !important; }
+
+    /* Contact modal */
+    .contact-modal { padding: 12px !important; }
+    .contact-modal__panel { padding: 28px 22px 22px !important; border-radius: 18px; }
+  }
+
+  /* ≤ 420px (small phones, 360–414) */
+  @media (max-width: 420px) {
+    .section, section.section { padding: 56px 0 !important; }
+    .section .wrap, .cats__wrap, .diff__wrap { padding: 0 16px !important; }
+    .cta-fold { padding: 0 16px !important; }
+
+    /* Footer: stack to one column on narrow phones */
+    .footer__wrap { padding: 48px 16px 20px !important; }
+    .footer__cols { grid-template-columns: 1fr 1fr !important; gap: 24px !important; }
+    .footer__top { gap: 32px !important; }
+
+    /* Hero */
+    .hero { padding: 72px 14px 100px !important; }
+    .hero__title { font-size: clamp(28px, 8vw, 36px) !important; }
+
+    /* Section headings */
+    .section .section-title,
+    .diff__h2,
+    .cta-fold__title {
+      font-size: 24px !important;
+    }
+
+    /* Pricing cards */
+    .price { padding: 24px 20px !important; }
+    .price__name { font-size: 11px !important; }
+    .price__amount { font-size: 36px !important; }
+
+    /* Cat cards */
+    .cat-card { padding: 20px !important; min-height: 160px !important; }
+    .cat-card h3, .cat-card__title { font-size: 18px !important; }
+
+    /* Contact modal title/sub */
+    .contact-modal__title { font-size: 20px !important; }
+  }
+
+  /* ≤ 360px (smallest supported) */
+  @media (max-width: 360px) {
+    .nav__brand { font-size: 18px !important; }
+    .hero__title { font-size: 26px !important; }
+    .section .section-title,
+    .diff__h2,
+    .cta-fold__title { font-size: 22px !important; }
+    .price__list li { font-size: 12px !important; }
+  }
+
+  /* Guard: never let images, pres, or inline elements cause horizontal scroll */
+  html, body { overflow-x: hidden; max-width: 100vw; }
+  img, svg, video, canvas { max-width: 100%; height: auto; }
+  pre, code { overflow-x: auto; }
+
+  /* Arc carousel visible on mobile — scaled to fit narrow viewports */
+  @media (max-width: 860px) {
+    .hero__inner {
+      grid-template-columns: 1fr !important;
+    }
+    .hero__arc-wrap {
+      left: 0 !important; right: 0 !important;
+      height: 180px !important;
+      bottom: 0 !important;
+      overflow: hidden;
+      z-index: 3;
+      transform-origin: 50% 100%;
+    }
+    .arc-rotor { transform-origin: 50% 50%; }
+    /* Scale the whole arc down so more cards fit inside mobile width */
+    .hero__arc-wrap .arc-rotor { zoom: 0.62; }
+    @supports not (zoom: 1) {
+      .hero__arc-wrap .arc-rotor { transform: scale(0.62); }
+    }
+    /* Reserve room under hero content for the arc */
+    .hero { padding-bottom: 200px !important; }
+  }
+  @media (max-width: 420px) {
+    .hero__arc-wrap { height: 160px !important; }
+    .hero__arc-wrap .arc-rotor { zoom: 0.52; }
+    @supports not (zoom: 1) {
+      .hero__arc-wrap .arc-rotor { transform: scale(0.52); }
+    }
+    .hero { padding-bottom: 180px !important; }
+  }
+
+  /* Mobile: fixed header + flush 16px padding */
+  @media (max-width: 860px) {
+    .nav {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      z-index: 100 !important;
+      background: rgba(7, 19, 48, 0.72);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav__inner {
+      padding: 0 16px !important;
+      height: 56px !important;
+      max-width: none !important;
+      width: 100% !important;
+    }
+    /* Hero sized to content; 100 top · 60 gap + 150 arc at bottom */
+    .hero {
+      margin: 0 !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      height: auto !important;
+      display: block !important;
+      padding: 100px 20px 210px !important;
+      border-radius: 0 !important;
+      overflow: hidden;
+      text-align: center;
+    }
+    /* 2nd fold (first section after hero) top padding */
+    .hero + section.section,
+    .hero + .cats,
+    section.cats:first-of-type {
+      padding-top: 60px !important;
+    }
+    .hero__inner,
+    .hero > .wrap,
+    .hero > div:not(.hero__arc-wrap):not(.hero__clouds) {
+      max-width: none !important;
+      width: 100% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .hero__title { font-size: clamp(30px, 8vw, 40px) !important; margin-bottom: 14px !important; }
+    .hero__badge { margin-bottom: 16px !important; }
+    .hero__sub, .hero p { margin-bottom: 18px !important; font-size: 13px !important; }
+    .hero__ctas { margin-top: 18px !important; gap: 8px !important; }
+    .hero__ctas > a { padding: 12px 20px !important; font-size: 14px !important; }
+    .hero__arc-wrap { height: 150px !important; bottom: 0 !important; }
+    .hero__arc-wrap .arc-rotor { zoom: 0.52; }
+    @supports not (zoom: 1) {
+      .hero__arc-wrap .arc-rotor { transform: scale(0.52); }
+    }
+  }
+
+  /* Mobile hamburger button + sheet */
+  .nav__burger {
+    display: none;
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.22);
+    padding: 0;
+    cursor: pointer;
+    flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    margin-left: auto;
+  }
+  .nav__burger span {
+    display: block; width: 16px; height: 1.6px; background: #fff; border-radius: 1px;
+  }
+  @media (max-width: 860px) {
+    .nav__burger { display: flex; }
+    .nav__cta { display: none; }
+  }
+  .nav__sheet {
+    position: fixed; inset: 0; z-index: 10000;
+    background: rgba(7,19,48,.6);
+    backdrop-filter: blur(10px);
+    display: flex; align-items: flex-start; justify-content: center;
+    padding-top: 72px;
+    animation: navFade .18s ease-out;
+  }
+  @keyframes navFade { from { opacity: 0; } to { opacity: 1; } }
+  .nav__sheet-panel {
+    width: calc(100% - 24px); max-width: 420px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 24px;
+    display: flex; flex-direction: column; gap: 4px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.25);
+    animation: navSlide .22s ease-out;
+  }
+  @keyframes navSlide { from { transform: translateY(-10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .nav__sheet-panel a {
+    display: block; padding: 14px 8px;
+    font-size: 17px; font-weight: 600; color: #0f0f14;
+    text-decoration: none;
+    border-bottom: 1px solid #f0f0f2;
+  }
+  .nav__sheet-panel a:last-of-type { border-bottom: none; }
+  .nav__sheet-cta {
+    margin-top: 12px;
+    background: #0f0f14; color: #fff !important;
+    text-align: center; border-radius: 12px;
+    padding: 14px 18px !important; border: none !important;
+    font-weight: 700 !important;
+  }
   /* CTA fold — mirrors hero (sky gradient) within the standard section width */
   .cta-fold {
     background: #ffffff !important;
@@ -4408,7 +4738,52 @@ var {
       href: "#pricing"
     }, "Pricing")), /*#__PURE__*/React.createElement("div", {
       className: "nav__cta"
-    }, /*#__PURE__*/React.createElement(ThemeToggle, null))));
+    }, /*#__PURE__*/React.createElement(ThemeToggle, null)),
+    /*#__PURE__*/React.createElement(MobileMenu, null)));
+  }
+
+  function MobileMenu() {
+    var open = useState(false);
+    var isOpen = open[0], setOpen = open[1];
+    React.useEffect(function() {
+      if (isOpen) document.body.style.overflow = "hidden";
+      else document.body.style.overflow = "";
+      return function() { document.body.style.overflow = ""; };
+    }, [isOpen]);
+    var links = [
+      { label: "Templates", href: "#templates" },
+      { label: "Design Systems", href: "#systems" },
+      { label: "Color Tool", href: "#pick" },
+      { label: "Pricing", href: "#pricing" },
+      { label: "FAQ", href: "#faq" }
+    ];
+    return /*#__PURE__*/React.createElement(React.Fragment, null,
+      /*#__PURE__*/React.createElement("button", {
+        className: "nav__burger",
+        "aria-label": isOpen ? "Close menu" : "Open menu",
+        onClick: function() { setOpen(!isOpen); }
+      },
+        /*#__PURE__*/React.createElement("span", null),
+        /*#__PURE__*/React.createElement("span", null),
+        /*#__PURE__*/React.createElement("span", null)
+      ),
+      isOpen && /*#__PURE__*/React.createElement("div", {
+        className: "nav__sheet",
+        onClick: function(e) { if (e.target === e.currentTarget) setOpen(false); }
+      }, /*#__PURE__*/React.createElement("div", {
+        className: "nav__sheet-panel"
+      }, links.map(function(l, i) {
+        return /*#__PURE__*/React.createElement("a", {
+          key: i,
+          href: l.href,
+          onClick: function() { setOpen(false); }
+        }, l.label);
+      }), /*#__PURE__*/React.createElement("a", {
+        href: "/generate",
+        className: "nav__sheet-cta",
+        onClick: function() { setOpen(false); }
+      }, "Generate from color →")))
+    );
   }
 
   // ============================================================
